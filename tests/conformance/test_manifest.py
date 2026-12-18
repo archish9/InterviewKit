@@ -156,7 +156,12 @@ def test_failed_source_with_blank_batch_is_reported():
 def test_unrecognised_status_warns():
     m = _failed()
     m.sources[0]["status"] = "failed (403)"
-    assert any(v.startswith("warn:") and "unrecognised" in v for v in check_failed_batch(m))
+    out = check_failed_batch(m)
+    assert any(v.startswith("warn:") and "unrecognised" in v for v in out)
+    # it counts as failed: the batch is still judged all-failed
+    m.questions.append({"anchor": "a", "question": "Q?", "batch": "1", "word_count": "1",
+                        "origin": "seed", "split_from": ""})
+    assert any("every source failed" in v for v in check_failed_batch(m))
 
 
 def test_open_item_url_match_is_exact_not_substring():

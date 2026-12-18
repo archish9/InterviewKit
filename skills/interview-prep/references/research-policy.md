@@ -1,6 +1,6 @@
 # Research policy
 
-This is the rule behind the guide's trust. A guide that teaches a confident falsehood is worse than no guide, because the reader will say it aloud in an interview. **Do not guess.** Every specific fact in the guide comes from something you actually read in this run, or it stays out. Section 5a says what little may come from knowledge.
+This is the rule behind the guide's trust. A guide that teaches a confident falsehood is worse than no guide, because the reader will say it aloud in an interview. **Do not guess.** Every fact in the guide comes from something you actually read in this run, or it stays out. Section 5a says what knowledge may supply: the explanation of a mechanism, and nothing more.
 
 This skill runs on several platforms with different tools. Nothing here names a tool. Each step describes an intent. Use whichever mechanism your host provides for it.
 
@@ -9,7 +9,7 @@ This skill runs on several platforms with different tools. Nothing here names a 
 Before the first batch, find out how this host can read a page. Try these in order and use the first that works:
 
 1. A direct page-fetch tool: give it a URL, get the page text.
-2. A web-search tool that returns the page's actual text or passages. A passage long enough to answer from, taken from the page, counts as reading that passage. A result title or a one-line snippet does not: it tells you a page exists, not what it says.
+2. A web-search tool that returns the page's actual text or passages. A passage counts as reading only if it holds enough of the page that you could quote the exact sentence the claim rests on. A result title or a one-line snippet does not: it tells you a page exists, not what it says.
 3. A subagent that can fetch pages: delegate the URL, ask it for the text relevant to the question.
 4. Ask the user to paste the page text.
 
@@ -48,14 +48,13 @@ The link syntax and where links sit in an entry are owned by `references/answer-
 
 **The gate is deliberately noisy.** On the real guides roughly half its hits are false positives on illustrative figures inside worked examples. That is by design: it surfaces candidates for a reviewer to judge. Do not rewrite a worked example to dodge it, and do not invent a link to silence it.
 
-**The gate is the floor, not the whole standard.** Section 6 says what else must be sourced. The real guides carry about 0.3 links per entry, so the gate is not a link for every sentence.
+**The gate is the floor, not the whole standard.** Section 5a says what else must be sourced. The real guides carry about 0.3 links per entry, so the gate is not a link for every sentence.
 
-## 5a. What may come from knowledge
+## 5a. What knowledge may supply
 
-- **Explanatory prose about stable, well-established mechanics may be written from knowledge**: how binary floating point works, what a hash table is. A citation per sentence would contradict the guides this format imitates.
-- **Every entry still rests on at least one source actually read for its topic.** Knowledge may shape the explanation. It may not be the only thing behind the entry.
-- **Anything specific is cited without exception**: numbers, versions, product and model names, dates, API surfaces, defaults, limits, and any behaviour that could have changed. If you are not confident a mechanism is both stable and well-established, read a source instead of recalling it.
-- **Label invented figures in worked examples as illustrative**: "suppose 200 requests", not a bare number a reader will repeat as fact in an interview. A figure you made up to teach with is illustrative and must say so. A figure that describes the world is a claim and needs a link.
+1. **Knowledge may supply only the explanation of a mechanism, never a concrete particular.** A concrete particular is a number, a name, a version, a default, a limit, a date, an API surface, or the behaviour of a named product. Every one needs a link to a page read in this run. **No label exempts a concrete claim from the citation gate**: not "illustrative", not "well known", not "standard".
+2. **Bind the source to the content, not the topic.** Each entry must rest on a source read in this run that covers the mechanism the entry explains, not merely its subject area. A tangential page does not support an entry. If no page read covers the mechanism, read one before writing the entry, or leave the entry out and log it under Open items.
+3. **An illustrative figure is a sentence form, not an exemption.** It must be grammatically hypothetical ("suppose 200 requests arrive", "say the index holds 10,000 vectors") and must not describe any real system. A figure that describes a real system is a claim and needs a link, whatever it is called.
 
 ## 6. Cross-check what looks stale
 

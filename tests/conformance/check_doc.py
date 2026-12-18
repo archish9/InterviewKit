@@ -601,7 +601,8 @@ def check_failed_batch(manifest: Manifest) -> list[str]:
     URL must appear, as an exact URL token, in an Open items line. A failed or
     unreachable source with a blank Batch cell cannot be attributed to a batch,
     so it is itself a problem. A status outside the documented set (a typo, or
-    'failed (403)') is reported as a 'warn:' and counts as not failed. Pending
+    'failed (403)') is reported as a 'warn:' and counts as failed, so it cannot
+    hide an all-failed batch. Pending
     or proposed sources with no batch, and batches with a read source, are not
     judged here. A batch with no Sources rows is not judged either.
     """
@@ -611,14 +612,15 @@ def check_failed_batch(manifest: Manifest) -> list[str]:
         status = s["status"].strip().lower()
         batch = s["batch"].strip()
         if status not in _KNOWN_STATUSES:
-            problems.append(f"warn: source {s['url']}: unrecognised status '{s['status']}'; not counted as failed")
+            problems.append(f"warn: source {s['url']}: unrecognised status '{s['status']}'; counted as failed")
         if status in _FAILED_STATUSES and not batch:
             problems.append(f"source {s['url']} is {status} but has no batch number; its failure cannot be checked")
         if batch:
             by_batch.setdefault(batch, []).append(s)
     logged = {u.rstrip(".,;:") for item in manifest.open_items for u in _URL_TOKEN.findall(item)}
     for batch, srcs in by_batch.items():
-        if not all(s["status"].strip().lower() in _FAILED_STATUSES for s in srcs):
+        # Unrecognised statuses count as failed: when it cannot classify, the check assumes the worst.
+        if any(s["status"].strip().lower() in _KNOWN_STATUSES - _FAILED_STATUSES for s in srcs):
             continue
         for q in manifest.questions:
             if q["batch"].strip() == batch:
