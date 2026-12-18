@@ -12,7 +12,7 @@ Two other failures count just as much. One is a fabricated fact, because the rea
 
 ## Why seven rules
 
-Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived from reading existing guides. [The seven rules page](the-seven-rules.md) quotes the rule as the skill states it.
+Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived from reading existing guides. It exists because a rewrite that drops a reader's own content cannot be undone; [rewriting a document](rewriting-a-document.md) explains what is preserved. [The seven rules page](the-seven-rules.md) quotes the rule as the skill states it.
 
 ## Why staged batches and not one pass
 
@@ -45,7 +45,7 @@ The skill has to run on hosts with different tools, and some of them have no she
 The entry format was checked against two large hand-written interview guides. They are not in this repository, and this page says nothing about what is in them. What matters here is what the check taught the team about the checker and the format:
 
 - **The checker's parser saw a fraction of the entries.** The first version matched only one of three heading forms, and so found 77 of the 214 entries in the larger guide. The fix was to accept all three forms.
-- **Two checks became warnings.** The check for a bold-headed middle could not describe the guides, because about half of their well-formed entries have an unlabelled middle. Optional blocks after the closing answer are deliberate in those guides, not mistakes. So both are warnings, and only an empty middle is a violation.
+- **Two checks became warnings.** The check for a bold-headed middle could not describe the guides, because about half of the larger guide's well-formed entries have an unlabelled middle. Optional blocks after the closing answer are deliberate in the guides, not mistakes. So both are warnings, and only an empty middle is a violation.
 - **The citation gate had to be taught what is not a claim.** Early versions flagged bare decimals such as a learning rate or a worked-example figure. The gate now flags named versions like a product name followed by a version, and dated facts, not arithmetic.
 - **The gate stays noisy on purpose.** Roughly half its hits on the real guides were illustrative figures inside worked examples. It exists to surface candidates for a reviewer to judge. Do not rewrite a worked example to get past it, and do not add a link you did not read.
 
