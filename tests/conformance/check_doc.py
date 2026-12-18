@@ -7,7 +7,8 @@ instead of reviewed by eye. Layout (later checks extend the sections below):
   2. Block checks   - check_blocks
   3. Length limits  - word_counts / check_lengths
   4. Anchors+index  - slugify / assign_anchors / check_anchors / check_index
-  (term-order and citation checks land after the anchors section)
+  5. Terms, citations, duplicates - check_term_order / check_citation_gate /
+                      check_duplicate_questions
 
 Format: an entry is a `### Q. <question>` heading, optionally preceded by an
 `<a id="slug"></a>` line. Its answer opens with `**In plain words.**`, closes
@@ -291,3 +292,118 @@ def check_index(markdown: str, entries: list[Entry]) -> list[str]:
         f"line {e.line_no} '{e.question}': not in index (no link to '#{e.anchor}')"
         for e in entries if e.anchor and e.anchor not in linked
     ]
+
+
+# --- 5. Terms, citations, duplicates ----------------------------------------
+
+def check_term_order(entries: list[Entry], terms_table: dict[str, str]) -> list[str]:
+    """A term must be taught at or before its first use.
+
+    `terms_table` maps a term to the anchor of the entry that teaches it. Any
+    entry positioned before that entry whose question or body uses the term
+    (case-insensitive, whole word) is reported.
+    """
+    out = []
+    for term, anchor in terms_table.items():
+        teach = next((i for i, e in enumerate(entries) if e.anchor == anchor), None)
+        if teach is None:
+            out.append(f"term '{term}': teaching entry '{anchor}' not found")
+            continue
+        pattern = re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE)
+        for e in entries[:teach]:
+            if pattern.search(e.question) or pattern.search(e.body):
+                out.append(
+                    f"line {e.line_no} '{e.question}': uses '{term}' before it is taught in '#{anchor}'"
+                )
+    return out
+
+
+_MD_LINK = re.compile(r"\[[^\]]*\]\([^)\s]+\)")
+_CLAIM = re.compile(
+    r"\bv?\d+\.\d+(?:\.\d+)*\b"      # version-like: 3.1, v2.0.1
+    r"|[$\u20ac\u00a3]\s?\d"             # currency amount
+    r"|\d\s?%"                            # percentage
+    r"|\b(?:19|20)\d{2}\b"               # four-digit year
+)
+
+
+def _paragraphs(body: str) -> list[tuple[str, str]]:
+    """(paragraph text, first line of the next paragraph), fenced code skipped."""
+    paras, cur, in_fence = [], [], False
+    for line in body.splitlines():
+        if _FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if line.strip():
+            cur.append(line)
+        elif cur:
+            paras.append(cur)
+            cur = []
+    if cur:
+        paras.append(cur)
+    return [
+        ("\n".join(p), paras[i + 1][0] if i + 1 < len(paras) else "")
+        for i, p in enumerate(paras)
+    ]
+
+
+def check_citation_gate(entry: Entry) -> list[str]:
+    """Flag paragraphs with a version, currency amount, percentage or year and no link.
+
+    A markdown link in the same paragraph, or on the line right after it,
+    satisfies the gate. Small incidental numbers ("3 steps") are not claims.
+    """
+    out = []
+    for text, following in _paragraphs(entry.body):
+        match = _CLAIM.search(_MD_LINK.sub("", text))
+        if match and not _MD_LINK.search(text) and not _MD_LINK.search(following):
+            out.append(
+                f"line {entry.line_no} '{entry.question}': '{match.group(0).strip()}' "
+                "in a paragraph with no inline link"
+            )
+    return out
+
+
+_STOPWORDS = frozenset(
+    "a an the is are was were be do does did what why how when which who whom whose "
+    "of in on at to for with and or it its this that these those can i you we vs versus "
+    "s about".split()
+)
+DUP_OVERLAP = 0.8   # |A&B| / min(|A|,|B|): catches a question contained in a longer one
+DUP_JACCARD = 0.5   # |A&B| / |A|B|: stops a short question matching any long one
+
+
+def _content_words(question: str) -> frozenset[str]:
+    words = _NON_ALNUM.sub(" ", question.lower().replace("'", "")).split()
+    return frozenset(w for w in words if w not in _STOPWORDS)
+
+
+def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str]) -> list[str]:
+    """Report entry pairs, and entry-vs-manifest pairs, that look like the same question.
+
+    Questions are lowercased, stripped of punctuation and stopwords, then
+    compared as word sets. A pair is reported when overlap coefficient >=
+    DUP_OVERLAP (0.8) AND Jaccard >= DUP_JACCARD (0.5). Tune the two module
+    constants to trade false positives against misses.
+    """
+    def similar(a: frozenset[str], b: frozenset[str]) -> bool:
+        common = len(a & b)
+        return bool(a and b) and (
+            common / min(len(a), len(b)) >= DUP_OVERLAP and common / len(a | b) >= DUP_JACCARD
+        )
+
+    sets = [_content_words(e.question) for e in entries]
+    out = []
+    for i, e in enumerate(entries):
+        for j in range(i + 1, len(entries)):
+            if similar(sets[i], sets[j]):
+                out.append(
+                    f"line {entries[j].line_no} '{entries[j].question}': near-duplicate of "
+                    f"'{e.question}' (line {e.line_no})"
+                )
+        for q in manifest_questions:
+            if similar(sets[i], _content_words(q)):
+                out.append(f"line {e.line_no} '{e.question}': near-duplicate of earlier question '{q}'")
+    return out
