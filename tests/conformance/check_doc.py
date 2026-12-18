@@ -17,6 +17,9 @@ consequence is semantic and not machine-checkable. The structural rule
 enforced is only that at least one bold-headed middle block exists. Middle
 headings are free-form; no heading name is special-cased.
 
+A 'block' is any line starting with a `**Bold**` lead; a paragraph opening with
+inline bold emphasis is therefore treated as a block heading (heuristic).
+
 Fenced code blocks (``` ... ```) are ignored when finding entries, headings
 and bold-headed blocks, so documents that document this format pass.
 """

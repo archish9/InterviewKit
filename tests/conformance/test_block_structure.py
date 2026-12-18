@@ -75,3 +75,31 @@ def test_fenced_bold_lead_inside_entry_is_not_a_block():
     entry = parse_entries(md)[0]
     assert entry.middle_headings == []
     assert any("middle" in v.lower() for v in check_blocks(entry, part_a=False))
+
+
+def test_block_before_opening_is_reported():
+    md = (
+        "### Q. What is X?\n\n**Stray.** first.\n\n**In plain words.** A.\n\n"
+        '**How it works.** B.\n\n**Interview-ready answer.** "A."\n'
+    )
+    violations = check_blocks(parse_entries(md)[0], part_a=False)
+    assert any("must be the first block" in v for v in violations)
+
+
+def test_block_after_closing_is_reported():
+    md = (
+        "### Q. What is X?\n\n**In plain words.** A.\n\n**How it works.** B.\n\n"
+        '**Interview-ready answer.** "A."\n\n**Afterthought.** late.\n'
+    )
+    violations = check_blocks(parse_entries(md)[0], part_a=False)
+    assert any("must be the last block" in v for v in violations)
+
+
+def test_make_entry_derives_middle_headings_from_body_override():
+    from conftest import make_entry
+
+    body = (
+        "**In plain words.** A.\n\n**Custom heading.** B.\n\n"
+        '**Interview-ready answer.** "A."\n'
+    )
+    assert make_entry(body=body).middle_headings == ["Custom heading."]

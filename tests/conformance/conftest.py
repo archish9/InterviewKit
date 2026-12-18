@@ -1,7 +1,7 @@
 """Shared helpers for the conformance tests (imported by later tasks too)."""
 from pathlib import Path
 
-from check_doc import Entry
+from check_doc import Entry, _middle_headings
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -63,16 +63,17 @@ def make_entry(**overrides) -> Entry:
         question="What is X?",
         body=body,
         part="Part B: Concepts",
-        middle_headings=["How it works.", "Why it matters in practice."],
         line_no=1,
     )
     fields.update(overrides)
+    if "middle_headings" not in fields:
+        fields["middle_headings"] = _middle_headings(fields["body"])
     return Entry(**fields)
 
 
 def write_clean_doc(tmp_path) -> Path:
     path = Path(tmp_path) / "clean.md"
-    path.write_text("## Part B: Concepts\n\n" + conformant_entry_text() , encoding="utf-8")
+    path.write_text("## Part B: Concepts\n\n" + conformant_entry_text(), encoding="utf-8")
     return path
 
 
