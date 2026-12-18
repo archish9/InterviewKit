@@ -2,7 +2,7 @@
 >
 > **It is batch 1 of a planned 2, so it is deliberately incomplete.** The run stopped between batches to ask for approval, and that stop is what you see here: ten entries now, with the offsets and delivery topics left for batch 2. The companion file `kafka-consumer-groups.manifest.md` records what is done, what is pending, and where to resume.
 >
-> **The guide below is the run's output, unedited.** Nothing under the title was changed after the run. The conformance checker reports 10 entries, 0 violations, 0 warnings.
+> **The guide below is the run's output, unedited.** Nothing under the title was changed after the run. The conformance checker gives two results, depending on how you run it. On the guide alone it reports 10 entries, 0 violations, 0 warnings. On the guide together with its manifest it reports 10 entries, 0 violations, 3 warnings. The three warnings are forward references to the term "rebalance", each linked to the entry that teaches it. The skill's `gap-fill.md` reference permits that, so a warning here is not a failure. The manifest's Terms table is what lets the checker run that check, which is why the warnings appear only when you supply it.
 >
 > **Four numbers were spot-checked against the raw pages:** `session.timeout.ms` defaults to 45000, `max.poll.records` defaults to 500, a replication factor of 3, and `group.max.size` of 2147483647.
 >
