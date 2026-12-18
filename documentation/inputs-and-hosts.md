@@ -10,7 +10,7 @@ You can start with very little. A subject alone is enough, and the first batch t
 | --- | --- | --- |
 | A subject or a role, with no sources | Searches for sources, proposes a list drawn only from results it saw in this run, and waits for your approval before reading any of them | Web search, and a way to read pages |
 | URLs | Fetches every one you supply and writes from what it says. It does not skip one because it looks redundant | A way to read a page |
-| Pasted text | Reads it as it would read a fetched page | Nothing |
+| Pasted text | Uses it as the page or document text. Pasting is also what the skill asks for when it cannot read something itself | Nothing |
 | A local file | Opens the document, resume, job description or manifest you point at | A way to read files |
 | A PDF | Extracts the text | A way to extract text from a PDF |
 | An existing prep document | Rewrites it to the same rules. With new sources as well, it rewrites what exists and then adds entries from the sources | A way to read files |
@@ -21,11 +21,11 @@ You can also give it your role, seniority and stack. If any of the three is miss
 
 ## How it copes with what your tool cannot do
 
-The skill does not assume your tool has any particular ability. It checks for an ability at the step that needs it, and it says so plainly if the tool has none. The rules for this are in the skill's research policy. Here is what it does in each case.
+The skill does not assume your tool has any particular ability, and it says so plainly if the tool has none. The rules for this are in the skill's research policy. Here is what it does in each case.
 
 - **It cannot search the web.** It asks you for sources. It does not propose any.
-- **It cannot fetch a page.** It tries other ways to read it: a search that returns the page's actual text, a helper that can fetch pages, and finally asking you to paste the text. A page title, a snippet or a URL is not reading, so it never goes ahead on one. If a fetch only returns a summary of the page rather than the page's own text, a figure or date from it is not accepted until it has been checked against the real page by some other route. If that is impossible, the claim is left out and listed as an open item.
-- **It cannot read a local file or extract a PDF.** It asks you to paste the text. A resume or job description it cannot read in full, or that comes back garbled or cut short, is asked for again. It never fills the gap from a filename or from the other document.
+- **It cannot read a page.** Before the first batch, the skill works out how your tool can read a page. It tries four ways in order and uses the first that works: a direct page-fetch tool; a web search that returns the page's actual text or passages, enough to quote the exact sentence a claim rests on; a helper that can fetch pages; and finally asking you to paste the page text. It tests this once with a real URL, remembers which one worked, and uses that for the whole run. A page title, a snippet or a URL is not reading, so it never goes ahead on one. If a fetch only returns a summary of the page rather than the page's own text, a figure or date from it is not accepted until it has been checked against the real page by some other route. If that is impossible, the claim is left out and listed as an open item.
+- **It cannot read a local file or extract a PDF.** It asks you to paste the text. A resume or job description it cannot read in full, or that comes back garbled or cut short, is not used: the skill asks you for the text. It never fills the gap from a filename or from the other document.
 - **It cannot write files.** It prints the guide's content in its reply, in the same structure. It also prints the whole manifest at the end of every batch and asks you to paste it back to resume. See [batches and resuming](batches-and-resuming.md) and [the manifest](manifest.md).
 - **It cannot ask you a question.** It states each assumption in its report and records it in the guide's run header marked `assumed`, or it stops.
 
