@@ -58,6 +58,12 @@ For an entry that fails, make the smallest change that fixes each failure:
 - **Missing opening or closing block**: add the block, written from the entry's own content. Do not replace text that is already there.
 - **Middle does not cover the mechanism or the consequence**: add what is missing. Keep the existing prose. A middle that has no bold heading is allowed but discouraged; add headings only on the text you add, never to the text already there.
 - **Over the ceiling**: split it as `references/answer-template.md` describes, and record the split in the manifest. Split on a natural boundary and carry every preserved item (section 2) into exactly one of the resulting entries.
+
+  Splitting is the one change that moves existing text between entries, so it is where an item can end up in no entry or in two. It has three required parts:
+
+  1. **Place the consequence deliberately.** The practical-consequence block goes with the part it is about. If it covers both parts, keep it with the part the reader meets first and make sure the other part's closing block still names the consequence. Do not copy it into both.
+  2. **Give each new part its own opening block.** The part that does not start with one needs it. Write it from sentences already in the text, adding at most one connecting sentence of your own, and add no new fact or number.
+  3. **Reconcile preserved items after the split.** List every preserved item (numbers, placeholders, "Say this:" scripts, project specifics) against the entry it now lives in, and confirm each appears in exactly one entry: none dropped, none duplicated. **No tool checks this.** A comparison of the whole document sees a number that has vanished but not one that moved to the wrong entry or was copied into two, which is why this step exists. Do it by reading, every time you split.
 - **Terms used before they are taught**: add prerequisite entries by `references/gap-fill.md`. The sourcing rules of `references/research-policy.md` apply to anything you add.
 
 Material you add from knowledge needs a source read this run, like any new entry. Material the user wrote is the user's, and the citation gate does not turn it into your claim. Leave it as it is.
