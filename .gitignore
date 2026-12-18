@@ -4,3 +4,8 @@ Python Interview.md
 
 # Specs, plans and working notes.
 docs/
+
+# Python virtualenv.
+.venv/
+__pycache__/
+.pytest_cache/
