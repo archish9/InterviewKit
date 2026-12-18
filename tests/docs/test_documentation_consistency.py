@@ -314,3 +314,43 @@ def test_prompts_page_is_listed_links_cleanly_and_owns_no_shared_numbers():
         assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
     for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
         assert owned not in page, owned
+
+
+def test_checker_page_says_first_that_it_is_not_part_of_the_skill():
+    t = doc("conformance-checker.md")
+    head = t[:600].lower()
+    assert "not part of the skill" in head
+    assert "never required" in head or "not required" in head
+
+
+def test_architecture_page_names_every_reference_file():
+    t = doc("architecture.md")
+    for name in ["answer-template", "research-policy", "gap-fill", "rewrite-mode",
+                 "part-a-resume", "jd-mapping", "manifest-format", "install"]:
+        assert f"references/{name}.md" in t, name
+
+
+def test_checker_page_names_the_real_flags_and_command():
+    t = doc("conformance-checker.md")
+    for flag in ("--manifest", "--original", "--part-a"):
+        assert flag in t, flag
+    assert ".venv/bin/python -m pytest tests -q" in t
+    low = t.lower()
+    assert "violation" in low and "warning" in low and "exit" in low
+    assert "terms table" in low
+
+
+def test_architecture_and_checker_pages_are_listed_link_cleanly_and_own_no_shared_numbers():
+    for name in ("architecture.md", "conformance-checker.md"):
+        assert name in PAGES, name
+        page = doc(name)
+        assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, target
+            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
+        for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+            assert owned not in page, (name, owned)
+
+
+def test_docs_tests_have_no_conftest_shadowing_the_conformance_one():
+    assert not (REPO / "tests" / "docs" / "conftest.py").exists()

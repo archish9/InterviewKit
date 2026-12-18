@@ -1,0 +1,75 @@
+# How the skill is built
+
+This page is for contributors and curious readers. You do not need it to use the skill. If you only want a guide, start with [building a guide](building-a-guide.md).
+
+The skill is a folder of plain markdown files. There is no code in it and nothing to compile. Your AI host reads the files, and the instructions in them are the whole product.
+
+## One router and eight references
+
+The folder has a short router, [`SKILL.md`](../skills/interview-prep/SKILL.md), and eight reference files in its `references/` folder. The router is the only file the host loads up front. It holds what must always be in mind: the seven rules, how to pick a mode, the list of capabilities, the batch loop and the self-check. It does not hold the detail. For that it points at a reference, in a table at the bottom, and the skill opens a reference only at the step that needs it.
+
+The reason for the split is size and drift. A single huge file would be read in full every time, and the same rule would end up written in several places and slowly disagree with itself. Each detail has one home, and the other files point to it instead of repeating it.
+
+| Reference | What it owns |
+| --- | --- |
+| `references/answer-template.md` | How one entry is written: block order, anchors, length limits, splitting, the index and the document scaffolding. |
+| `references/manifest-format.md` | The manifest: its six sections, the column order of each table, and the batch lifecycle. |
+| `references/research-policy.md` | How the skill finds and reads sources, the citation gate, and what happens when a fetch fails. |
+| `references/gap-fill.md` | Listing the terms an answer relies on, deciding which to teach, and putting them before first use. |
+| `references/rewrite-mode.md` | Rewriting an existing document: what is kept word for word, where output goes, and checking the result. |
+| `references/part-a-resume.md` | Building the personal half from a resume, spotting red flags, and never inventing a fact. |
+| `references/jd-mapping.md` | Mapping job description requirements to resume evidence, with honest gaps and bridge lines. |
+| `references/install.md` | Where to put the skill on each host and how to start it. |
+
+[Installing the skill](installation.md) explains the last one from the reader's side.
+
+## Markdown only
+
+Nothing in the skill runs. A host that can read files can use it, and so can a host that can only read what you paste. Any check the skill asks for is a check you do by reading your own output. The skill's Self-check section says so directly: a tool is never required.
+
+## Capabilities, not tool names
+
+Hosts name their tools differently, so the skill never does. The router lists six intents and tells the skill to use whatever the host offers for each:
+
+- fetch a page
+- search the web
+- read a file
+- extract a PDF
+- write a file
+- ask the user
+
+For each one it says what to do when the host has nothing for it. If it cannot fetch a page, it records the source as failed instead of writing from the URL's name. If it cannot search, it asks you for sources. If it cannot write files, it puts the content in its reply in the same structure. [Inputs and hosts](inputs-and-hosts.md) covers this from the user's side.
+
+A test pins this rule. `tests/conformance/test_skill_md.py` fails if the router names a particular host's tool, such as `WebFetch`, `WebSearch` or `mcp__`, or mentions `pytest`, `check_doc`, a `tests/` path or a `../` path. That last group matters as much as the first: the skill must not depend on anything outside its own folder, because you may install only that folder.
+
+## The batch loop
+
+A guide is built in staged batches, so no single pass has to hold all the sources in mind. The caps are in [the seven rules](the-seven-rules.md) and the step-by-step account is in [batches and resuming](batches-and-resuming.md). What matters architecturally is the memory between batches.
+
+The skill does not remember earlier batches by rereading the guide, which can run past thousands of lines. It writes a manifest, a small markdown file beside the guide, and the next batch reads only that. The manifest records the sources and their status, every question and its anchor, every taught term, each batch and the position to resume from, and the open items. Batch 0 creates it and writes no entries. Every batch ends by updating it, then stops and waits. If a host cannot keep files, the skill prints the manifest at the end of each batch and asks you to paste it back. [The manifest page](manifest.md) shows one.
+
+## Where each rule is enforced
+
+The rules are enforced in two ways, and the second is optional and covers only some of them.
+
+1. **By the instructions.** The router states each rule, and the reference that owns the detail says how to do it. The skill checks its own output by reading, using the Self-check list.
+2. **By the checker, where a rule can be checked mechanically.** The [conformance checker](conformance-checker.md) is a separate development tool that is not part of the skill. It covers what a program can see.
+
+| Rule | Where the checker helps | What only a read can catch |
+| --- | --- | --- |
+| Assume zero knowledge | Entry shape: opening block, closing block, a non-empty middle. | Whether the explanation actually teaches. |
+| Answers stay short | Answer length ceilings. | Whether a split reads naturally. |
+| Staged batches | A batch whose sources all failed must have written no entries. | Whether the batch was sensible in size. |
+| Terms before use | Order of use against the manifest's Terms table. | Terms nobody listed in that table. |
+| Rewrite mode | Lost or invented placeholders, dates and numbers. | A figure moved to the wrong entry, reworded scripts, whether the original was overwritten. |
+| Research, never guess | A claim-like number with no link nearby. | Whether the link really says what the entry claims. |
+| Rewrite preserves personal content | Same comparison as rewrite mode. | The same limits. |
+
+The checker has no test for the first rule's teaching quality or for the rule about overwriting your file. Those rest on the instructions and on your own read.
+
+## How the repository is arranged
+
+- `skills/interview-prep/` is the skill and the only thing to install.
+- `tests/conformance/` holds the checker and the tests that pin the skill's format.
+- `tests/docs/` holds tests for these documentation pages.
+- `documentation/` is this documentation.
