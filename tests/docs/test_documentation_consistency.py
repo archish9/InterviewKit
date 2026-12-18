@@ -21,3 +21,16 @@ def test_install_paths_extracts_paths_and_not_slash_commands():
 def test_pages_matches_the_files_on_disk():
     on_disk = sorted(str(p.relative_to(DOCS)) for p in DOCS.rglob("*.md")) if DOCS.is_dir() else []
     assert sorted(PAGES) == on_disk
+
+
+def test_hosts_strips_parentheticals_and_ignores_deeper_headings():
+    sample = "# Install\n\n## Claude Code (verified 2026-12-18)\n\n### Not a host\n\n## Any other host\n"
+    assert hosts(sample) == ["Claude Code", "Any other host"]
+
+
+def test_repo_links_keeps_relative_targets_and_drops_urls_and_fragments():
+    sample = (
+        "[a](install.md) [b](../skills/x.md#topic-y) "
+        "[c](https://example.com/x) [d](#local)\n"
+    )
+    assert repo_links(sample) == ["install.md", "../skills/x.md#topic-y"]
