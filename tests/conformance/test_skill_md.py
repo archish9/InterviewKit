@@ -46,13 +46,13 @@ def test_skill_md_states_the_batch_caps_verbatim():
     assert "4 sources" in t and "12 new entries" in t
 
 
-RULE_CUES = [
-    r"zero knowledge",
-    r"split",
-    r"staged batches",
-    r"before the answer that uses",
+RULE_CUES = [  # every cue is drawn from the rule's body, never its bold title
+    r"the reader is learning the subject from this document",
+    r"split it into narrower sub-questions",
+    r"never read everything and write everything in one pass",
+    r"a term used before its teaching entry is a defect",
     r"never overwrite.*separate output.*personal sections",
-    r"research, never guess.*no guesswork",
+    r"could not source is left out or marked unverified",
     r"never fabricate a metric.*\*add: .*placeholder.*timeline",
 ]
 
