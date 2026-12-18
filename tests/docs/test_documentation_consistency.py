@@ -247,3 +247,42 @@ def test_rewrite_page_covers_its_topics():
     low = doc("rewriting-a-document.md").lower()
     for cue in ["*add:", "say this", "splitting", "before source", "open items", "left alone"]:
         assert cue in low, cue
+
+
+def test_resume_page_covers_all_six_red_flag_classes():
+    t = doc("your-resume.md").lower()
+    for cue in ["gap", "title mismatch", "tenure", "career switch",
+                "no stated measurement", "future"]:
+        assert cue in t, cue
+
+
+def test_personal_pages_use_only_schematic_illustrations():
+    for name in ["your-resume.md", "job-description.md"]:
+        t = doc(name)
+        assert "*add:" in t
+        assert "Company X" in t or "Role Y" in t
+
+
+def test_personal_pages_are_listed_link_cleanly_and_hide_private_files():
+    for name in ("your-resume.md", "job-description.md"):
+        assert name in PAGES
+        page = doc(name)
+        assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
+            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+        for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+            assert owned not in page, (name, owned)
+
+
+def test_resume_page_states_the_no_resume_rule():
+    low = doc("your-resume.md").lower()
+    assert "no part a" in low
+    assert "invent" in low
+
+
+def test_job_description_page_covers_ratings_and_unrated_case():
+    low = doc("job-description.md").lower()
+    for cue in ["strong", "partial", "weak", "gap", "bridge line", "unrated",
+                "awaiting", "no resume"]:
+        assert cue in low, cue

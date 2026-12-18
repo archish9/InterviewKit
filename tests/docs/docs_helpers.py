@@ -11,7 +11,8 @@ PAGES: tuple = ("the-seven-rules.md", "installation.md",
                "examples/kafka-consumer-groups.md", "examples/kafka-consumer-groups.manifest.md",
                "output-format.md", "batches-and-resuming.md", "manifest.md",
                "inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md",
-               "building-a-guide.md", "rewriting-a-document.md")
+               "building-a-guide.md", "rewriting-a-document.md",
+               "your-resume.md", "job-description.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
 
