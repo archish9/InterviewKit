@@ -354,3 +354,70 @@ def test_architecture_and_checker_pages_are_listed_link_cleanly_and_own_no_share
 
 def test_docs_tests_have_no_conftest_shadowing_the_conformance_one():
     assert not (REPO / "tests" / "docs" / "conftest.py").exists()
+
+
+def test_nothing_links_into_the_gitignored_docs_folder():
+    # a docs/ link resolves on this machine and 404s on GitHub, so existence checks miss it
+    targets = [(REPO, "README.md")] + [(DOCS, p) for p in PAGES if p.endswith(".md")]
+    for base, name in targets:
+        path = base / name
+        if path.is_file():
+            assert "docs/superpowers" not in path.read_text(encoding="utf-8"), name
+
+
+def test_no_documentation_page_names_the_private_guides():
+    private = ["AI_Interview_Master_Guide_ready", "Python Interview.md"]
+    for p in PAGES:
+        if p.endswith(".md"):
+            t = (DOCS / p).read_text(encoding="utf-8")
+            for name in private:
+                assert name not in t, (p, name)
+
+
+def test_contributing_page_explains_the_drift_test_and_local_only_enforcement():
+    t = doc("contributing.md").lower()
+    assert "test_documentation_consistency" in t
+    assert "no continuous integration" in t or "runs locally" in t
+
+
+def test_task11_pages_are_listed_link_cleanly_and_own_no_shared_numbers():
+    for name in ("design-decisions.md", "contributing.md"):
+        assert name in PAGES, name
+        page = doc(name)
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+        for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+            assert owned not in page, (name, owned)
+
+
+def test_design_decisions_page_points_at_no_path_under_the_private_docs_folder():
+    t = doc("design-decisions.md")
+    assert "docs/" not in t.replace("documentation/", "")
+    low = t.lower()
+    for cue in ["seven rules", "staged batches", "fails closed", "router", "no checker",
+                "three heading forms", "214"]:
+        assert cue in low, cue
+
+
+def test_design_decisions_page_links_the_owners_instead_of_restating_them():
+    links = repo_links(doc("design-decisions.md"))
+    for target in ("architecture.md", "conformance-checker.md"):
+        assert target in links, target
+
+
+def test_contributing_page_lists_the_real_host_tool_ban_list():
+    t = doc("contributing.md")
+    assert ".venv/bin/python -m pytest tests -q" in t
+    assert "test_skill_md_names_no_host_specific_tools" in t
+    for banned in ["WebFetch", "WebSearch", "Bash(", "mcp__", "str_replace_editor",
+                   "Read tool", "Grep", "pytest", "check_doc"]:
+        assert banned in t, banned
+
+
+def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
+    t = doc("contributing.md")
+    assert "references/install.md" in t and "installation.md" in t
+    low = t.lower()
+    assert "both directions" in low
+    assert "conftest.py" in t
