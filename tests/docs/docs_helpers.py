@@ -15,7 +15,7 @@ PAGES: tuple = ("the-seven-rules.md", "installation.md",
                "your-resume.md", "job-description.md", "prompts.md",
                "architecture.md", "conformance-checker.md",
                "design-decisions.md", "contributing.md",
-               "getting-started.md")
+               "getting-started.md", "README.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
 
@@ -51,3 +51,18 @@ def repo_links(text: str) -> list:
     targets = re.findall(r"\]\(([^)\s]+)\)", text)
     return [t for t in targets
             if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", t) and not t.startswith("#")]
+
+
+def parse_frontmatter(markdown: str) -> dict:
+    """Parse simple `key: value` YAML frontmatter delimited by `---` lines."""
+    lines = markdown.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    data = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if ":" in line:
+            key, _, value = line.partition(":")
+            data[key.strip()] = value.strip().strip("\"'")
+    return data

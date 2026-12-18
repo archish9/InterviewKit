@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links
+from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links, RECOMMENDED_CLAUDE_CODE_PATH, parse_frontmatter
 
 
 def test_license_is_mit_naming_the_year_and_holder():
@@ -448,3 +448,60 @@ def test_getting_started_is_listed_links_cleanly_and_owns_no_shared_numbers():
         assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
     for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
         assert owned not in page, owned
+
+
+def test_readme_links_every_documentation_page():
+    links = set(repo_links(read(REPO / "README.md")))
+    missing = [p for p in PAGES if p.endswith(".md") and f"documentation/{p}" not in links]
+    assert missing == []
+
+
+def test_every_repository_link_resolves():
+    broken = []
+    files = [REPO / "README.md"] + [DOCS / p for p in PAGES if p.endswith(".md")]
+    for path in files:
+        for target in repo_links(read(path)):
+            resolved = path.parent / target.split("#", 1)[0]
+            if not resolved.exists():
+                broken.append((str(path.relative_to(REPO)), target))
+    assert broken == []
+
+
+def test_readme_quick_start_prompt_is_one_the_skill_description_triggers_on():
+    readme = read(REPO / "README.md")
+    description = parse_frontmatter(read(SKILL_DIR / "SKILL.md"))["description"]
+    quoted = re.findall(r'"([^"\n]{20,})"', readme)
+    assert any(q in description for q in quoted), quoted
+
+
+def test_readme_claude_code_path_matches_the_installation_page():
+    assert RECOMMENDED_CLAUDE_CODE_PATH in read(REPO / "README.md")
+    assert RECOMMENDED_CLAUDE_CODE_PATH in doc("installation.md")
+
+
+def test_readme_states_seven_distinct_rules():
+    # scope to the rules section, so an earlier numbered list cannot stand in for it
+    body = read(REPO / "README.md")
+    sections = re.split(r"^## ", body, flags=re.M)
+    rules_section = [s for s in sections if re.match(r".*rules", s.splitlines()[0], re.I)]
+    assert len(rules_section) == 1, "exactly one heading names the rules"
+    rules = [l for l in rules_section[0].splitlines() if re.match(r"\s*\d+\.\s", l)]
+    assert len(rules) == 7 and len(set(rules)) == 7
+
+
+def test_documentation_index_lists_every_page_and_both_reading_orders():
+    text = read(DOCS / "README.md")
+    links = set(repo_links(text))
+    missing = [p for p in PAGES if p != "README.md" and p not in links]
+    assert missing == []
+    assert re.search(r"^##.*first[- ]time", text, re.I | re.M)
+    assert re.search(r"^##.*contributor", text, re.I | re.M)
+
+
+def test_index_pages_own_no_shared_numbers_and_name_no_private_files():
+    for text in (read(REPO / "README.md"), read(DOCS / "README.md")):
+        for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+            assert owned not in text
+        assert "AI_Interview_Master_Guide_ready" not in text
+        assert "Python Interview.md" not in text
+        assert not re.search(r"\]\((\.\./)*docs/", text)
