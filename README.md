@@ -31,7 +31,7 @@ mkdir -p ~/.claude/skills
 cp -r skills/interview-prep ~/.claude/skills/
 ```
 
-Then restart Claude Code if it is already running, so it sees the new folder. Type `/interview-prep`, or just ask for interview prep. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
+Then type `/interview-prep`, or just ask for interview prep. If it does not appear, [troubleshooting](documentation/troubleshooting.md) covers it. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
 
 ## Try it
 
