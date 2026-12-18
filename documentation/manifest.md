@@ -41,6 +41,6 @@ The skill writes the position after each entry lands, not only at the end, so a 
 Some hosts cannot write or keep files between sessions. In that case:
 
 1. At the end of every batch, the skill prints the whole manifest in its reply.
-2. When you want to go on, paste the manifest back to the skill.
+2. When you want to go on, paste the manifest back to the skill and say `continue`.
 
 Do not skip this. A resume without the manifest starts the plan over.
