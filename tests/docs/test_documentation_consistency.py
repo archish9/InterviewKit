@@ -492,7 +492,7 @@ def test_readme_states_seven_distinct_rules():
         2: ["short", "split"],
         3: ["batches"],
         4: ["before"],
-        5: ["explicitly", "overwrit"],
+        5: ["explicitly", "overwrit", "exact"],
         6: ["unverified", "sourc"],
         7: ["add:", "metric"],
     }
