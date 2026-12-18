@@ -3,7 +3,9 @@ AI_Interview_Master_Guide_ready.md
 Python Interview.md
 
 # Specs, plans and working notes.
-/docs/
+docs/
+# Exception: the documentation test harness lives in tests/docs/ and must be tracked.
+!tests/docs/
 
 # Python virtualenv.
 .venv/
