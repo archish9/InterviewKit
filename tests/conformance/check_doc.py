@@ -251,16 +251,14 @@ def slugify(question: str) -> str:
 
 def assign_anchors(questions: list[str]) -> list[str]:
     """Slugs in document order; a repeat gets `-2`, then `-3`, and so on."""
-    seen: dict[str, int] = {}
     taken: set[str] = set()
     out: list[str] = []
     for q in questions:
         base = slugify(q)
-        n = seen.get(base, 0) + 1
-        anchor = base
-        while n > 1 and (anchor := f"{base}-{n}") in taken:
+        anchor, n = base, 1
+        while anchor in taken:
             n += 1
-        seen[base] = n
+            anchor = f"{base}-{n}"
         taken.add(anchor)
         out.append(anchor)
     return out

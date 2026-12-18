@@ -89,3 +89,26 @@ def test_link_outside_markers_does_not_count():
 def test_missing_markers_reported():
     md = conformant_entry_text("topic-a")
     assert any("marker" in v.lower() for v in check_index(md, parse_entries(md)))
+
+
+def test_natural_slug_equal_to_generated_suffix_is_still_unique():
+    anchors = assign_anchors(["Same", "Same", "Same 2"])
+    assert len(set(anchors)) == 3
+    assert anchors[:2] == ["topic-same", "topic-same-2"]
+
+
+def test_truncation_cut_lands_exactly_on_dash():
+    # slug is 62 chars; character at index 60 is '-', so the cut is a word boundary
+    s = slugify("a" * 54 + " b")
+    assert s == "topic-" + "a" * 54 and len(s) == 60
+
+
+def test_truncation_cut_lands_mid_word_backs_up():
+    s = slugify("a" * 20 + " " + "b" * 40)
+    assert s == "topic-" + "a" * 20
+
+
+def test_truncation_61_char_slug_with_dash_just_inside_cut():
+    # 61-char slug; index 59 is '-', index 60 is 'b' -> back up to the dash
+    s = slugify("a" * 53 + " b")
+    assert s == "topic-" + "a" * 53
