@@ -61,3 +61,53 @@ def test_part_a_reference_forbids_fabrication_and_bounds_the_exemption():
                 "situation, task and action", "never pick the reason",
                 "is **not** exempt from anything else"]:
         assert cue in text, cue
+
+
+JD = "jd-mapping.md"
+BANNED_PATHS = ["tests/", "check_doc", "../", "conftest", "fixtures", "index:start", "index:end"]
+
+
+def _jd_text() -> str:
+    return (REFERENCES / JD).read_text(encoding="utf-8").lower()
+
+
+def test_jd_reference_defines_the_mapping_table_and_bridge_lines():
+    text = _jd_text()
+    for cue in ["requirement", "evidence", "gap", "bridge line"]:
+        assert cue in text
+    for banned in BANNED_PATHS:
+        assert banned not in text, banned
+
+
+def test_jd_reference_bounds_bridge_lines():
+    # each cue guards one clause of the bridge-line rule
+    text = _jd_text()
+    for cue in ["never claims experience the resume does not support",
+                "because, so, in-order-to",          # no invented connective
+                "including, for example",            # open enumeration
+                "is not on the list",                # closed-list reasoning forbidden
+                "what you would truthfully say",
+                "*add: "]:
+        assert cue in text, cue
+
+
+def test_jd_reference_defines_each_strength_rating_by_resume_evidence():
+    text = _jd_text()
+    for cue in ["strong:", "partial:", "weak:", "gap:",
+                "a rating is a judgment", "never raised", "when in doubt, rate lower",
+                "stated on the resume"]:
+        assert cue in text, cue
+
+
+def test_jd_reference_reads_jd_by_probe_and_never_infers():
+    text = _jd_text()
+    for cue in ["references/research-policy.md", "local-document probe", "paste",
+                "never infer", "filename", "references/part-a-resume.md"]:
+        assert cue in text, cue
+
+
+def test_jd_reference_makes_the_rest_of_the_guide_jd_aware():
+    text = _jd_text()
+    for cue in ["deep-dive", "depth", "likely probe", "references/answer-template.md",
+                "references/manifest-format.md"]:
+        assert cue in text, cue
