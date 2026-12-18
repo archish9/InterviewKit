@@ -8,7 +8,7 @@ The skill is a folder of plain markdown files. There is no code in it and nothin
 
 The folder has a short router, [`SKILL.md`](../skills/interview-prep/SKILL.md), and eight reference files in its `references/` folder. The router is the only file the host loads up front. It holds what must always be in mind: the seven rules, how to pick a mode, the list of capabilities, the batch loop and the self-check. It does not hold the detail. For that it points at a reference, in a table at the bottom, and the skill opens a reference only at the step that needs it.
 
-The reason for the split is size and drift. A single huge file would be read in full every time, and the same rule would end up written in several places and slowly disagree with itself. Each detail has one home, and the other files point to it instead of repeating it.
+The split is so that each detail has one home. The other files point to it instead of repeating it.
 
 | Reference | What it owns |
 | --- | --- |
@@ -40,7 +40,7 @@ Hosts name their tools differently, so the skill never does. The router lists si
 
 For each one it says what to do when the host has nothing for it. If it cannot fetch a page, it records the source as failed instead of writing from the URL's name. If it cannot search, it asks you for sources. If it cannot write files, it puts the content in its reply in the same structure. [Inputs and hosts](inputs-and-hosts.md) covers this from the user's side.
 
-A test pins this rule. `tests/conformance/test_skill_md.py` fails if the router names a particular host's tool, such as `WebFetch`, `WebSearch` or `mcp__`, or mentions `pytest`, `check_doc`, a `tests/` path or a `../` path. That last group matters as much as the first: the skill must not depend on anything outside its own folder, because you may install only that folder.
+A test pins this rule. `tests/conformance/test_skill_md.py` fails if the router names a particular host's tool, such as `WebFetch`, `WebSearch` or `mcp__`, or mentions `pytest`, `check_doc`, a `tests/` path or a `../` path. That last group matters as much as the first: the skill must not depend on anything outside its own folder.
 
 ## The batch loop
 
@@ -59,13 +59,13 @@ The rules are enforced in two ways, and the second is optional and covers only s
 | --- | --- | --- |
 | Assume zero knowledge | Entry shape: opening block, closing block, a non-empty middle. | Whether the explanation actually teaches. |
 | Answers stay short | Answer length ceilings. | Whether a split reads naturally. |
-| Staged batches | A batch whose sources all failed must have written no entries. | Whether the batch was sensible in size. |
+| Staged batches | Only the fail-closed half: a batch whose sources all failed must have written no entries. Nothing checks the batch cap. | Whether each batch stayed within the cap. |
 | Terms before use | Order of use against the manifest's Terms table. | Terms nobody listed in that table. |
-| Rewrite mode | Lost or invented placeholders, dates and numbers. | A figure moved to the wrong entry, reworded scripts, whether the original was overwritten. |
-| Research, never guess | A claim-like number with no link nearby. | Whether the link really says what the entry claims. |
-| Rewrite preserves personal content | Same comparison as rewrite mode. | The same limits. |
+| Rewrite mode | None. Nothing checks that your file is left unoverwritten or that personal sections are left alone. | All of it: read only. |
+| Research, never guess | A version, price, percentage or year with no link nearby. | Whether the link really says what the entry claims, and any unlinked claim that is not one of those kinds. |
+| Rewrite preserves personal content | Lost or invented placeholders, dates and numbers, when you give the checker the original. | A figure moved to the wrong entry, reworded scripts. |
 
-The checker has no test for the first rule's teaching quality or for the rule about overwriting your file. Those rest on the instructions and on your own read.
+The checker has no test for the first rule's teaching quality, and none for rewrite mode's rules about overwriting your file and leaving personal sections alone. Those rest on the instructions and on your own read.
 
 ## How the repository is arranged
 
