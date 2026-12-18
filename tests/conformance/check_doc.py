@@ -654,6 +654,11 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     heading starts with any of these strings. `manifest_path` lists questions
     from outside the guide (a manifest file, see parse_manifest). With a manifest, term order runs
     against its Terms table, known anchors being its Questions anchors.
+
+    A manifest also brings check_failed_batch: a batch whose every source
+    failed must have emitted no entries. So a conformant document can still
+    fail when given a manifest, because the manifest is where "we never
+    actually read anything" is recorded. Its 'warn:' lines stay warnings.
     """
     markdown = Path(path).read_text(encoding="utf-8")
     entries = parse_entries(markdown)
@@ -672,6 +677,7 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     # anchor is absent from the guide are the ones that stand for outside questions.
     here = {e.anchor for e in entries}
     report.add(check_duplicate_questions(entries, [q["question"] for q in manifest.questions if q["anchor"] not in here]))
+    report.add(check_failed_batch(manifest))
     if manifest.terms:
         report.add(check_term_order(entries, manifest.terms, {q["anchor"] for q in manifest.questions}))
     return report

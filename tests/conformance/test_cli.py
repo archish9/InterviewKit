@@ -122,3 +122,26 @@ def test_difference_between_frame_is_not_a_duplicate():
           "What’s the difference between set and frozenset?"]
     assert check_duplicate_questions([make_entry(question=q) for q in qs], []) == []
     assert check_duplicate_questions([make_entry(question="What is a token?")], ["What is a token? Is it a word?"]) != []
+
+
+def test_clean_guide_with_all_sources_failed_manifest_fails(tmp_path, capsys):
+    doc = write_clean_doc(tmp_path)
+    manifest = tmp_path / "m.md"
+    manifest.write_text(read_fixture("all_sources_failed.manifest.md"), encoding="utf-8")
+    # The manifest records no entries, so only the guide's own entries could contradict it:
+    # add a Questions row for batch 1, as a batch that wrongly emitted entries would.
+    manifest.write_text(manifest.read_text().replace(
+        "<!-- questions: none -->", "| what-is-x | What is X? | 1 | 62 | seed | |"), encoding="utf-8")
+    assert any("every source failed" in v for v in check_document(doc, manifest_path=manifest).violations)
+    assert main([str(doc), "--manifest", str(manifest)]) == 1
+    assert "every source failed" in capsys.readouterr().out
+
+
+def test_all_failed_manifest_with_unrecognised_status_only_warns_when_logged(tmp_path):
+    doc = write_clean_doc(tmp_path)
+    manifest = tmp_path / "m.md"
+    manifest.write_text(read_fixture("all_sources_failed.manifest.md").replace(
+        "| failed |", "| failed (403) |"), encoding="utf-8")
+    report = check_document(doc, manifest_path=manifest)
+    assert any("unrecognised" in w for w in report.warnings)
+    assert not any("unrecognised" in v for v in report.violations)
