@@ -141,3 +141,38 @@ def test_failure_missing_from_open_items_is_reported():
 def test_batch_with_one_fetched_source_may_emit_entries():
     m = parse_manifest(read_fixture("example.manifest.md"))
     assert check_failed_batch(m) == []   # batch 1 has a fetched source and entries
+
+
+def _failed():
+    return parse_manifest(read_fixture("all_sources_failed.manifest.md"))
+
+
+def test_failed_source_with_blank_batch_is_reported():
+    m = _failed()
+    m.sources[0]["batch"] = ""
+    assert any("no batch" in v for v in check_failed_batch(m))
+
+
+def test_unrecognised_status_warns():
+    m = _failed()
+    m.sources[0]["status"] = "failed (403)"
+    assert any(v.startswith("warn:") and "unrecognised" in v for v in check_failed_batch(m))
+
+
+def test_open_item_url_match_is_exact_not_substring():
+    m = _failed()
+    m.sources[0]["url"] = "https://example.com/paywalled"
+    m.open_items = ["Failed fetch: https://example.com/paywalled-2 (403)",
+                    "Failed fetch: https://example.com/gone (404)"]
+    assert any("paywalled" in v for v in check_failed_batch(m))
+    m.open_items[0] = "Failed fetch: https://example.com/paywalled (403)."
+    assert check_failed_batch(m) == []
+
+
+def test_substitute_source_row_makes_batch_not_all_failed():
+    m = _failed()
+    m.sources.append({"url": "https://example.com/official", "status": "fetched",
+                      "date": "2026-12-18", "batch": "1"})
+    m.questions.append({"anchor": "a", "question": "Q?", "batch": "1", "word_count": "100",
+                        "origin": "seed", "split_from": ""})
+    assert check_failed_batch(m) == []

@@ -589,21 +589,34 @@ def parse_manifest(markdown: str) -> Manifest:
 
 
 _FAILED_STATUSES = {"failed", "unreachable"}
+_KNOWN_STATUSES = _FAILED_STATUSES | {"proposed", "pending", "fetched"}
+_URL_TOKEN = re.compile(r"https?://[^\s)>\]]+")
 
 
 def check_failed_batch(manifest: Manifest) -> list[str]:
     """A batch whose every source failed emits no entries and logs every failure.
 
-    For each batch number that has sources, all of them failed or unreachable:
-    no Questions row may carry that batch number, and each failed URL must
-    appear in an Open items line. Sources with no batch number (pending) and
-    batches with at least one readable source are not judged here.
+    Fails closed. For each batch number whose sources are all failed or
+    unreachable: no Questions row may carry that batch number, and each failed
+    URL must appear, as an exact URL token, in an Open items line. A failed or
+    unreachable source with a blank Batch cell cannot be attributed to a batch,
+    so it is itself a problem. A status outside the documented set (a typo, or
+    'failed (403)') is reported as a 'warn:' and counts as not failed. Pending
+    or proposed sources with no batch, and batches with a read source, are not
+    judged here. A batch with no Sources rows is not judged either.
     """
+    problems = []
     by_batch: dict[str, list[dict]] = {}
     for s in manifest.sources:
-        if s["batch"].strip():
-            by_batch.setdefault(s["batch"].strip(), []).append(s)
-    problems = []
+        status = s["status"].strip().lower()
+        batch = s["batch"].strip()
+        if status not in _KNOWN_STATUSES:
+            problems.append(f"warn: source {s['url']}: unrecognised status '{s['status']}'; not counted as failed")
+        if status in _FAILED_STATUSES and not batch:
+            problems.append(f"source {s['url']} is {status} but has no batch number; its failure cannot be checked")
+        if batch:
+            by_batch.setdefault(batch, []).append(s)
+    logged = {u.rstrip(".,;:") for item in manifest.open_items for u in _URL_TOKEN.findall(item)}
     for batch, srcs in by_batch.items():
         if not all(s["status"].strip().lower() in _FAILED_STATUSES for s in srcs):
             continue
@@ -611,8 +624,8 @@ def check_failed_batch(manifest: Manifest) -> list[str]:
             if q["batch"].strip() == batch:
                 problems.append(f"batch {batch}: every source failed but entry '{q['anchor']}' was emitted")
         for s in srcs:
-            if not any(s["url"] in item for item in manifest.open_items):
-                problems.append(f"batch {batch}: failed source {s['url']} is not logged under Open items")
+            if s["url"].strip() not in logged:
+                problems.append(f"batch {batch}: failed source '{s['url']}' is not logged under Open items")
     return problems
 
 

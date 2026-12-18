@@ -1,6 +1,6 @@
 # Research policy
 
-This is the rule behind the guide's trust. A guide that teaches a confident falsehood is worse than no guide, because the reader will say it aloud in an interview. **Do not guess.** Every fact in the guide comes from something you actually read in this run, or it stays out.
+This is the rule behind the guide's trust. A guide that teaches a confident falsehood is worse than no guide, because the reader will say it aloud in an interview. **Do not guess.** Every specific fact in the guide comes from something you actually read in this run, or it stays out. Section 5a says what little may come from knowledge.
 
 This skill runs on several platforms with different tools. Nothing here names a tool. Each step describes an intent. Use whichever mechanism your host provides for it.
 
@@ -9,7 +9,7 @@ This skill runs on several platforms with different tools. Nothing here names a 
 Before the first batch, find out how this host can read a page. Try these in order and use the first that works:
 
 1. A direct page-fetch tool: give it a URL, get the page text.
-2. A web-search tool that returns page content or extracts.
+2. A web-search tool that returns the page's actual text or passages. A passage long enough to answer from, taken from the page, counts as reading that passage. A result title or a one-line snippet does not: it tells you a page exists, not what it says.
 3. A subagent that can fetch pages: delegate the URL, ask it for the text relevant to the question.
 4. Ask the user to paste the page text.
 
@@ -33,7 +33,7 @@ URLs the user supplies are the seed, not optional reading. Fetch each one, recor
 
 1. Search on the subject plus the role and the seniority, for example the subject, "senior ML engineer", and the stack.
 2. Prefer official documentation, standards bodies, specifications and other primary sources. Rank aggregator listicles, interview-question dumps and content farms last.
-3. Assemble a candidate list. Give each candidate one line: what it is and why it earns a place.
+3. Assemble a candidate list. **Every candidate must be a result a search returned in this run.** Never propose a URL from memory, and never write the one-line "why it earns a place" for a page you did not see in results. Give each candidate one line: what it is and why it earns a place, drawn from the result. **If the host cannot search, do not list candidates: ask the user to supply sources.**
 4. **Get approval in batch 0 before spending research on the list.** Record approved sources as `proposed`, then fetch them in batch 1 onward. Do not read forty pages and then ask.
 
 ## 5. The citation gate
@@ -48,7 +48,14 @@ The link syntax and where links sit in an entry are owned by `references/answer-
 
 **The gate is deliberately noisy.** On the real guides roughly half its hits are false positives on illustrative figures inside worked examples. That is by design: it surfaces candidates for a reviewer to judge. Do not rewrite a worked example to dodge it, and do not invent a link to silence it.
 
-**The gate is the floor, not the whole standard.** The standing intent is wider: every non-obvious claim should trace to something you read. That is not a per-entry checkbox. The real guides carry about 0.3 links per entry, and a stricter gate would make output visibly denser than the guides this skill imitates. Be honest about the claim, and add a link when a reader would doubt it.
+**The gate is the floor, not the whole standard.** Section 6 says what else must be sourced. The real guides carry about 0.3 links per entry, so the gate is not a link for every sentence.
+
+## 5a. What may come from knowledge
+
+- **Explanatory prose about stable, well-established mechanics may be written from knowledge**: how binary floating point works, what a hash table is. A citation per sentence would contradict the guides this format imitates.
+- **Every entry still rests on at least one source actually read for its topic.** Knowledge may shape the explanation. It may not be the only thing behind the entry.
+- **Anything specific is cited without exception**: numbers, versions, product and model names, dates, API surfaces, defaults, limits, and any behaviour that could have changed. If you are not confident a mechanism is both stable and well-established, read a source instead of recalling it.
+- **Label invented figures in worked examples as illustrative**: "suppose 200 requests", not a bare number a reader will repeat as fact in an interview. A figure you made up to teach with is illustrative and must say so. A figure that describes the world is a claim and needs a link.
 
 ## 6. Cross-check what looks stale
 
@@ -59,7 +66,7 @@ Interview-question pages are frequently out of date. When a source asserts somet
 A page can return 403, sit behind a paywall, need JavaScript to render, or be a dead link.
 
 1. Search for the same material elsewhere: an official copy, a mirror, the same author's other page, the documentation it summarises.
-2. If you find it, read it, and cite that page.
+2. If you find it, read it, and cite that page. Record the substitute as its own row in the Sources table, in the same batch, status `fetched`. The original keeps its `failed` or `unreachable` row and its Open items line, so the manifest shows both what failed and what replaced it.
 3. If nothing substantiates it, log it under Open items as `Failed fetch: <url> (<reason>)`, set the source's status to `failed` or `unreachable`, and **leave the claim out**.
 
 **Never fill the gap from memory.** Not "I know this one", not "it is probably", not a plausible number. The failure goes in the manifest; the guide stays honest.
