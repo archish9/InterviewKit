@@ -84,10 +84,36 @@ def test_duplicate_question_across_batches_is_reported():
 
 
 def test_duplicate_within_document_is_reported():
-    es = [make_entry(question="What is a token?"), make_entry(question="What's a token")]
+    es = [make_entry(question="How does KV caching work?"),
+          make_entry(question="How does KV caching actually work?")]
     assert check_duplicate_questions(es, []) != []
 
 
 def test_distinct_questions_are_clean():
     es = [make_entry(question="What is a token?"), make_entry(question="How does KV caching work?")]
     assert check_duplicate_questions(es, ["What is prefill versus decode?"]) == []
+
+
+def test_duplicate_with_extra_content_words_still_reported():
+    # brief case plus an extra word: must clear the Jaccard bound with margin
+    es = [make_entry(question="What is a token?")]
+    assert check_duplicate_questions(es, ["What is a token? Is it a word or a subword?"]) != []
+
+
+def test_question_diluted_below_boundary_is_not_reported():
+    # 1 shared word of 5 content words: Jaccard 0.2, just below DUP_JACCARD 0.25
+    es = [make_entry(question="What is a token?")]
+    q = "What is a token? Is it a word, a subword, a character, or a byte?"
+    assert check_duplicate_questions(es, [q]) == []
+
+
+def test_contraction_is_not_a_content_word():
+    es = [make_entry(question="What's a token?")]
+    assert check_duplicate_questions(es, ["What is a token?"]) != []
+
+
+def test_link_must_be_first_line_of_next_paragraph():
+    near = "It costs $5 per million tokens.\n\n[Pricing](https://example.com/p)\n"
+    far = "It costs $5 per million tokens.\n\nSee below.\n[Pricing](https://example.com/p)\n"
+    assert check_citation_gate(make_entry(body=near)) == []
+    assert check_citation_gate(make_entry(body=far)) != []
