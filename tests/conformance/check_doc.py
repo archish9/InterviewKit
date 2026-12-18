@@ -422,6 +422,10 @@ def _paragraphs(body: str) -> list[tuple[str, str]]:
     ]
 
 
+def _norm_claim(claim: str) -> str:
+    return re.sub(r"\s+", "", claim.lower())
+
+
 def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
     """Flag paragraphs with a claim-like number and no link.
 
@@ -435,19 +439,33 @@ def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
     paragraph, satisfies the gate. Small incidental numbers ("3 steps") are
     not claims.
 
-    The closing `**Interview-ready answer.**` paragraph is exempt: it repeats
-    what the body already stated and cited, and carries no links in speech.
+    The closing `**Interview-ready answer.**` paragraph needs no link of its own
+    (speech carries none), but each claim in it must also appear in an earlier
+    body paragraph that is linked; a claim found only in the speech is flagged.
+    Paragraphs after the closing block (`**Try it.**`) are gated as usual.
     """
     out = []
+    pattern = _CLAIM_WITH_YEAR if years else _CLAIM
+    cited: set[str] = set()      # claims in linked paragraphs seen so far
     for text, following in _paragraphs(entry.body):
+        plain = _MD_LINK.sub("", text)
+        linked = bool(_MD_LINK.search(text) or _MD_LINK.search(following))
         if text.startswith(f"**{CLOSING}"):
-            break
-        match = (_CLAIM_WITH_YEAR if years else _CLAIM).search(_MD_LINK.sub("", text))
-        if match and not _MD_LINK.search(text) and not _MD_LINK.search(following):
+            for m in pattern.finditer(plain):
+                if _norm_claim(m.group(0)) not in cited:
+                    out.append(
+                        f"line {entry.line_no} '{entry.question}': '{m.group(0).strip()}' in the "
+                        "spoken answer is not cited in the body above it"
+                    )
+            continue
+        match = pattern.search(plain)
+        if match and not linked:
             out.append(
                 f"line {entry.line_no} '{entry.question}': '{match.group(0).strip()}' "
                 "in a paragraph with no inline link"
             )
+        if linked:
+            cited.update(_norm_claim(m.group(0)) for m in pattern.finditer(plain))
     return out
 
 

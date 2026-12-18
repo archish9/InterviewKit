@@ -196,3 +196,22 @@ def test_negative_contraction_stem_is_stripped_for_any_verb():
     for neg, plain in (("couldn't", "could"), ("wasn't", "was"), ("hasn't", "has")):
         es = [make_entry(question=f"Why {neg} the cache warm?")]
         assert check_duplicate_questions(es, [f"Why {plain} the cache warm?"]) != [], neg
+
+
+def test_uncited_figure_in_block_after_the_closing_answer_is_still_gated():
+    body = (
+        "**In plain words.** x.\n\n**How it works.** y.\n\n"
+        "**Interview-ready answer.** \"x.\"\n\n"
+        "**Try it.** Costs rose 40% in 2024.\n"
+    )
+    out = check_citation_gate(make_entry(body=body))
+    assert out and any("'40%'" in m for m in out)
+
+
+def test_figure_only_in_the_spoken_answer_is_flagged():
+    body = (
+        "**In plain words.** x.\n\n**How it works.** y ([p](https://e.com)).\n\n"
+        "**Interview-ready answer.** \"Costs 40% in 2024 and $5 more.\"\n"
+    )
+    out = check_citation_gate(make_entry(body=body))
+    assert any("'40%'" in m for m in out) and any("'2024'" in m for m in out) and any("'$5'" in m for m in out)
