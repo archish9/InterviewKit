@@ -5,7 +5,8 @@ instead of reviewed by eye. Layout (later checks extend the sections below):
 
   1. Parsing        - parse_entries / Entry
   2. Block checks   - check_blocks
-  (length, anchor, term-order and citation checks land after block checks)
+  3. Length limits  - word_counts / check_lengths
+  (anchor, term-order and citation checks land after length limits)
 
 Format: an entry is a `### Q. <question>` heading, optionally preceded by an
 `<a id="slug"></a>` line. Its answer opens with `**In plain words.**`, closes
@@ -162,6 +163,8 @@ def check_blocks(entry: Entry, part_a: bool) -> list[str]:
 
 # --- 3. Length limits -------------------------------------------------------
 
+# Target ranges: only the maximum is enforced (warn above it). The minimums are
+# informational documentation of the measured range; short answers do not warn.
 BODY_TARGET = (250, 450)
 BODY_CEILING = 600
 READY_TARGET = (60, 120)

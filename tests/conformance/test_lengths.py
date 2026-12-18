@@ -43,3 +43,37 @@ def test_fenced_code_and_table_rows_are_not_counted():
     entry = make_entry(body=body)
     assert word_counts(entry)[0] < 20
     assert check_lengths(entry) == []
+
+
+def _exact(body_words: int = 300, ready_words: int = 90):
+    body = (
+        "**In plain words.** " + " ".join(["w"] * (body_words - 3)) + "\n\n"
+        "**How it works.** \n\n"
+        f"**Interview-ready answer.** {' '.join(['r'] * ready_words)}\n"
+    )
+    return make_entry(body=body)
+
+
+def _body_n(n: int):
+    # opening marker is 3 tokens, "**How it works.**" adds 3 more
+    return _exact(n - 3, 90)
+
+
+def test_body_boundaries():
+    assert word_counts(_body_n(450))[0] == 450
+    assert check_lengths(_body_n(450)) == []
+    assert word_counts(_body_n(451))[0] == 451
+    assert all(v.startswith("warn:") for v in check_lengths(_body_n(451)))
+    assert check_lengths(_body_n(451))
+    assert all(v.startswith("warn:") for v in check_lengths(_body_n(600)))
+    assert check_lengths(_body_n(600))
+    assert any(not v.startswith("warn:") for v in check_lengths(_body_n(601)))
+
+
+def test_ready_boundaries():
+    assert check_lengths(_exact(300, 120)) == []
+    assert all(v.startswith("warn:") for v in check_lengths(_exact(300, 121)))
+    assert check_lengths(_exact(300, 121))
+    assert all(v.startswith("warn:") for v in check_lengths(_exact(300, 150)))
+    assert check_lengths(_exact(300, 150))
+    assert any(not v.startswith("warn:") for v in check_lengths(_exact(300, 151)))
