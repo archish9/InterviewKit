@@ -4,7 +4,7 @@ This page shows you where to put the `interview-prep` skill on each host, and ho
 
 ### What you install
 
-Install the whole `interview-prep` folder. That means `SKILL.md` and the `references/` folder next to it. Never `SKILL.md` alone: it points to eight files in `references/`, and it cannot do its job without them.
+Install the whole `interview-prep` folder. That means `SKILL.md` and the `references/` folder next to it. Never `SKILL.md` alone: it points to eight files in `references/`, and on its own it is not enough.
 
 ## Claude Code
 
@@ -34,14 +34,14 @@ To start it, ask for interview prep in plain words. The skill's description is w
 
 One point is unconfirmed. The platform documentation says skills run in a virtual machine where Claude reads `SKILL.md` and any file it references, loading each file only when needed, and it lists claude.ai as supporting custom skills. So the layout is expected to work. But the Help Center page does not itself say that reference files are read on demand, and this was not tested in a live Claude.ai session.
 
-If the references are not being read, or code execution is off, paste two things at the start of your conversation, then ask for the guide:
+You can tell the references are not being read if a reply ignores the entry format, cites no reference, or says it cannot open files. If code execution is off, the skill cannot run at all. In either case, paste two things at the start of your conversation, then ask for the guide:
 
 1. The section of `SKILL.md` titled "The seven non-negotiable rules".
 2. The section titled "Entry format" from `references/answer-template.md`.
 
 With only those two, the model can write correct entries. It will not have the procedures for the manifest, research, gap-fill, rewrite, resume or job description steps, so keep each batch small.
 
-Other locations: none. Claude.ai has no folder path, only the upload.
+Other locations: this page lists none, because the steps above are an upload rather than a folder path.
 
 ## Codex
 
@@ -56,7 +56,7 @@ To start it, in the Codex CLI or IDE extension run `/skills` or type `$interview
 Other locations:
 
 - For one repository, use `.agents/skills/interview-prep/` in the working directory, or in any parent directory up to the repository root.
-- For a whole machine, an administrator can use `/etc/codex/skills`.
+- Admin location: `/etc/codex/skills`.
 
 ## Antigravity
 
@@ -85,5 +85,7 @@ If your host has no skill folder, use its nearest instruction file. Put "The sev
 This is a general fallback, not a documented install for any named host.
 
 ### About the licence
+
+This note applies to every host above, however you install.
 
 The `LICENSE` file lives at the root of the repository: see [LICENSE](../LICENSE). It does not travel with an installed copy of the folder, so copying `interview-prep` on its own leaves the licence behind.
