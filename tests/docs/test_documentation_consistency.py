@@ -1,6 +1,9 @@
 import re
+import hashlib
 import subprocess
 import sys
+
+import pytest
 
 from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links
 
@@ -136,5 +139,19 @@ def test_the_provenance_header_names_all_three_repairs():
 def test_the_provenance_header_sits_above_an_unedited_guide_body():
     src = REPO / "docs" / "superpowers" / "notes" / "acceptance-output" / "kafka-consumer-groups.md"
     shipped = read(DOCS / "examples" / "kafka-consumer-groups.md")
-    if src.exists():  # the source is gitignored; present only on the author's machine
-        assert shipped.endswith(read(src))
+    if not src.exists():
+        pytest.skip("preserved original is gitignored; body is pinned by hash instead")
+    assert shipped.endswith(read(src))
+
+
+# The acceptance run's output, from the title to the end of the file. This must
+# only change when the example is deliberately replaced by a new run.
+EXAMPLE_BODY_LENGTH = 28840
+EXAMPLE_BODY_SHA256 = "3bbc9182c3971eefef995650b0b1ea7b7edddfa66751a7fbeb1f860a816ebc0a"
+
+
+def test_the_example_body_is_pinned_by_hash():
+    raw = (DOCS / "examples" / "kafka-consumer-groups.md").read_bytes()
+    body = raw[raw.index(b"# Kafka consumer groups"):]
+    assert len(body) == EXAMPLE_BODY_LENGTH
+    assert hashlib.sha256(body).hexdigest() == EXAMPLE_BODY_SHA256
