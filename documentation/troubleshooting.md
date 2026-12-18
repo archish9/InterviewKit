@@ -5,7 +5,7 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 ## The skill does not trigger
 
 - **Cause.** The skill is not installed where your tool looks, only part of the folder was installed, or, on a host that has a switch for the skill, the switch is off. The skill is the whole `interview-prep` folder, `SKILL.md` plus its `references/` folder. `SKILL.md` alone is not enough.
-- **Fix.** Check the location for your tool on [the installation page](installation.md). Hosts change their layouts, and the page links to each host's own documentation. Where a host offers it, start the skill by name, as that page describes. Where there is a switch for the skill, check it is on. You can try asking for interview prep in plain words, since the skill's description is what matches your request. The installation notes describe plain-words use for all four hosts.
+- **Fix.** Check the location for your tool on [the installation page](installation.md). Hosts change their layouts, and the page links to each host's own documentation. Where a host offers it, start the skill by name, as that page describes. Where there is a switch for the skill, check it is on. You can try asking for interview prep in plain words, since the skill's description is what matches your request. The installation notes say a matching request can trigger the skill on every host listed there.
 
 ## The tool cannot fetch pages
 
