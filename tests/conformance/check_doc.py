@@ -366,10 +366,11 @@ def check_citation_gate(entry: Entry) -> list[str]:
     return out
 
 
+# Contraction stems (isn, don, ...) are deliberately a partial list; see review notes.
 _STOPWORDS = frozenset(
     "a an the is are was were be do does did what why how when which who whom whose "
     "of in on at to for with and or it its this that these those can i you we vs versus "
-    "s t d m re ve ll don doesn didn isn aren wasn weren won about".split()
+    "s t d m re ve ll don doesn didn isn aren wasn weren about".split()
 )
 DUP_OVERLAP = 0.8   # |A&B| / min(|A|,|B|): catches a question contained in a longer one
 DUP_JACCARD = 0.3   # |A&B| / |A|B|: with the overlap bound this caps the length ratio;

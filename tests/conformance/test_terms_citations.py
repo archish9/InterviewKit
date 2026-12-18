@@ -115,7 +115,7 @@ def test_contraction_is_not_a_content_word():
 
 
 def test_negative_contraction_is_not_a_content_word():
-    es = [make_entry(question="Isn't a token a word?")]
+    es = [make_entry(question="Isn't a token?")]
     assert check_duplicate_questions(es, ["What is a token word?"]) != []
 
 
