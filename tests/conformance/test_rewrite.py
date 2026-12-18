@@ -15,8 +15,11 @@ def test_dropped_date_is_reported():
     assert check_preservation("Dec 2016 - Apr 2025 at Crest.\n", "Several years at Crest.\n") != []
 
 
-def test_already_conformant_entry_is_unchanged_by_rewrite():
-    # Review Focus 5
+def test_specific_heading_entry_is_already_conformant():
+    # Weak by design: no rewrite function exists to call, because a model following the prose
+    # does the rewriting. This only guards the fixture. Review Focus 5 (leave a conformant
+    # entry alone) is really guarded by section 4a of references/rewrite-mode.md and by the
+    # acceptance runs recorded in the task report.
     src = read_fixture("already_conformant_source.md")
     assert check_blocks(parse_entries(src)[0], part_a=False) == []
     assert "**How it works.**" not in src   # it uses specific middle headings, and must keep them
@@ -47,3 +50,16 @@ def test_lost_bare_numbers_and_units_are_reported():
     ]
     for original, rewritten, token in cases:
         assert any(token in v and "lost" in v for v in check_preservation(original, rewritten)), token
+
+
+def test_numbers_with_attached_units_are_reported():
+    cases = [("p95 200ms", "200ms"), ("cut 10x", "10x"), ("a 30-day plan", "30"),
+             ("8GB, 40k users", "8GB"), ("8GB, 40k users", "40k"), ("2.5M rows", "2.5M"),
+             ("3-4 weeks", "4"), ("p95 under load", "p95")]
+    for original, token in cases:
+        out = check_preservation(original + "\n", "A rewritten line.\n")
+        assert any(token in v and "lost" in v for v in out), (original, out)
+
+
+def test_multiplier_sign_variants_match():
+    assert check_preservation("TTFT 2.07\u00d7 faster.\n", "TTFT 2.07x faster.\n") == []

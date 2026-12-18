@@ -663,7 +663,9 @@ _MONTH_YEAR = re.compile(
     r"\b(" + "|".join(m + r"[a-z]*" for m in _MONTHS) + r")\.?,?\s+((?:19|20)\d{2})\b", re.I
 )
 _PERCENT = re.compile(r"\d[\d,]*(?:\.\d+)?\s?%")
-_BARE_NUMBER = re.compile(r"(?<![\w.#-])\d[\d,]*(?:\.\d+)?(?![\w-])")
+# A number with its unit or multiplier attached ("200ms", "10x", "8GB", "40k", "2.5M", "30-day" -> "30").
+# `(?<![\w.#])` skips digits inside identifiers ("B.1.2", "topic-2"); p95/p99 are kept whole.
+_BARE_NUMBER = re.compile(r"\bp\d{2,3}\b|(?<![\w.#])\d(?:[\d,]*\d)?(?:\.\d+)?[A-Za-z\u00b5\u00d7]*")
 _LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.M)
 _ANCHOR_TAG = re.compile(r'<a id="[^"]*"></a>')
 _LINK_TARGET = re.compile(r"\]\(#[^)]*\)")
@@ -683,7 +685,7 @@ def _preservable(text: str) -> tuple[set[str], set[str], set[str]]:
     metrics = {re.sub(r"[\s,]", "", m) for m in _PERCENT.findall(text)}
     text = _PERCENT.sub(" ", text)
     for n in _BARE_NUMBER.findall(text):
-        n = n.replace(",", "")
+        n = n.replace(",", "").replace("\u00d7", "x")
         (dates if re.fullmatch(r"(?:19|20)\d{2}", n) else metrics).add(n)
     return placeholders, dates, metrics
 

@@ -56,7 +56,7 @@ When you catch yourself reasoning "this would read more consistently if I..." ab
 For an entry that fails, make the smallest change that fixes each failure:
 
 - **Missing opening or closing block**: add the block, written from the entry's own content. Do not replace text that is already there.
-- **Middle does not cover the mechanism or the consequence**: add what is missing. Keep the existing prose. A middle that has no bold heading is allowed but discouraged; add headings only when you are adding text anyway.
+- **Middle does not cover the mechanism or the consequence**: add what is missing. Keep the existing prose. A middle that has no bold heading is allowed but discouraged; add headings only on the text you add, never to the text already there.
 - **Over the ceiling**: split it as `references/answer-template.md` describes, and record the split in the manifest. Split on a natural boundary and carry every preserved item (section 2) into exactly one of the resulting entries.
 - **Terms used before they are taught**: add prerequisite entries by `references/gap-fill.md`. The sourcing rules of `references/research-policy.md` apply to anything you add.
 
@@ -64,7 +64,7 @@ Material you add from knowledge needs a source read this run, like any new entry
 
 ### 4c. Personal sections follow their own rules
 
-A section that holds the user's own content (the intro, resume questions, project deep-dives, behavioural answers) is exempt from the mandatory blocks. Its entries are scripts, not explanations, and forcing an opening block onto a prepared answer breaks the script. Ask the user which sections are personal if the document does not say, and run the checker with those sections marked, if you run it. In these sections the rewrite is often close to a no-op, and that is the right result.
+A section that holds the user's own content (the intro, resume questions, project deep-dives, behavioural answers) is exempt from the mandatory blocks. Its entries are scripts, not explanations, and forcing an opening block onto a prepared answer breaks the script. Ask the user which sections are personal if the document does not say; if they do not answer, treat the section as personal and leave it alone, and run the checker with those sections marked, if you run it. In these sections the rewrite is often close to a no-op, and that is the right result.
 
 ## 5. Anchors
 
@@ -74,7 +74,7 @@ A section that holds the user's own content (the intro, resume questions, projec
 - A question that is removed or renamed: record the old anchor and the new one in the manifest (Open items, or the Questions row), so a broken link can be traced.
 - Entries that are new get anchors by the rule in `references/answer-template.md`.
 
-Heading forms differ between old guides (`## Q.`, `### Q.`, `### Q:`). Leave each as found unless the entry is being rewritten anyway. The heading form is not a reason to touch an entry.
+Heading forms differ between old guides (`## Q.`, `### Q.`, `### Q:`). An entry that is rewritten keeps its heading form unless the heading itself fails a rule. The heading form is never a reason to touch an entry, and being in the middle of an edit is not a reason to normalise it.
 
 ## 6. Order of work
 
