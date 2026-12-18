@@ -344,12 +344,14 @@ def check_term_order(
 
     `terms_table` maps a term to the anchor of the entry that teaches it. Per term:
       1. Teaching anchor among `entries`: any entry positioned before it that
-         uses the term (case-insensitive, whole word) is a violation.
+         uses the term (case-insensitive, whole word) is a violation, unless
+         that entry's body links to the teaching anchor (`](#anchor)`): a
+         navigable forward reference, reported as a `warn:`. The link test is
+         entry-wide, so any link to that anchor in the body softens every
+         early use of the term in that entry; the anchor must still match.
       2. Teaching anchor not among `entries` but in `known_anchors` (the guide's
          anchors from the manifest): taught in an earlier batch, so earlier in
          the document. No violation.
-         If that earlier entry links to the teaching anchor (`](#anchor)`), it
-         is a navigable forward reference and is reported as a `warn:`.
       3. Anchor in neither: a stale manifest row. Reported as a `warn:`.
     `required_terms` lists terms that must have a Terms row (e.g. from a
     glossary or the batch plan); one that an entry uses but `terms_table`

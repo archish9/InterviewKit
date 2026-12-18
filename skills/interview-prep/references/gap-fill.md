@@ -2,7 +2,7 @@
 
 Supplied URLs and question lists are a **seed**, not the boundary of the guide. The reader is assumed to know nothing about the subject, and a sourced question that leans on a term nobody teaches leaves them stuck. After a batch's seed answers are drafted, gap-fill adds the entries that make the path followable. This file is the procedure. Entry format, the anchor rule and length limits live in `references/answer-template.md`. The manifest's sections and the batch lifecycle live in `references/manifest-format.md`. Sourcing and the citation gate live in `references/research-policy.md`. Follow those; do not copy them here.
 
-**The term inventory is your job, not a tool's.** The checker verifies *order* for terms that are in the Terms table, and it flags an untabled term only if you pass that term in `required_terms`. It does not read your answers and find terms. Deciding which terms matter is a judgment about meaning, and only you can make it. Whatever inventory you build in step 1 is what you pass in as `required_terms`. A term you leave off the inventory is a term nothing will catch.
+**The term inventory and the order check are your duties, done by reading.** No tool finds terms for you, and none is required. Deciding which terms matter is a judgment about meaning ("prefill" carries an answer, "the" does not), and only you can make it. Step 1 builds the inventory by reading your drafted entries; step 5 checks order by reading the Terms table against entry positions. Where the host has a shell and the repository's checker, it can verify order faster, and the inventory is what you pass it as `required_terms`. Without it, you have lost nothing: the duties are the same, and a term you leave off the inventory is a term nothing will catch.
 
 ## The six steps
 
@@ -35,9 +35,7 @@ Separately from the inventory, ask what a reader with zero background needs befo
 
 Being self-generated is not grounds for answering from memory. A prerequisite question feels easy ("everyone knows what a token is"), which makes it the most tempting place to write unsourced material. The rules of `references/research-policy.md` apply in full, and section 5a in particular:
 
-- Knowledge may supply only the explanation of a mechanism, never a concrete particular (a number, name, version, default, limit, date, API surface, or the behaviour of a named product). Each of those needs a link to a page read in this run.
-- The entry must rest on a source read in this run that covers the mechanism it explains, not merely its subject area. If no page read covers it, read one first. If none can be found, leave the entry out and log it under Open items.
-- An illustrative figure must be grammatically hypothetical ("suppose a prompt holds 200 tokens") and must not describe a real system.
+Section 5a is the rule: knowledge supplies the explanation of a mechanism and never a concrete particular, the entry must rest on a source read this run that covers the mechanism it explains, and an illustrative figure must be grammatically hypothetical. What is specific to gap-fill: if no page read covers the prerequisite's mechanism, read one first, and if none can be found, leave the entry out and log it under Open items. The prerequisite is then a gap in the guide, which the user can see, not a paragraph from memory.
 
 ### 5. Order prerequisites before first use
 
@@ -45,7 +43,7 @@ Within the part, place each teaching entry before the first entry that uses its 
 
 `(see [prefill](#what-is-prefill))`
 
-The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Reordering is always preferred. The linked form is the sanctioned fallback for the unavoidable case: the order check reports it as a warning, not a violation, because the link lets a reader jump to the definition and come back. An early use with no link is still a violation, since it leaves the reader stuck. The link must point at the teaching entry's anchor. The teaching entry may sit in either direction from its uses, and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes.
+The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Reordering is always preferred. The linked form is the sanctioned fallback for the unavoidable case: the order check reports it as a warning, not a violation, because the link lets a reader jump to the definition and come back. An early use with no link is still a violation, since it leaves the reader stuck. The link must point at the teaching entry's anchor. The same link form works backward too (`see [token](#what-is-a-token)` to an entry already passed), and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes.
 
 ### 6. Mark origin in the manifest
 
@@ -53,7 +51,7 @@ Set `Origin` to `gap-fill` in the Questions table for every entry added by steps
 
 ## When gap-fill would overflow the batch
 
-A batch holds at most 12 new entries (`references/manifest-format.md`). Seed entries count, and so do gap-fill entries. Suppose the batch's seed answers leave eleven untaught load-bearing terms and the cap is twelve.
+The batch cap in `references/manifest-format.md` counts seed and gap-fill entries together. Suppose the seed answers leave eleven untaught load-bearing terms and the cap leaves room for twelve entries in all, so the seed entries themselves would not fit alongside eleven teachers.
 
 1. Do not exceed the cap, and do not drop terms silently.
 2. Rank the untaught terms: first those used in the interview-ready answers, then those carrying a central claim, then the rest.
@@ -68,4 +66,4 @@ The batch then stops at the cap as usual, and the user approves before the next 
 - Every inventory term is either in the Terms table with a teaching entry at or before its first use, or logged under Open items.
 - Every gap-fill entry has a source read this run and covers the mechanism it explains.
 - Every gap-fill entry is marked `gap-fill` in the Questions table.
-- The inventory was passed as `required_terms` when the checker ran.
+- You re-read the batch's entries against the Terms table and found no use ahead of its teaching entry (or, where a checker is available, it agrees and the inventory was passed as `required_terms`).

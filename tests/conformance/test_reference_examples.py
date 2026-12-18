@@ -29,7 +29,7 @@ def test_gap_fill_reference_states_the_six_step_procedure():
     for cue in ["term inventory", "terms table", "foundational", "before first use",
                 "origin", "required_terms", "load-bearing", "(see [", "5a",
                 "references/answer-template.md", "references/manifest-format.md",
-                "references/research-policy.md"]:
+                "references/research-policy.md", "overflow", "open items", "cap"]:
         assert cue.lower() in text, cue
-    for banned in ["tests/", "check_doc.py", "index:start", "index:end"]:
+    for banned in ["tests/", "check_doc.py", "../", "conftest", "fixtures", "index:start", "index:end"]:
         assert banned not in text, banned
