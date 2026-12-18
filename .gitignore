@@ -9,3 +9,6 @@ docs/
 .venv/
 __pycache__/
 .pytest_cache/
+
+# Superpowers SDD scratch.
+.superpowers/
