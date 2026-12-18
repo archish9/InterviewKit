@@ -73,7 +73,10 @@ def make_entry(**overrides) -> Entry:
 
 def write_clean_doc(tmp_path) -> Path:
     path = Path(tmp_path) / "clean.md"
-    path.write_text("## Part B: Concepts\n\n" + conformant_entry_text(), encoding="utf-8")
+    path.write_text("<!-- INDEX:START -->\n- [What is X?](#what-is-x)\n<!-- INDEX:END -->\n\n"
+        "## Part B: Concepts\n\n" + conformant_entry_text(),
+        encoding="utf-8",
+    )
     return path
 
 

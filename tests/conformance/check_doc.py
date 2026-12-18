@@ -26,7 +26,10 @@ inline bold emphasis is therefore treated as a block heading (heuristic).
 Fenced code blocks (``` ... ```) are ignored when finding entries, headings
 and bold-headed blocks, so documents that document this format pass.
 """
+import argparse
 import re
+import sys
+from pathlib import Path
 from dataclasses import dataclass, field
 
 OPENING = "In plain words"
@@ -34,7 +37,7 @@ CLOSING = "Interview-ready answer"
 
 _FENCE = re.compile(r"^\s*```")
 _ANCHOR = re.compile(r'^\s*<a id="([^"]+)"></a>\s*$')
-_Q_HEADING = re.compile(r"^### Q\.\s*(.*?)\s*$")
+_Q_HEADING = re.compile(r"^#{2,3} Q[.:]\s*(.*?)\s*$")
 _H3 = re.compile(r"^### ")
 _H1_H2 = re.compile(r"^#{1,2} +(.*?)\s*$")
 _BOLD_LEAD = re.compile(r"^\*\*([^*]+?)\*\*")
@@ -48,6 +51,9 @@ class Entry:
     part: str
     middle_headings: list[str] = field(default_factory=list)
     line_no: int = 0
+    # Every enclosing h1/h2 heading (outermost first). `part` is only the nearest one,
+    # which misses an h1 `# Part A` containing h2 sections.
+    ancestors: list[str] = field(default_factory=list)
 
 
 # --- 1. Parsing -------------------------------------------------------------
@@ -83,6 +89,7 @@ def parse_entries(markdown: str) -> list[Entry]:
     lines = markdown.splitlines()
     entries: list[Entry] = []
     part = ""
+    h1 = ""
     current: dict | None = None
     in_fence = False
 
@@ -94,6 +101,7 @@ def parse_entries(markdown: str) -> list[Entry]:
                 anchor=current["anchor"], question=current["question"], body=body,
                 part=current["part"], middle_headings=_middle_headings(body),
                 line_no=current["line_no"],
+                ancestors=[h for h in (current["h1"], current["part"]) if h],
             ))
             current = None
 
@@ -120,7 +128,7 @@ def parse_entries(markdown: str) -> list[Entry]:
         if qm:
             close()
             current = {"anchor": pending_anchor, "question": qm.group(1), "part": part,
-                       "line_no": i + 1, "lines": []}
+                       "line_no": i + 1, "lines": [], "h1": h1}
             pending_anchor = None
             continue
         if _H3.match(line):
@@ -131,6 +139,8 @@ def parse_entries(markdown: str) -> list[Entry]:
         if hm:
             close()
             part = hm.group(1)
+            if line.startswith("# "):
+                h1 = part
             pending_anchor = None
             continue
         if current is not None:
@@ -320,7 +330,8 @@ def check_term_order(entries: list[Entry], terms_table: dict[str, str]) -> list[
 
 _MD_LINK = re.compile(r"\[[^\]]*\]\([^)\s]+\)")
 _CLAIM = re.compile(
-    r"\bv?\d+\.\d+(?:\.\d+)*\b"      # version-like: 3.1, v2.0.1
+    r"\bv\d+(?:\.\d+)+\b"              # v-prefixed version: v2.0, v2.0.1
+    r"|\b\d+\.\d+\.\d+\b"               # three-part version: 1.2.3 (bare 0.75, 3.12 are too often arithmetic or product names)
     r"|[$\u20ac\u00a3]\s?\d"             # currency amount
     r"|\d\s?%"                            # percentage
     r"|\b(?:19|20)\d{2}\b"               # four-digit year
@@ -350,7 +361,7 @@ def _paragraphs(body: str) -> list[tuple[str, str]]:
 
 
 def check_citation_gate(entry: Entry) -> list[str]:
-    """Flag paragraphs with a version, currency amount, percentage or year and no link.
+    """Flag paragraphs with a v-prefixed or three-part version, currency amount, percentage or year and no link.
 
     A markdown link in the same paragraph, or on the line right after it,
     satisfies the gate. Small incidental numbers ("3 steps") are not claims.
@@ -370,7 +381,9 @@ def check_citation_gate(entry: Entry) -> list[str]:
 _STOPWORDS = frozenset(
     "a an the is are was were be do does did what why how when which who whom whose "
     "of in on at to for with and or it its this that these those can i you we vs versus "
-    "s t d m re ve ll don doesn didn isn aren wasn weren about".split()
+    "s t d m re ve ll don doesn didn isn aren wasn weren about "
+    # question-frame words: shared by every 'difference between X and Y' question
+    "difference differences between differ explain".split()
 )
 DUP_OVERLAP = 0.8   # |A&B| / min(|A|,|B|): catches a question contained in a longer one
 DUP_JACCARD = 0.3   # |A&B| / |A|B|: with the overlap bound this caps the length ratio;
@@ -413,3 +426,71 @@ def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str
             if similar(sets[i], _content_words(q)):
                 out.append(f"line {e.line_no} '{e.question}': near-duplicate of earlier question '{q}'")
     return out
+
+
+# --- 6. Document runner and CLI ---------------------------------------------
+
+@dataclass
+class Report:
+    violations: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    entry_count: int = 0
+
+    def add(self, messages: list[str]) -> None:
+        for m in messages:
+            if m.startswith("warn:"):
+                self.warnings.append(m[len("warn:"):].strip())
+            else:
+                self.violations.append(m)
+
+
+def _read_manifest(path) -> list[str]:
+    """One earlier-batch question per line; blank lines, list bullets and `### Q.` prefixes are stripped."""
+    questions = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        line = re.sub(r"^\s*(?:[-*]\s+|###\s+Q\.\s*)", "", line).strip()
+        if line:
+            questions.append(line)
+    return questions
+
+
+def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
+    """Run every check on one document.
+
+    `part_a_sections`: an entry is Part A (block rules waived) when its `part`
+    heading starts with any of these strings. `manifest_path` lists questions
+    from earlier batches. Term order is not run (needs a terms table).
+    """
+    markdown = Path(path).read_text(encoding="utf-8")
+    entries = parse_entries(markdown)
+    report = Report(entry_count=len(entries))
+    for e in entries:
+        part_a = any(h.startswith(s) for h in (*e.ancestors, e.part) for s in part_a_sections)
+        report.add(check_blocks(e, part_a))
+        report.add(check_lengths(e))
+        if not part_a:  # Part A is the user's own resume facts, not citable claims
+            report.add(check_citation_gate(e))
+    report.add(check_anchors(entries))
+    report.add(check_index(markdown, entries))
+    report.add(check_duplicate_questions(entries, _read_manifest(manifest_path) if manifest_path else []))
+    return report
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Check an interview-prep guide against the format rules.")
+    parser.add_argument("doc")
+    parser.add_argument("--manifest", help="file of earlier-batch questions, one per line")
+    parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
+                        help="heading prefix of a Part A section (repeatable); exempt from block rules")
+    args = parser.parse_args(argv)
+    report = check_document(args.doc, args.manifest, tuple(args.part_a))
+    for w in report.warnings:
+        print(f"warning: {w}")
+    for v in report.violations:
+        print(f"violation: {v}")
+    print(f"{report.entry_count} entries, {len(report.violations)} violations, {len(report.warnings)} warnings")
+    return 1 if report.violations else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
