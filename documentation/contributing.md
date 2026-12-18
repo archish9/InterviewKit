@@ -29,6 +29,7 @@ The documentation tests are in `tests/docs/test_documentation_consistency.py`, w
 | A page owns a number it should not | A number belongs to one page and another page repeated it. | Link to the owning page instead of repeating the number. |
 | A link does not resolve | A page links to a file that does not exist. | Fix the path. Links are checked relative to the page. |
 | A page names a private file, or a path under the private docs folder | Material that is not published has leaked into a page. | Remove it and restate the point in your own words. |
+| A page-specific coverage test (troubleshooting symptoms, limits refusals, resume red flags, prompt situations, the example's provenance and manifest repairs) | A page lost an item its test expects. | The message names the missing item. Add it to the page it belongs to. |
 | The no-conftest test | A `conftest.py` was added in `tests/docs/`. | Delete it. See below. |
 | The contributing page test | This page lost its mention of the drift test or of local-only enforcement. | Put it back. |
 
@@ -45,7 +46,7 @@ Each detail in the skill has one home, listed in the table at the bottom of `SKI
 - Change a detail in the file that owns it, and nowhere else.
 - When another file needs the detail, point to the owner instead of copying it. A copy will drift.
 - Do not paste a reference's rules into `SKILL.md` to save a step. The router is short on purpose.
-- If you add a reference file, add a row for it to the router's table. A test checks that every file in `references/` is named there, and that every one named exists. That test uses a fixed list of reference names in `tests/conformance/test_skill_md.py`, so update the list too.
+- If you add a reference file, add a row for it to the router's table. The tests check a fixed list of reference names in `tests/conformance/test_skill_md.py`, so add the new file to that list too.
 
 ## Do not name host-specific tools in the skill
 
@@ -70,11 +71,11 @@ Where to install the skill is written twice: once for the skill, in `skills/inte
 To add a host:
 
 1. Read the host's own documentation, and note the page's URL and the date you read it.
-2. In `references/install.md`, add a section with a second-level heading, `## Host name`, with the verification date in brackets after the name. Under it, give the source URL and each install path, the way the existing sections do. Put each path in code quotes.
-3. In `installation.md`, add a section with the same host name as a second-level heading, without the bracketed date. Give the source URL, the date you read it, which path you recommend, and how to start the skill. Put each path in code quotes, spelled the same as in `install.md`.
+2. In `references/install.md`, add a section with a second-level heading, `## Host name`, with the verification date in parentheses after the name, as `(verified YYYY-MM-DD)`. Under it, give the source URL and each install path, the way the existing sections do. Put each path in code quotes.
+3. In `installation.md`, add a section with the same host name as a second-level heading, without the parenthesised date. Give the source URL, the date you read it, which path you recommend, and how to start the skill. Put each path in code quotes, spelled the same as in `install.md`.
 4. Keep "Any other host" as the last section in both files.
 5. Run the suite.
 
-The path check looks at code-quoted text that contains `skills` and either starts with a dot or has at least two slashes. Any code-quoted text of that shape in one file must also be in the other. A path in one file but not the other fails one direction, and the host list fails if the headings differ after the bracketed note is removed. Do not put a path that fits that shape in code quotes unless you mean it as an install path.
+The path check looks at code-quoted text that contains `skills` and either starts with a dot or has at least two slashes. Any code-quoted text of that shape in one file must also be in the other. A path in one file but not the other fails one direction, and the host list fails if the headings differ after the trailing parenthesis is removed. Do not put a path that fits that shape in code quotes unless you mean it as an install path.
 
 If you could not confirm something, say so on both pages in the same way, and keep the warning the tests look for.

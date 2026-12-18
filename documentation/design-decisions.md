@@ -12,15 +12,13 @@ Two other failures count just as much. One is a fabricated fact, because the rea
 
 ## Why seven rules
 
-Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived instead, from reading the hand-written guides the skill is meant to match, which hold the reader's real timeline, real project details and deliberate `*add: …*` placeholders for facts only the reader can supply. A rewrite that drops any of these cannot be repaired, so the skill states it as its own rule.
-
-The rules are a short list because the router has to keep them in mind all the time. A contributor change that adds an eighth rule has a cost: every rule is something the skill must check by reading its own output, and the [seven rules page](the-seven-rules.md) and its test quote the list word for word. Before adding a rule, ask whether it belongs in a reference file instead, where it is read only when it applies.
+Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived from reading existing guides. [The seven rules page](the-seven-rules.md) quotes the rule as the skill states it.
 
 ## Why staged batches and not one pass
 
 Source material is large. The hand-written guides the skill was calibrated against run to thousands of lines, and a finished guide can pass 5,000. Reading every source and writing every entry in a single pass would overload what the host can hold in mind across a long build.
 
-So a build is split into batches, each with a cap on how much it takes in. The skill also stops after every batch with a report and a line telling you how to continue, and it never starts the next batch on its own. You stay in control of the run and can approve, redirect or stop.
+So a build is split into batches, each with a cap on how much it takes in. The skill also stops after every batch with a report and a line telling you how to continue, and it never starts the next batch on its own.
 
 Staging only works if the next batch knows what the last one did. That is the job of the manifest, a small file beside the guide. A resuming batch reads the manifest and never rereads the guide, which is too long to read each time. Without the manifest, a later batch would ask again what an earlier one had already settled. The manifest is plain markdown rather than a data file so that any host can edit it without a parser. The caps themselves, and the loop, are owned by [batches and resuming](batches-and-resuming.md).
 
@@ -30,7 +28,7 @@ When a page cannot be fetched, or a claim cannot be traced to something read in 
 
 This is rule six applied to a bad day. A guide that teaches a confident falsehood is worse than a guide with a hole in it, because the reader trusts it. The same reasoning covers the extreme case: if every source in a batch failed, the batch writes no entries at all, reports what failed, and stops. It does not borrow the next batch's sources to look finished. You then decide whether to supply other sources, paste the text, or drop the topic.
 
-Knowledge is allowed to explain how something works. It is never allowed to supply a number, a name, a version, a default, a limit, a date or the behaviour of a named product. Those need a link to a page read in this run. If you change the research rules, keep that line where it is.
+What knowledge may and may not supply is set out in [the research policy](../skills/interview-prep/references/research-policy.md), in the section titled "What knowledge may supply". Read it before you change the research rules.
 
 ## Why a router and reference files
 
@@ -40,16 +38,14 @@ So `SKILL.md` is a short router, and each detail lives in one reference file tha
 
 ## Why no checker ships with the skill
 
-The skill has to run on hosts with different tools, and some of them have no shell or no way to run Python. So everything the skill asks for has to be possible by reading and writing plain markdown. A pipeline of scripts would have needed a markdown-only path as well, which means two paths for one job.
-
-The skill's checks are therefore reading checks, and the Self-check section says a tool is never required. A checker does exist, but it lives in `tests/conformance/` as development tooling. It is not copied into the skill folder, because a second copy would drift away from the tests that keep the first one honest. A host that has both a shell and the checker can use it as a faster route. A host without it loses only speed.
+The skill has to run on hosts with different tools, and some of them have no shell or no way to run Python. So everything the skill asks for has to be possible by reading and writing plain markdown. A script-driven pipeline was rejected for the same reason. The skill's checks are therefore reading checks, and the Self-check section says a tool is never required. A checker does exist, but it lives in `tests/conformance/` as development tooling. Shipping it inside the skill would contradict the markdown-only design and add a second source of truth, because a second copy would drift away from the tests that keep the first one honest. A host that has both a shell and the checker can use it as a faster route. A host without it loses only speed.
 
 ## How the entry format was calibrated
 
 The entry format was checked against two large hand-written interview guides. They are not in this repository, and this page says nothing about what is in them. What matters here is what the check taught the team about the checker and the format:
 
 - **The checker's parser saw a fraction of the entries.** The first version matched only one of three heading forms, and so found 77 of the 214 entries in the larger guide. The fix was to accept all three forms.
-- **Some checks had to be softer than first planned.** About half of the entries in the larger guide had a middle made of plain paragraphs and tables rather than bold-headed blocks, and some had optional blocks after the closing answer. Treating either as an error would have flagged most of a guide that was otherwise sound, so both became warnings. Only an empty middle is a violation.
+- **Two checks became warnings.** The check for a bold-headed middle could not describe the guides, because about half of their well-formed entries have an unlabelled middle. Optional blocks after the closing answer are deliberate in those guides, not mistakes. So both are warnings, and only an empty middle is a violation.
 - **The citation gate had to be taught what is not a claim.** Early versions flagged bare decimals such as a learning rate or a worked-example figure. The gate now flags named versions like a product name followed by a version, and dated facts, not arithmetic.
 - **The gate stays noisy on purpose.** Roughly half its hits on the real guides were illustrative figures inside worked examples. It exists to surface candidates for a reviewer to judge. Do not rewrite a worked example to get past it, and do not add a link you did not read.
 
