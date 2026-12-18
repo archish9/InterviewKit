@@ -59,26 +59,35 @@ def test_part_a_h1_covers_its_h2_subsections(tmp_path):
     assert main([str(path), "--part-a", "Part A"]) == 0
 
 
-def test_citation_gate_ignores_bare_decimals_but_keeps_v_and_three_part_versions():
+def test_citation_gate_ignores_bare_decimals_but_keeps_versions():
     """Calibration: 0.75, 2.5, 3.12 were arithmetic or product names in the real guides."""
     from check_doc import check_citation_gate
     from conftest import make_entry
-    for text in ("The ratio is about 0.75 words per token.", "Learning rate 0.1 then 0.01.", "Use Python 3.12 here."):
+    for text in ("The ratio is about 0.75 words per token.", "Learning rate 0.1 then 0.01."):
         assert check_citation_gate(make_entry(body=text)) == [], text
-    for text in ("Upgrade to v2.0 now.", "Pinned at 1.2.3 today."):
+    for text in ("Upgrade to v2.0 now.", "Pinned at 1.2.3 today.", "Use Python 3.12 here.",
+                 "GPT-4.1 handles it.", "Llama 3.3 is open."):
         assert check_citation_gate(make_entry(body=text)) != [], text
 
 
-def test_citation_gate_skipped_for_part_a(tmp_path):
-    """Calibration: Part A holds resume dates ('starting in 2014') that are not citable claims."""
-    body = (
-        "<!-- INDEX:START -->\n- [Q](#q)\n<!-- INDEX:END -->\n\n# Part A: You\n\n"
-        '<a id="q"></a>\n### Q. Why?\n\nI started in 2014.\n'
-    )
-    path = tmp_path / "a.md"
-    path.write_text(body, encoding="utf-8")
-    assert main([str(path), "--part-a", "Part A"]) == 0
-    assert any("2014" in v for v in check_document(path).violations)
+def test_part_a_skips_only_years_in_citation_gate(tmp_path):
+    """Part A years are resume dates; money, percentages and versions are still gated."""
+    def doc(text):
+        path = tmp_path / "a.md"
+        path.write_text(
+            "<!-- INDEX:START -->\n- [Q](#q)\n<!-- INDEX:END -->\n\n# Part A: You\n\n"
+            f'<a id="q"></a>\n### Q. Why?\n\n{text}\n', encoding="utf-8")
+        return path
+    assert main([str(doc("I started in 2014.")), "--part-a", "Part A"]) == 0
+    for claim in ("I earned $90,000.", "I cut cost 40%.", "I ran Python 3.12."):
+        assert main([str(doc(claim)), "--part-a", "Part A"]) == 1, claim
+    assert any("2014" in v for v in check_document(doc("I started in 2014.")).violations)
+
+
+def test_empty_part_a_prefix_is_rejected(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        main([str(write_clean_doc(tmp_path)), "--part-a", ""])
 
 
 def test_difference_between_frame_is_not_a_duplicate():

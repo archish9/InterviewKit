@@ -16,8 +16,9 @@ with `**Interview-ready answer.**`, with one or more bold-headed blocks in
 between. Part A entries (personal/resume content) are exempt.
 
 Known limit: whether the middle blocks actually cover mechanism and practical
-consequence is semantic and not machine-checkable. The structural rule
-enforced is only that at least one bold-headed middle block exists. Middle
+consequence is semantic and not machine-checkable. The only structural
+violation is an empty middle; a middle with no bold-headed block, or an
+optional block after the closing answer, is reported as a warning. Middle
 headings are free-form; no heading name is special-cased.
 
 A 'block' is any line starting with a `**Bold**` lead; a paragraph opening with
@@ -356,11 +357,13 @@ def check_term_order(entries: list[Entry], terms_table: dict[str, str]) -> list[
 _MD_LINK = re.compile(r"\[[^\]]*\]\([^)\s]+\)")
 _CLAIM = re.compile(
     r"\bv\d+(?:\.\d+)+\b"              # v-prefixed version: v2.0, v2.0.1
-    r"|\b\d+\.\d+\.\d+\b"               # three-part version: 1.2.3 (bare 0.75, 3.12 are too often arithmetic or product names)
+    r"|\b\d+\.\d+\.\d+\b"               # three-part version: 1.2.3
+    r"|\b[A-Z][A-Za-z]*[- ]\d+\.\d+\b"   # named two-part version: Python 3.12, GPT-4.1, Llama 3.3 (bare 0.75 is arithmetic)
     r"|[$\u20ac\u00a3]\s?\d"             # currency amount
     r"|\d\s?%"                            # percentage
-    r"|\b(?:19|20)\d{2}\b"               # four-digit year
 )
+_YEAR = r"\b(?:19|20)\d{2}\b"              # four-digit year
+_CLAIM_WITH_YEAR = re.compile(_CLAIM.pattern + "|" + _YEAR)
 
 
 def _paragraphs(body: str) -> list[tuple[str, str]]:
@@ -385,7 +388,7 @@ def _paragraphs(body: str) -> list[tuple[str, str]]:
     ]
 
 
-def check_citation_gate(entry: Entry) -> list[str]:
+def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
     """Flag paragraphs with a v-prefixed or three-part version, currency amount, percentage or year and no link.
 
     A markdown link in the same paragraph, or on the line right after it,
@@ -393,7 +396,7 @@ def check_citation_gate(entry: Entry) -> list[str]:
     """
     out = []
     for text, following in _paragraphs(entry.body):
-        match = _CLAIM.search(_MD_LINK.sub("", text))
+        match = (_CLAIM_WITH_YEAR if years else _CLAIM).search(_MD_LINK.sub("", text))
         if match and not _MD_LINK.search(text) and not _MD_LINK.search(following):
             out.append(
                 f"line {entry.line_no} '{entry.question}': '{match.group(0).strip()}' "
@@ -493,8 +496,8 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
         part_a = any(h.startswith(s) for h in (*e.ancestors, e.part) for s in part_a_sections)
         report.add(check_blocks(e, part_a))
         report.add(check_lengths(e))
-        if not part_a:  # Part A is the user's own resume facts, not citable claims
-            report.add(check_citation_gate(e))
+        # Part A years are the user's own resume dates; its money, % and versions stay gated.
+        report.add(check_citation_gate(e, years=not part_a))
     report.add(check_anchors(entries))
     report.add(check_index(markdown, entries))
     report.add(check_duplicate_questions(entries, _read_manifest(manifest_path) if manifest_path else []))
@@ -508,6 +511,8 @@ def main(argv=None) -> int:
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
                         help="heading prefix of a Part A section (repeatable); exempt from block rules")
     args = parser.parse_args(argv)
+    if any(not p.strip() for p in args.part_a):
+        parser.error("--part-a needs a non-empty heading prefix (an empty one matches every entry)")
     report = check_document(args.doc, args.manifest, tuple(args.part_a))
     for w in report.warnings:
         print(f"warning: {w}")
