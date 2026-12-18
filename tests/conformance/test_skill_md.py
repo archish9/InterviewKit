@@ -84,3 +84,11 @@ def test_checker_is_never_required():
     t = text().lower()
     assert "never required" in t or "no tool is required" in t
     assert "tests/" not in t and "../" not in t
+
+
+def test_every_reference_named_in_skill_md_exists_on_disk():
+    named = set(re.findall(r"references/([a-z0-9-]+)\.md", text()))
+    assert named == set(REFS)
+    refs_dir = SKILL.parent / "references"
+    for name in named:
+        assert (refs_dir / f"{name}.md").is_file(), name
