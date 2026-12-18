@@ -40,8 +40,8 @@ Columns, in order: `URL | Status | Date | Batch`.
 
 - **Status** is one of `proposed` (suggested, not yet approved), `pending` (approved, not yet fetched), `fetched`, `failed` (fetch errored, may be retried) or `unreachable` (gave up).
 - **Date** is the ISO date of the last status change.
-- **Batch** is the number of the batch that fetched or tried it. Leave it empty while the source is `proposed` or `pending`.
-- **Lifecycle.** Batch 0 proposes sources as `proposed`. When the user approves the plan, set them to `pending`. A batch sets each source it works on to `fetched`, `failed` or `unreachable`, and records its own number and the date.
+- **Batch** is the number of the batch that fetched or tried it. Leave it empty while the source is `proposed` or `pending`. A `failed` or `unreachable` source must carry a batch number, because it was tried in a batch.
+- **Lifecycle.** Batch 0 (the plan) proposes sources as `proposed`. The first act of the batch that follows the user's approval of the plan is to set the `proposed` rows to `pending`. A batch fetches only `pending` rows and sets each to `fetched`, `failed` or `unreachable`, recording its own number and the date. A `failed` row returns to `pending` only on the user's explicit instruction, which is recorded under Open items.
 
 ### Questions
 
@@ -67,9 +67,9 @@ Your own duty, not something a checker enforces: before writing an entry that re
 
 Columns, in order: `Number | Scope | Status | Date | Resume position`.
 
-- **Scope** names the part and sources the batch covers.
+- **Scope** names the part and sources the batch covers. Batch 0 has its own row, with scope `plan`, covering the proposal of sources and the batch plan.
 - **Status** moves `planned` → `in progress` → `awaiting approval` → `approved`. The skill writes `planned` rows when batch 0 proposes the plan. It sets a row to `in progress` when the batch starts, and to `awaiting approval` when it stops and reports. It sets the row to `approved` at the start of the next batch, once the user has said to continue: the user's instruction to proceed is the approval. These words are conventions; the parser does not enforce them.
-- **Resume position** records where inside a part the batch stopped. The batch cap beats section boundaries, so a part can span batches. Write the last finished anchor and the progress, for example `after how-x-fails-2, 7 of 12 entries`. Leave it empty when the batch ended on a part boundary. A resuming batch starts at the entry after this position.
+- **Resume position** records where inside a part the batch stopped. The batch cap beats section boundaries, so a part can span batches. Write the last finished anchor and the progress, for example `after how-x-fails-2, 7 of 12 entries`. Write it after each entry lands, not only when the batch stops, so a crash leaves a true position. Empty on an `in progress` row means the start of the batch. Empty on an `awaiting approval` or `approved` row means the batch ended on a part boundary. A resuming batch starts at the entry after this position.
 
 ### Open items
 
@@ -81,9 +81,9 @@ A tabled section with no rows is normal, for example before the first question i
 
 ## 4. The batch loop
 
-1. **Resume.** Read the manifest. Take the first `Batches` row whose status is not `approved`. If it is `awaiting approval`, the user's instruction to continue approves it: mark it `approved`, then take the next row. If it is `in progress`, resume at its resume position. Read Questions, Terms and Open items as the starting state.
-2. **Work.** Set the row to `in progress`. Fetch the batch's sources, write entries, and update Sources, Questions and Terms as each entry lands.
-3. **Check.** Write the batch's new rows into the manifest first, then run the checker on the guide with the manifest. The manifest is read **post-batch**: Questions rows whose anchor is among the entries being checked are the batch's own and are skipped by the duplicate check; the remaining rows are earlier-batch questions. Terms taught in this batch are then ordered against its entries, and terms taught earlier are accepted because their anchor is in Questions. A malformed manifest is reported as an error, separate from guide violations.
+1. **Resume.** Read the manifest. Take the first `Batches` row whose status is not `approved`. If it is `awaiting approval`, the user's instruction to continue approves it: mark it `approved`, then take the next row. If it is `in progress`, resume after its resume position; an empty position means start at the batch's first entry. Read Questions, Terms and Open items as the starting state.
+2. **Work.** Set the row to `in progress`. If this is the first batch after the plan, set the `proposed` sources to `pending` first. Fetch only the sources whose status is `pending`, write entries, and after each entry lands update Questions and Terms and the row's resume position. Update Sources as each fetch finishes.
+3. **Check.** Write the batch's new rows into the manifest first, then run the checker on the guide with the manifest. The manifest is read **post-batch**: Questions rows whose anchor appears in the guide being checked are skipped by the duplicate check, because the entries themselves are already compared with one another; any row whose anchor is not in the guide stands in for a question from elsewhere and is compared. Terms taught in this batch are then ordered against its entries, and terms taught earlier are accepted because their anchor is in Questions. A malformed manifest is reported as an error, separate from guide violations.
 4. **Record.** Set the row to `awaiting approval`, fill the resume position, add open items, update the date.
 5. **Stop.** Show the user what was written and wait. Do not start the next batch.
 
@@ -134,6 +134,7 @@ A complete manifest. Copy its shape, not its subject.
 
 | Number | Scope | Status | Date | Resume position |
 | --- | --- | --- | --- | --- |
+| 0 | plan | approved | 2026-12-18 | |
 | 1 | Part B: Concepts, sources 1-2 | approved | 2026-12-18 | |
 | 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after how-x-fails-2, 7 of 12 entries |
 

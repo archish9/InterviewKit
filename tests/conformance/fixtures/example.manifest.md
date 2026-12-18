@@ -40,6 +40,7 @@
 
 | Number | Scope | Status | Date | Resume position |
 | --- | --- | --- | --- | --- |
+| 0 | plan | approved | 2026-12-18 | |
 | 1 | Part B: Concepts, sources 1-2 | approved | 2026-12-18 | |
 | 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after how-x-fails-2, 7 of 12 entries |
 

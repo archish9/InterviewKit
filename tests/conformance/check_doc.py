@@ -637,7 +637,7 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
 
     `part_a_sections`: an entry is Part A (block rules waived) when its `part`
     heading starts with any of these strings. `manifest_path` lists questions
-    from earlier batches (a manifest file, see parse_manifest). With a manifest, term order runs
+    from outside the guide (a manifest file, see parse_manifest). With a manifest, term order runs
     against its Terms table, known anchors being its Questions anchors.
     """
     markdown = Path(path).read_text(encoding="utf-8")
@@ -652,7 +652,9 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     report.add(check_anchors(entries))
     report.add(check_index(markdown, entries))
     manifest = parse_manifest(Path(manifest_path).read_text(encoding="utf-8")) if manifest_path else Manifest()
-    # A post-batch manifest already lists this batch's entries; those rows are not "earlier" questions.
+    # `entries` is the whole guide, so any manifest row whose anchor is in it is skipped, earlier
+    # batches included: the guide's own entries are already compared pairwise. Rows whose
+    # anchor is absent from the guide are the ones that stand for outside questions.
     here = {e.anchor for e in entries}
     report.add(check_duplicate_questions(entries, [q["question"] for q in manifest.questions if q["anchor"] not in here]))
     if manifest.terms:
@@ -663,7 +665,7 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Check an interview-prep guide against the format rules.")
     parser.add_argument("doc")
-    parser.add_argument("--manifest", help="manifest file, read after this batch's rows are written; Questions rows whose anchor is in the checked document are not treated as earlier questions")
+    parser.add_argument("--manifest", help="manifest file, read after this batch's rows are written; Questions rows whose anchor is in the checked guide are skipped (the guide's entries are already compared with each other)")
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
                         help="heading prefix of a Part A section (repeatable); exempt from block rules")
     args = parser.parse_args(argv)
