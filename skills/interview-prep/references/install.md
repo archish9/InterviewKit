@@ -17,9 +17,9 @@ Source: https://code.claude.com/docs/en/skills
 
 Sources: https://support.claude.com/en/articles/12512180-use-skills-in-claude.md and https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 
-- Package: zip the `interview-prep` folder so the folder itself is the top level of the archive (`interview-prep/SKILL.md` inside the zip, not `SKILL.md` at the zip root). The folder name must match the skill name.
+- Package: the cited page states only that the folder name must match the skill name and that the folder must contain a SKILL.md. The zip layout is conventional and not stated by that page: zip the `interview-prep` folder itself, so `interview-prep/SKILL.md` sits inside the archive rather than `SKILL.md` at the zip root.
 - Upload: Plugins in the sidebar (or claude.ai/plugins), then Add, then Upload plugin. Where the sidebar still says Customize, go to Customize, then Skills, then +, then Create skill, then Upload a skill.
-- Requirements: a plan that offers custom skills, and code execution and file creation switched on (Settings, Capabilities, on individual plans; an owner setting on Team and Enterprise). Skills uploaded here are private to the account and are not shared with Claude Code or the API.
+- Requirements: a plan that offers custom skills, and code execution and file creation switched on (Settings, Capabilities, on individual plans; an owner setting on Team and Enterprise). The platform overview says custom skills do not sync across surfaces, so this upload does not reach Claude Code or the API.
 - Invoke: ask for interview prep in plain words. The skill's description is what triggers it. Check the skill's switch is on.
 - Can it read bundled reference files? The platform documentation says skills run in a virtual machine where Claude reads `SKILL.md` and any file it references with shell commands, loading each file only when needed, and lists claude.ai as supporting custom skills. So the router-plus-references layout is expected to work. What was not verified: the Help Center page does not itself state that reference files are read on demand, and this was not tested in a live Claude.ai session.
 - Fallback if references are not read (a reply that ignores the entry format, cites no reference, or says it cannot open files), or if code execution is off and the skill cannot run: paste two things directly into the start of the conversation, then ask for the guide.
@@ -43,7 +43,7 @@ Source: https://antigravity.google/docs/skills.md
 
 - Workspace: `<workspace-root>/.agents/skills/interview-prep/`. The older `.agent/skills` spelling is still supported, and parent folders up to the repository root are also checked.
 - Global, shared with other tools: `~/.agents/skills/interview-prep/`
-- Global, Antigravity App and IDE: `~/.gemini/config/skills/interview-prep/`. The same page lists the legacy `~/.gemini/antigravity/skills/` for the IDE and extra CLI-only locations, so the global path differs by product. If a global install is not found, use the workspace location, which is the same in all three.
+- Global, Antigravity App and CLI: `~/.gemini/config/skills/interview-prep/`. The IDE also lists it as global, with the legacy `~/.gemini/antigravity/skills/` still supported, and the CLI has extra locations of its own, so the global path differs by product. If a global install is not found, use the workspace location, which is the same in all three.
 - Invoke: name the skill in the prompt, or in the App type `/interview-prep`. In the CLI each skill becomes a slash command. The agent also reads a skill on its own when its description fits.
 - Bundled files: the docs say files in `references/` are loaded on demand when `SKILL.md` indicates they are needed, so the layout carries over.
 

@@ -87,8 +87,10 @@ def test_checker_is_never_required():
 
 
 def test_every_reference_named_in_skill_md_exists_on_disk():
-    named = set(re.findall(r"references/([a-z0-9-]+)\.md", text()))
+    cited = re.findall(r"references/([^\s`)|]+)", text())
+    assert all(re.fullmatch(r"[a-z0-9-]+\.md", c) for c in cited), cited
+    named = {c[:-3] for c in cited}
     assert named == set(REFS)
     refs_dir = SKILL.parent / "references"
-    for name in named:
-        assert (refs_dir / f"{name}.md").is_file(), name
+    on_disk = {p.stem for p in refs_dir.glob("*.md")}
+    assert on_disk == named, (on_disk ^ named)
