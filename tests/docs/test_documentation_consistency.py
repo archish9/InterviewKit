@@ -185,3 +185,33 @@ def test_the_new_pages_are_listed_and_link_only_to_real_places():
 
 def test_output_format_links_the_shipped_example():
     assert "examples/kafka-consumer-groups.md" in repo_links(doc("output-format.md"))
+
+
+def test_inputs_page_names_no_host():
+    t = doc("inputs-and-hosts.md")
+    for host in ["Claude Code", "Claude.ai", "Codex", "Antigravity"]:
+        assert host not in t, host
+
+
+def test_limits_page_lists_every_refusal():
+    t = doc("limits-and-safety.md").lower()
+    for cue in ["every source failed", "never overwrite", "no part a", "unrated",
+                "open item", "role, seniority and stack"]:
+        assert cue in t, cue
+
+
+def test_troubleshooting_covers_every_symptom():
+    t = doc("troubleshooting.md").lower()
+    for cue in ["does not trigger", "cannot fetch", "cannot write files", "reference files",
+                "403", "produced nothing", "lost the run", "before teaching it", "never asked"]:
+        assert cue in t, cue
+
+
+def test_task6_pages_link_only_to_real_places_and_hide_private_files():
+    for name in ("inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md"):
+        assert name in PAGES
+        page = doc(name)
+        assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
+            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
