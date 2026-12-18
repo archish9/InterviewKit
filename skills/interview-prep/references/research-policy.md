@@ -38,7 +38,7 @@ URLs the user supplies are the seed, not optional reading. Fetch each one, recor
 
 ## 5. The citation gate
 
-This is the mechanical rule, and a checker tests it.
+This is a mechanical rule: you verify it by reading each number and date against its link.
 
 - **Every number, version, price, benchmark figure and dated fact carries an inline link** to where you read it.
 - Two-part named versions count: `Python 3.12`, `Llama 3.3`. Bare decimals used as arithmetic or hyperparameters (a learning rate of 0.01, a worked example's 2.5) do not.

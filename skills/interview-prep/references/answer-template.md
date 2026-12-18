@@ -41,7 +41,7 @@ Headings:
 
 - Default headings are `**How it works.**` and `**Why it matters in practice.**`. Use them when nothing more specific fits.
 - Prefer a specific heading where it teaches better, for example `**Work through the arithmetic.**`, `**Follow one request.**`, `**Where it breaks.**`.
-- A middle with no bold heading is permitted but discouraged; the checker warns.
+- A middle with no bold heading is permitted but discouraged; treat it as a warning and add the heading.
 - An empty middle (nothing between the opening and closing blocks) is a violation.
 - Guidance, not a checked ceiling: keep a single mechanism block to about 6 numbered steps or 20 lines of code. Past that, trim it or split the entry (section 5).
 
@@ -94,7 +94,7 @@ All three occur in real guides.
 - A predict-the-result prompt, written as a blockquote: `> **Test your understanding.** <a concrete question whose answer follows from the mechanism>`. Place it in the middle.
 - Inline source links written `[Title](url)`.
 
-A bold-led block placed after the closing answer (`**Try it.**`, `**Your angle.**`, `**Predict the branch.**`) is permitted; the checker warns but does not fail. Use it sparingly.
+A bold-led block placed after the closing answer (`**Try it.**`, `**Your angle.**`, `**Predict the branch.**`) is permitted but unusual: it is a warning, not a failure. Use it sparingly.
 
 ### Citation rule
 
@@ -102,7 +102,7 @@ Every version, currency amount, percentage, and four-digit year carries a markdo
 
 ## 7. Worked example
 
-The following is a complete miniature guide: index markers, one index line, an anchor, and one full entry. It passes the checker with no violations. Copy its shape, not its subject.
+The following is a complete miniature guide: index markers, one index line, an anchor, and one full entry. It breaks none of the rules in this file. Copy its shape, not its subject.
 
 <!-- INDEX:START -->
 - [Why does 0.1 + 0.2 not equal 0.3 in Python?](#topic-why-does-0-1-0-2-not-equal-0-3-in-python)
@@ -150,6 +150,6 @@ A guide wraps its entries in this structure. The list below is not document orde
 - **Mini glossary.** A table of term, one-line meaning, and the anchor of the entry that teaches it. Terms are taught at or before first use.
 - **Full beginner definitions.** A section of plain definitions, each linking back to the deep section that covers it.
 - **Sources.** A list of every source linked from entries, as `[Title](url)`.
-- **How to add a new Q&A.** A closing block that contains the entry skeleton from section 1 inside a fenced code block, so a user can extend the guide by hand. Fenced code is ignored by the checker, so the skeleton does not count as an entry.
+- **How to add a new Q&A.** A closing block that contains the entry skeleton from section 1 inside a fenced code block, so a user can extend the guide by hand. Fenced code is not an entry, so the skeleton does not count as one.
 
 Part A (personal, resume-derived content) is exempt from the mandatory blocks and from the year clause of the citation rule. It is not exempt from the length limits, from no-fabrication, or from the manifest.

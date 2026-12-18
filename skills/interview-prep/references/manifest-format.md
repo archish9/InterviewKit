@@ -11,7 +11,7 @@ The manifest is the skill's memory. A guide is built in staged batches (at most 
 - **Status vocabularies are conventions.** The words listed for Sources status, Batches status and Origin are documented, not enforced: the parser accepts any text, so a typo does not stop a run mid-batch. Column order and section headings are enforced.
 - **Escape a literal pipe in a cell as `\|`.** Leave a cell empty when it has no value.
 - **Entry format is not described here.** Anchors, blocks and length limits live in `references/answer-template.md`.
-- **Do not write the index marker pair in the manifest.** The guide owns it, and a checker takes the first pair it finds in any file.
+- **Do not write the index marker pair in the manifest.** The guide owns it, and any tool that looks for the first pair in a file would pick up a second one here.
 
 ## 2. The six sections
 
@@ -61,7 +61,7 @@ Columns, in order: `Term | Taught at | First used at`. Both anchor columns hold 
 
 A term is taught at or before its first use. The teaching anchor may belong to an earlier batch: a teaching anchor that is in the Questions table but not in the batch being checked counts as taught earlier in the document. A teaching anchor in neither place is reported as a warning (a stale row), not a violation.
 
-Your own duty, not something a checker enforces: before writing an entry that relies on a term, make sure the Terms table has a row for it and that the teaching entry comes at or before the entry using it. A term with no row has not been taught. Add a row when an entry teaches a term, and set `First used at` to the earliest entry that uses it. If the two differ, the order check reads `Taught at` as the authority and flags any earlier use.
+Your own duty, done by reading: before writing an entry that relies on a term, make sure the Terms table has a row for it and that the teaching entry comes at or before the entry using it. A term with no row has not been taught. Add a row when an entry teaches a term, and set `First used at` to the earliest entry that uses it. If the two differ, the order check reads `Taught at` as the authority and flags any earlier use.
 
 ### Batches
 
@@ -83,7 +83,7 @@ A tabled section with no rows is normal, for example before the first question i
 
 1. **Resume.** Read the manifest. Take the first `Batches` row whose status is not `approved`. If it is `awaiting approval`, the user's instruction to continue approves it: mark it `approved`, then take the next row. If it is `in progress`, resume after its resume position; an empty position means start at the batch's first entry. For a new row, start where "Resume position" in section 2 says: after the previous row's position, or at the first entry of the next part if that is empty. Read Questions, Terms and Open items as the starting state.
 2. **Work.** In this order: set the row to `in progress`; if this is the first batch after the plan, set the `proposed` sources to `pending`; then fetch only the sources whose status is `pending`, write entries (before writing one, look its anchor up in the Questions table and skip it if it is already recorded, since a crash can land an entry before its position is written), and after each entry lands update Questions and Terms and the row's resume position. Update Sources as each fetch finishes.
-3. **Check.** Write the batch's new rows into the manifest first, then run the checker on the guide with the manifest. The manifest is read **post-batch**: Questions rows whose anchor appears in the guide being checked are skipped by the duplicate check, because the entries themselves are already compared with one another; any row whose anchor is not in the guide stands in for a question from elsewhere and is compared. Terms taught in this batch are then ordered against its entries, and terms taught earlier are accepted because their anchor is in Questions. A malformed manifest is reported as an error, separate from guide violations.
+3. **Check.** Write the batch's new rows into the manifest first, then run the self-check from `SKILL.md` by reading the batch against the manifest. Read the manifest **post-batch**: a Questions row whose anchor is in the guide is the entry itself, so compare the new entries with one another; a row whose anchor is not in the guide stands in for a question from elsewhere, so compare the new entries with it for duplicates. Order the terms taught in this batch against its entries, and accept terms taught earlier because their anchor is in Questions. A malformed manifest (wrong section, wrong column order) is a defect to fix before the batch is recorded. A tool may do this faster where the host has one, but the read is the check.
 4. **Record.** Set the row to `awaiting approval`, fill the resume position, add open items, update the date.
 5. **Stop.** Show the user what was written and wait. Do not start the next batch.
 
