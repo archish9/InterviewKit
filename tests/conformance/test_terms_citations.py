@@ -101,17 +101,31 @@ def test_duplicate_with_extra_content_words_still_reported():
 
 
 def test_question_diluted_below_boundary_is_not_reported():
-    # 1 shared word of 5 content words: Jaccard 0.2, just below DUP_JACCARD 0.25
+    # 1 shared word of 5 content words: Jaccard 0.2, below DUP_JACCARD 0.3
     es = [make_entry(question="What is a token?")]
     q = "What is a token? Is it a word, a subword, a character, or a byte?"
     assert check_duplicate_questions(es, [q]) == []
 
 
 def test_contraction_is_not_a_content_word():
+    # "What's" must tokenise to stopwords what+s; if it became the content word
+    # "whats" the overlap would be 0.5 and this pair would be missed.
     es = [make_entry(question="What's a token?")]
-    assert check_duplicate_questions(es, ["What is a token?"]) != []
+    assert check_duplicate_questions(es, ["What is a token word?"]) != []
 
 
+def test_negative_contraction_is_not_a_content_word():
+    es = [make_entry(question="Isn't a token a word?")]
+    assert check_duplicate_questions(es, ["What is a token word?"]) != []
+
+
+def test_hub_term_does_not_match_distinct_longer_question():
+    es = [make_entry(question="What is a token?")]
+    assert check_duplicate_questions(es, ["How does a token budget affect latency?"]) == []
+
+
+# Paragraph-next, not literal next line: real guides put the link line after a
+# blank line below the claim it supports.
 def test_link_must_be_first_line_of_next_paragraph():
     near = "It costs $5 per million tokens.\n\n[Pricing](https://example.com/p)\n"
     far = "It costs $5 per million tokens.\n\nSee below.\n[Pricing](https://example.com/p)\n"

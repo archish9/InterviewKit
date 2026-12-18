@@ -369,11 +369,11 @@ def check_citation_gate(entry: Entry) -> list[str]:
 _STOPWORDS = frozenset(
     "a an the is are was were be do does did what why how when which who whom whose "
     "of in on at to for with and or it its this that these those can i you we vs versus "
-    "s about".split()
+    "s t d m re ve ll don doesn didn isn aren wasn weren won about".split()
 )
 DUP_OVERLAP = 0.8   # |A&B| / min(|A|,|B|): catches a question contained in a longer one
-DUP_JACCARD = 0.25  # |A&B| / |A|B|: stops a short question matching any long one;
-                    # 0.25 lets a 1-word question match one with up to 3 extra words
+DUP_JACCARD = 0.3   # |A&B| / |A|B|: with the overlap bound this caps the length ratio;
+                    # 0.3 lets a 1-word question match one with up to 2 extra words
 
 
 def _content_words(question: str) -> frozenset[str]:
@@ -386,7 +386,7 @@ def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str
 
     Questions are lowercased, stripped of punctuation and stopwords, then
     compared as word sets. A pair is reported when overlap coefficient >=
-    DUP_OVERLAP (0.8) AND Jaccard >= DUP_JACCARD (0.25). Tune the two module
+    DUP_OVERLAP (0.8) AND Jaccard >= DUP_JACCARD (0.3). Tune the two module
     constants to trade false positives against misses.
 
     Caller contract: `manifest_questions` must hold only questions from EARLIER
