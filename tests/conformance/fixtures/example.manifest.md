@@ -18,7 +18,7 @@
 | URL | Status | Date | Batch |
 | --- | --- | --- | --- |
 | https://example.com/what-is-x | fetched | 2026-12-18 | 1 |
-| https://example.com/x-internals | pending | 2026-12-18 | 2 |
+| https://example.com/x-internals | pending | 2026-12-18 | |
 | https://example.com/gone | unreachable | 2026-12-18 | 1 |
 
 ## Questions
@@ -26,8 +26,8 @@
 | Anchor | Question | Batch | Word count | Origin | Split from |
 | --- | --- | --- | --- | --- | --- |
 | what-is-x | What is X? | 1 | 62 | seed | |
-| how-x-fails | How does X fail, and how do you tell? | 1 | 118 | gap-fill | |
-| how-x-fails-2 | Why does X fail under load? | 2 | 95 | gap-fill | how-x-fails |
+| how-x-fails | How does a retry queue fail, and how do you tell? | 1 | 118 | gap-fill | |
+| how-x-fails-2 | Why does a retry queue stall under load? | 2 | 95 | gap-fill | how-x-fails |
 
 ## Terms
 

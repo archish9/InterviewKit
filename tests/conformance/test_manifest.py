@@ -49,11 +49,38 @@ def test_empty_tabled_section_parses_to_empty_list():
     assert parse_manifest(md).questions == []
 
 
-def test_empty_table_with_header_only_is_empty_list():
+def test_header_only_table_is_empty_list():
+    md = read_fixture("example.manifest.md")
+    start, end = md.index("## Questions"), md.index("## Terms")
+    header_only = "## Questions\n\n| Anchor | Question | Batch | Word count | Origin | Split from |\n| --- | --- | --- | --- | --- | --- |\n\n"
+    assert parse_manifest(md[:start] + header_only + md[end:]).questions == []
+
+
+def test_open_items_none_marker_is_empty_list():
     md = read_fixture("example.manifest.md")
     start = md.index("## Open items")
-    m = parse_manifest(md[:start] + "## Open items\n\n<!-- open items: none -->\n")
-    assert m.open_items == []
+    assert parse_manifest(md[:start] + "## Open items\n\n<!-- open items: none -->\n").open_items == []
+
+
+def test_missing_header_field_is_an_error():
+    md = read_fixture("example.manifest.md").replace("| mode | build |\n", "")
+    with pytest.raises(ValueError, match="mode"):
+        parse_manifest(md)
+
+
+def test_short_row_is_padded_but_long_row_raises():
+    md = read_fixture("example.manifest.md")
+    short = md.replace("| what-is-x | What is X? | 1 | 62 | seed | |", "| what-is-x | What is X? | 1 | 62 | seed")
+    assert parse_manifest(short).questions[0]["split_from"] == ""
+    long = md.replace("| what-is-x | What is X? | 1 | 62 | seed | |", "| what-is-x | What is X? | 1 | 62 | seed | | extra |")
+    with pytest.raises(ValueError, match="Questions"):
+        parse_manifest(long)
+
+
+def test_missing_separator_row_is_an_error_not_silent_row_loss():
+    md = read_fixture("example.manifest.md").replace("| --- | --- | --- | --- |\n| https://example.com/what-is-x", "| https://example.com/what-is-x", 1)
+    with pytest.raises(ValueError, match="Sources"):
+        parse_manifest(md)
 
 
 def test_missing_section_is_an_error():
@@ -76,3 +103,12 @@ def test_check_document_passes_manifest_anchors_to_term_order(tmp_path):
     report = check_document(write_clean_doc(tmp_path), manifest_path=manifest)
     # "failure mode" is taught at how-x-fails (earlier batch, known anchor): no stale-row warning.
     assert not any("failure mode" in w for w in report.warnings + report.violations)
+
+
+def test_reference_inline_example_matches_fixture_and_parses():
+    import re
+    from conftest import read, FIXTURES
+    ref = read(FIXTURES.parents[2] / "skills/interview-prep/references/manifest-format.md")
+    example = re.search(r"```markdown\n(.*?)```", ref, re.S).group(1)
+    assert example == read_fixture("example.manifest.md")
+    parse_manifest(example)

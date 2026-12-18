@@ -29,9 +29,31 @@ def test_part_a_flag_exempts_matching_sections(tmp_path):
 def test_manifest_questions_flag_duplicates(tmp_path):
     doc = write_clean_doc(tmp_path)
     manifest = tmp_path / "m.md"
-    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")
+    # same question under a different anchor: an earlier-batch row
+    manifest.write_text(
+        read_fixture("example.manifest.md").replace("| what-is-x | What is X?", "| earlier-x | What is X?"),
+        encoding="utf-8",
+    )
     assert check_document(doc, manifest_path=manifest).violations
     assert main([str(doc), "--manifest", str(manifest)]) == 1
+
+
+def test_post_batch_manifest_rows_for_checked_entries_do_not_self_match(tmp_path):
+    doc = write_clean_doc(tmp_path)
+    manifest = tmp_path / "m.md"
+    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")  # lists what-is-x
+    assert not any("near-duplicate" in v for v in check_document(doc, manifest_path=manifest).violations)
+
+
+def test_malformed_manifest_exits_2_not_1(tmp_path, capsys):
+    doc = write_clean_doc(tmp_path)
+    manifest = tmp_path / "m.md"
+    manifest.write_text(
+        read_fixture("example.manifest.md").replace("| URL | Status | Date | Batch |", "| URL | Date | Status | Batch |"),
+        encoding="utf-8",
+    )
+    assert main([str(doc), "--manifest", str(manifest)]) == 2
+    assert "Sources" in capsys.readouterr().err
 
 
 def test_parse_accepts_h2_and_colon_question_headings():

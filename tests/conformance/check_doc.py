@@ -529,11 +529,14 @@ def _table_rows(section: str, lines: list[str], columns: tuple[str, ...]) -> lis
     got = tuple(_norm_col(c) for c in _split_row(table[0]))
     if got != columns:
         raise ValueError(f"manifest section '{section}': columns {got} must be exactly {columns}")
+    if len(table) > 1 and not all(re.fullmatch(r":?-+:?", c) for c in _split_row(table[1])):
+        raise ValueError(f"manifest section '{section}': the row after the column names must be a separator like | --- | --- |")
     rows = []
     for ln in table[2:]:
         cells = _split_row(ln)
-        if len(cells) != len(columns):
+        if len(cells) > len(columns):
             raise ValueError(f"manifest section '{section}': row has {len(cells)} cells, expected {len(columns)}: {ln}")
+        cells += [""] * (len(columns) - len(cells))   # a dropped trailing empty cell is a likely hand-edit
         rows.append(dict(zip(columns, cells)))
     return rows
 
@@ -621,7 +624,9 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     report.add(check_anchors(entries))
     report.add(check_index(markdown, entries))
     manifest = parse_manifest(Path(manifest_path).read_text(encoding="utf-8")) if manifest_path else Manifest()
-    report.add(check_duplicate_questions(entries, [q["question"] for q in manifest.questions]))
+    # A post-batch manifest already lists this batch's entries; those rows are not "earlier" questions.
+    here = {e.anchor for e in entries}
+    report.add(check_duplicate_questions(entries, [q["question"] for q in manifest.questions if q["anchor"] not in here]))
     if manifest.terms:
         report.add(check_term_order(entries, manifest.terms, {q["anchor"] for q in manifest.questions}))
     return report
@@ -630,13 +635,17 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Check an interview-prep guide against the format rules.")
     parser.add_argument("doc")
-    parser.add_argument("--manifest", help="manifest file; its Questions table lists earlier-batch questions (pass the manifest as it stood before this batch)")
+    parser.add_argument("--manifest", help="manifest file, read after this batch's rows are written; Questions rows whose anchor is in the checked document are not treated as earlier questions")
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
                         help="heading prefix of a Part A section (repeatable); exempt from block rules")
     args = parser.parse_args(argv)
     if any(not p.strip() for p in args.part_a):
         parser.error("--part-a needs a non-empty heading prefix (an empty one matches every entry)")
-    report = check_document(args.doc, args.manifest, tuple(args.part_a))
+    try:
+        report = check_document(args.doc, args.manifest, tuple(args.part_a))
+    except ValueError as exc:   # malformed manifest: not the same as a failing document
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     for w in report.warnings:
         print(f"warning: {w}")
     for v in report.violations:
