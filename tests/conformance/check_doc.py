@@ -387,6 +387,10 @@ def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str
     compared as word sets. A pair is reported when overlap coefficient >=
     DUP_OVERLAP (0.8) AND Jaccard >= DUP_JACCARD (0.5). Tune the two module
     constants to trade false positives against misses.
+
+    Caller contract: `manifest_questions` must hold only questions from EARLIER
+    batches, never the questions of the entries being checked; otherwise every
+    entry matches itself.
     """
     def similar(a: frozenset[str], b: frozenset[str]) -> bool:
         common = len(a & b)
