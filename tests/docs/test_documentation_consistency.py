@@ -421,3 +421,30 @@ def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
     low = t.lower()
     assert "both directions" in low
     assert "conftest.py" in t
+
+
+def test_getting_started_declares_itself_an_illustration_up_front():
+    t = doc("getting-started.md")
+    head = t[:900].lower()
+    assert "illustration" in head or "illustrative" in head
+    assert "not a transcript" in head
+    assert "examples/kafka-consumer-groups.md" in t
+
+
+def test_getting_started_opening_paragraph_says_what_is_real_and_what_is_composed():
+    t = doc("getting-started.md")
+    first = next(p for p in t.split("\n\n")[1:] if p.strip() and not p.startswith("#")).lower()
+    assert "examples/kafka-consumer-groups.md" in first
+    assert "real run" in first
+    assert "batch 1 of a planned 2" in first
+    assert "composed" in first
+
+
+def test_getting_started_is_listed_links_cleanly_and_owns_no_shared_numbers():
+    assert "getting-started.md" in PAGES
+    page = doc("getting-started.md")
+    for target in repo_links(page):
+        assert not target.startswith("docs/") and "/docs/" not in target, target
+        assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
+    for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+        assert owned not in page, owned

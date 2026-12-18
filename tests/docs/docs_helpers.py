@@ -14,7 +14,8 @@ PAGES: tuple = ("the-seven-rules.md", "installation.md",
                "building-a-guide.md", "rewriting-a-document.md",
                "your-resume.md", "job-description.md", "prompts.md",
                "architecture.md", "conformance-checker.md",
-               "design-decisions.md", "contributing.md")
+               "design-decisions.md", "contributing.md",
+               "getting-started.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
 
