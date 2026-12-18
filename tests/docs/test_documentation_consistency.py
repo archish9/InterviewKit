@@ -286,3 +286,31 @@ def test_job_description_page_covers_ratings_and_unrated_case():
     for cue in ["strong", "partial", "weak", "gap", "bridge line", "unrated",
                 "awaiting", "no resume"]:
         assert cue in low, cue
+
+
+SITUATIONS = ["urls only", "urls plus role", "a subject with no sources",
+              "rewrite to a new file", "rewrite in place", "rewrite plus new sources",
+              "resume only", "resume plus a job description",
+              "a job description with no resume", "resuming a run"]
+
+
+def test_prompts_page_covers_every_situation():
+    t = doc("prompts.md").lower()
+    missing = [s for s in SITUATIONS if s not in t]
+    assert missing == []
+
+
+def test_prompts_page_headings_carry_the_situations():
+    headings = " ".join(l.lower() for l in doc("prompts.md").splitlines() if l.startswith("## "))
+    assert [s for s in SITUATIONS if s not in headings] == []
+
+
+def test_prompts_page_is_listed_links_cleanly_and_owns_no_shared_numbers():
+    assert "prompts.md" in PAGES
+    page = doc("prompts.md")
+    assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+    for target in repo_links(page):
+        assert not target.startswith("docs/") and "/docs/" not in target, target
+        assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
+    for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
+        assert owned not in page, owned
