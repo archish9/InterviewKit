@@ -45,7 +45,7 @@ Within the part, place each teaching entry before the first entry that uses its 
 
 `(see [prefill](#what-is-prefill))`
 
-The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Use this only when reordering is genuinely impossible; the preferred fix is always to move the teaching entry earlier. Teaching entries may point either direction, and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes. If a forward reference is used, the table still lists the earlier first use, so the order check will flag it: that flag is expected and is the reason to prefer reordering.
+The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Reordering is always preferred. The linked form is the sanctioned fallback for the unavoidable case: the order check reports it as a warning, not a violation, because the link lets a reader jump to the definition and come back. An early use with no link is still a violation, since it leaves the reader stuck. The link must point at the teaching entry's anchor. The teaching entry may sit in either direction from its uses, and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes.
 
 ### 6. Mark origin in the manifest
 

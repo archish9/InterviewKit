@@ -146,3 +146,30 @@ def test_link_must_be_first_line_of_next_paragraph():
     far = "It costs $5 per million tokens.\n\nSee below.\n[Pricing](https://example.com/p)\n"
     assert check_citation_gate(make_entry(body=near)) == []
     assert check_citation_gate(make_entry(body=far)) != []
+
+
+def _linked_user():
+    return make_entry(
+        anchor="topic-latency", question="Why is the first token slow?",
+        body="**In plain words.** The wait comes from prefill (see [prefill](#topic-prefill-vs-decode)).\n\n"
+             "**How it works.** The model reads the prompt first.\n\n"
+             "**Interview-ready answer.** \"The wait is the prompt phase.\"\n",
+    )
+
+
+def test_linked_forward_reference_warns_but_does_not_violate():
+    out = check_term_order([_linked_user(), _teacher()], PREFILL)
+    assert out and all(m.startswith("warn:") for m in out)
+    assert any("forward reference" in m for m in out)
+
+
+def test_unlinked_early_use_still_violates():
+    out = check_term_order([_user(), _teacher()], PREFILL)
+    assert out and not any(m.startswith("warn:") for m in out)
+
+
+def test_link_to_a_different_anchor_does_not_excuse_early_use():
+    e = _linked_user()
+    e.body = e.body.replace("#topic-prefill-vs-decode", "#topic-other")
+    out = check_term_order([e, _teacher()], PREFILL)
+    assert out and not any(m.startswith("warn:") for m in out)

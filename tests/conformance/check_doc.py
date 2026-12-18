@@ -348,6 +348,8 @@ def check_term_order(
       2. Teaching anchor not among `entries` but in `known_anchors` (the guide's
          anchors from the manifest): taught in an earlier batch, so earlier in
          the document. No violation.
+         If that earlier entry links to the teaching anchor (`](#anchor)`), it
+         is a navigable forward reference and is reported as a `warn:`.
       3. Anchor in neither: a stale manifest row. Reported as a `warn:`.
     `required_terms` lists terms that must have a Terms row (e.g. from a
     glossary or the batch plan); one that an entry uses but `terms_table`
@@ -363,9 +365,15 @@ def check_term_order(
         pattern = re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE)
         for e in entries[:teach]:
             if pattern.search(e.question) or pattern.search(e.body):
-                out.append(
-                    f"line {e.line_no} '{e.question}': uses '{term}' before it is taught in '#{anchor}'"
-                )
+                if f"](#{anchor})" in e.body:
+                    out.append(
+                        f"warn: line {e.line_no} '{e.question}': forward reference to '{term}', "
+                        f"linked to its teaching entry '#{anchor}' (reorder if possible)"
+                    )
+                else:
+                    out.append(
+                        f"line {e.line_no} '{e.question}': uses '{term}' before it is taught in '#{anchor}'"
+                    )
     tabled = {t.lower() for t in terms_table}
     for term in required_terms:
         if term.lower() in tabled:
