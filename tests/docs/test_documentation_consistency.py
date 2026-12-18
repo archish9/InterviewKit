@@ -155,3 +155,33 @@ def test_the_example_body_is_pinned_by_hash():
     body = raw[raw.index(b"# Kafka consumer groups"):]
     assert len(body) == EXAMPLE_BODY_LENGTH
     assert hashlib.sha256(body).hexdigest() == EXAMPLE_BODY_SHA256
+
+
+def test_the_pinned_numbers_are_on_their_owning_pages():
+    assert "4 sources" in doc("batches-and-resuming.md")
+    assert "12 new entries" in doc("batches-and-resuming.md")
+    assert "600 words" in doc("output-format.md")
+    assert "150 words" in doc("output-format.md")
+
+
+def test_no_other_documentation_page_restates_a_pinned_number():
+    owners = {"4 sources": "batches-and-resuming.md", "12 new entries": "batches-and-resuming.md",
+              "600 words": "output-format.md", "150 words": "output-format.md"}
+    for needle, owner in owners.items():
+        elsewhere = [p for p in PAGES if p.endswith(".md") and p != owner
+                     and needle in (DOCS / p).read_text(encoding="utf-8")]
+        assert elsewhere == [], (needle, elsewhere)
+
+
+def test_the_new_pages_are_listed_and_link_only_to_real_places():
+    for name in ("output-format.md", "batches-and-resuming.md", "manifest.md"):
+        assert name in PAGES
+        page = doc(name)
+        assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+
+
+def test_output_format_links_the_shipped_example():
+    assert "examples/kafka-consumer-groups.md" in repo_links(doc("output-format.md"))
