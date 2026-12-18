@@ -1,6 +1,6 @@
 ## Part B: Concepts
 
-<a id="what-is-x"></a>
+<a id="topic-what-is-x"></a>
 ### Q. What is X?
 
 **In plain words.** X is a thing that does a job.

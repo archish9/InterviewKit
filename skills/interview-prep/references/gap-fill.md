@@ -2,7 +2,7 @@
 
 Supplied URLs and question lists are a **seed**, not the boundary of the guide. The reader is assumed to know nothing about the subject, and a sourced question that leans on a term nobody teaches leaves them stuck. After a batch's seed answers are drafted, gap-fill adds the entries that make the path followable. This file is the procedure. Entry format, the anchor rule and length limits live in `references/answer-template.md`. The manifest's sections and the batch lifecycle live in `references/manifest-format.md`. Sourcing and the citation gate live in `references/research-policy.md`. Follow those; do not copy them here.
 
-**The term inventory and the order check are your duties, done by reading.** No tool finds terms for you, and none is required. Deciding which terms matter is a judgment about meaning ("prefill" carries an answer, "the" does not), and only you can make it. Step 1 builds the inventory by reading your drafted entries; step 5 checks order by reading the Terms table against entry positions. Where the host has a shell and the repository's checker, it can verify order faster. Without it, you have lost nothing: the duties are the same, and a term you leave off the inventory is a term nothing will catch.
+**The term inventory and the order check are your duties, done by reading.** No tool finds terms for you, and none is required. Deciding which terms matter is a judgment about meaning ("prefill" carries an answer, "the" does not), and only you can make it. Step 1 builds the inventory by reading your drafted entries; step 5 checks order by reading the Terms table against entry positions. Where the host has a shell and a conformance checker (where one exists), it can verify order faster. Without it, you have lost nothing: the duties are the same, and a term you leave off the inventory is a term nothing will catch.
 
 ## The six steps
 
@@ -41,9 +41,9 @@ Section 5a is the rule: knowledge supplies the explanation of a mechanism and ne
 
 Within the part, place each teaching entry before the first entry that uses its term. Where a term is used by an entry in an earlier part, the teaching entry goes in the earlier part, ahead of that use. Where ordering cannot work (two entries each use a term the other teaches, or moving the teacher would break the part's own logic), use a forward reference at the point of first use:
 
-`(see [prefill](#what-is-prefill))`
+`(see [prefill](#topic-what-is-prefill))`
 
-The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Reordering is always preferred. The linked form is the sanctioned fallback for the unavoidable case: the order check reports it as a warning, not a violation, because the link lets a reader jump to the definition and come back. An early use with no link is still a violation, since it leaves the reader stuck. The link must point at the teaching entry's anchor. The same link form works backward too (`see [token](#what-is-a-token)` to an entry already passed), and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes.
+The link text is the term and the target is the teaching entry's anchor, built by the rule in `references/answer-template.md`. Reordering is always preferred. The linked form is the sanctioned fallback for the unavoidable case: the order check reports it as a warning, not a violation, because the link lets a reader jump to the definition and come back. An early use with no link is still a violation, since it leaves the reader stuck. The link must point at the teaching entry's anchor. The same link form works backward too (`see [token](#topic-what-is-a-token)` to an entry already passed), and the reader should never meet an unexplained term with no pointer to its explanation. Record `Taught at` and `First used at` in the Terms table as `references/manifest-format.md` describes.
 
 ### 6. Mark origin in the manifest
 

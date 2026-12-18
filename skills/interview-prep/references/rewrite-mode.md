@@ -4,7 +4,7 @@ Rewrite mode brings an existing prep document up to the skill's rules, optionall
 
 Entry format, the anchor rule and length limits live in `references/answer-template.md`. The manifest and the batch lifecycle live in `references/manifest-format.md`. Sourcing and the citation gate live in `references/research-policy.md`. Prerequisite terms live in `references/gap-fill.md`. Follow those; do not copy them here.
 
-**Every rule here is something you verify by reading.** No tool is required. Where the host has a shell and the repository's checker, it can compare the original and the rewrite faster (section 7), but a host without it loses only speed.
+**Every rule here is something you verify by reading.** No tool is required. Where the host has a shell and a conformance checker (where one exists), it can compare the original and the rewrite faster (section 7), but a host without it loses only speed.
 
 ## 1. Where the output goes
 
@@ -101,6 +101,6 @@ By reading, compare the original with the rewrite, part by part:
 5. **Every conformant entry** is byte-for-byte unchanged.
 6. **Every unprovenanced number** is listed under Open items.
 
-Where the host has a shell and the repository's checker, a script can automate the first three by comparing the numbers in the original and the rewrite (it should accept false alarms, since a silently lost measurement cannot be recovered), and run the entry rules over the result with the personal sections exempt. Comparing sets of numbers cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace the diff read, or points 4 and 5.
+Where the host has a shell and a conformance checker (where one exists), a script can automate the first three by comparing the numbers in the original and the rewrite (it should accept false alarms, since a silently lost measurement cannot be recovered), and run the entry rules over the result with the personal sections exempt. Comparing sets of numbers cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace the diff read, or points 4 and 5.
 
 Report to the user what changed, what was left alone, and what is under Open items, so that nothing was altered without their knowing.

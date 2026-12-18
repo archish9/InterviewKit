@@ -13,13 +13,13 @@ Turns sources, or just a role, into an interview Q&A guide that teaches the subj
 2. **Answers stay short.** When an answer grows long, split it into narrower sub-questions rather than writing a wall.
 3. **Many sources go into staged batches.** Never read everything and write everything in one pass.
 4. **Prerequisite terms get taught, placed before the answer that uses them.** A term used before its teaching entry is a defect.
-5. **Rewrite mode.** An existing prep document can be rewritten to these rules, with sources supplied alongside it if the user has them. **Never overwrite the user's file:** write the rewrite to a separate output and leave the original untouched. Leave personal sections (intro, resume answers, project deep-dives, scripts) alone. Rewrite in staged batches like any other build (rule 3).
+5. **Rewrite mode.** An existing prep document can be rewritten to these rules, with sources supplied alongside it if the user has them. **Never overwrite the user's file unless they explicitly name the file to overwrite:** by default write the rewrite to a separate output and leave the original untouched. Leave personal sections (intro, resume answers, project deep-dives, scripts) alone. Rewrite in staged batches like any other build (rule 3).
 6. **Research, never guess.** No guesswork in any question or answer. A claim you could not source is left out or marked unverified, not smoothed over.
 7. **Rewrite preserves personal content.** Never fabricate a metric, never delete an `*add: …*` placeholder, never drop a real timeline or project detail.
 
 ## Inputs
 
-Sources (URLs, files, pasted text) or a subject. Optional: an existing prep document, a resume, a JD. Also role, seniority and stack. **Ask for any of role, seniority and stack that is absent**, in one message, before planning. Never infer them silently. A subject alone is enough to start: batch 0 finds the sources.
+Sources (URLs, files, pasted text) or a subject. Optional: an existing prep document, a resume, a JD. Also role, seniority and stack. **Ask for any of role, seniority and stack that is absent**, in one message, before planning. Never infer them silently. If the host cannot ask, state each assumption in the report and record it in the Run header marked `assumed`, or stop. A subject alone is enough to start: batch 0 finds the sources.
 
 ## Mode
 
@@ -30,7 +30,7 @@ Sources (URLs, files, pasted text) or a subject. Optional: an existing prep docu
 | An existing document plus sources | **Rewrite + extend**: rewrite what exists, then add entries from the sources |
 | A resume | Add the personal half (Part A) |
 | A JD | Add the requirement-to-evidence map |
-| Resume absent | Do not invent a background; Part A and the map become templates with `*add: …*` placeholders |
+| Resume absent | Do not invent a background: produce the subject-knowledge parts alone, with no Part A (see `references/part-a-resume.md`) |
 
 State the chosen mode back to the user in one line before batch 0.
 
@@ -72,7 +72,7 @@ If a fetch fails or a claim cannot be sourced, the batch fails closed: report it
 
 ## Self-check
 
-Every rule here is something you verify by **reading** your own output. A tool is never required. Where the host happens to have both a shell and this repository's checker, it can run the mechanical rules faster, but it never replaces the read, and a host without it loses only speed. The checker is not part of this skill and is not copied into it.
+Every rule here is something you verify by **reading** your own output. A tool is never required. Where the host happens to have both a shell and a conformance checker (where one exists), it can run the mechanical rules faster, but it never replaces the read, and a host without it loses only speed. Such a checker is not part of this skill and is not copied into it.
 
 Before appending a batch, confirm:
 - [ ] Each entry opens with plain words, then the mechanism, then the line to say, in the shape the answer template defines, with its anchor.

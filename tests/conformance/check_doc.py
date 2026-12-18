@@ -394,7 +394,7 @@ _CLAIM = re.compile(
     r"|\b\d+\.\d+\.\d+\b"               # three-part version: 1.2.3
     r"|\b[A-Z][A-Za-z]*[- ]\d+\.\d+\b"   # named two-part version: Python 3.12, GPT-4.1, Llama 3.3 (bare 0.75 is arithmetic)
     r"|[$\u20ac\u00a3]\s?\d"             # currency amount
-    r"|\d\s?%"                            # percentage
+    r"|\d+(?:\.\d+)?\s?%"                # percentage, whole figure: 40%, 12.5%
 )
 _YEAR = r"\b(?:19|20)\d{2}\b"              # four-digit year
 _CLAIM_WITH_YEAR = re.compile(_CLAIM.pattern + "|" + _YEAR)
@@ -434,9 +434,14 @@ def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
     A markdown link in the same paragraph, or in the first line of the next
     paragraph, satisfies the gate. Small incidental numbers ("3 steps") are
     not claims.
+
+    The closing `**Interview-ready answer.**` paragraph is exempt: it repeats
+    what the body already stated and cited, and carries no links in speech.
     """
     out = []
     for text, following in _paragraphs(entry.body):
+        if text.startswith(f"**{CLOSING}"):
+            break
         match = (_CLAIM_WITH_YEAR if years else _CLAIM).search(_MD_LINK.sub("", text))
         if match and not _MD_LINK.search(text) and not _MD_LINK.search(following):
             out.append(
@@ -446,11 +451,10 @@ def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
     return out
 
 
-# Contraction stems (isn, don, ...) are deliberately a partial list; see review notes.
 _STOPWORDS = frozenset(
     "a an the is are was were be do does did what why how when which who whom whose "
     "of in on at to for with and or it its this that these those can i you we vs versus "
-    "s t d m re ve ll don doesn didn isn aren wasn weren about "
+    "s t d m re ve ll been about "
     # question-frame words: shared by every 'difference between X and Y' question
     "difference differences between differ explain".split()
 )
@@ -459,8 +463,17 @@ DUP_JACCARD = 0.3   # |A&B| / |A|B|: with the overlap bound this caps the length
                     # 0.3 lets a 1-word question match one with up to 2 extra words
 
 
+_IRREGULAR_NT = (("can't", "can"), ("won't", "will"), ("shan't", "shall"))
+_NT = re.compile(r"n['\u2019]t\b")
+
+
 def _content_words(question: str) -> frozenset[str]:
-    words = _NON_ALNUM.sub(" ", question.lower()).split()
+    """Lowercase, strip the `n't` of a negative contraction (so `couldn't` is `could`
+    and `wasn't` is `was`, whatever the verb), split on non-alphanumerics, drop stopwords."""
+    text = question.lower().replace("\u2019", "'")
+    for irregular, plain in _IRREGULAR_NT:
+        text = text.replace(irregular, plain)
+    words = _NON_ALNUM.sub(" ", _NT.sub("", text)).split()
     return frozenset(w for w in words if w not in _STOPWORDS)
 
 
@@ -500,7 +513,7 @@ def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str
 # --- 7. Manifest ---------------------------------------------------------------
 
 # Column orders are an interface shared with references/manifest-format.md.
-MANIFEST_HEADER_FIELDS = ("subject", "role", "seniority", "stack", "jd_path", "mode", "output_path", "resume_path")
+MANIFEST_HEADER_FIELDS = ("subject", "role", "seniority", "stack", "jd_path", "mode", "output_path", "cv_path")
 MANIFEST_COLUMNS = {
     "Sources": ("url", "status", "date", "batch"),
     "Questions": ("anchor", "question", "batch", "word_count", "origin", "split_from"),
@@ -754,6 +767,9 @@ def main(argv=None) -> int:
     parser.add_argument("--manifest", help="manifest file, read after this batch's rows are written; Questions rows whose anchor is in the checked guide are skipped (the guide's entries are already compared with each other)")
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
                         help="heading prefix of a Part A section (repeatable); exempt from block rules")
+    parser.add_argument("--original", metavar="PATH",
+                        help="the document being rewritten; also runs the preservation comparison "
+                             "(lost placeholders, dates, metrics; invented ones) of the checked doc against it")
     args = parser.parse_args(argv)
     if any(not p.strip() for p in args.part_a):
         parser.error("--part-a needs a non-empty heading prefix (an empty one matches every entry)")
@@ -762,6 +778,13 @@ def main(argv=None) -> int:
     except ValueError as exc:   # malformed manifest: not the same as a failing document
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if args.original:
+        try:
+            original = Path(args.original).read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"error: cannot read --original: {exc}", file=sys.stderr)
+            return 2
+        report.add(check_preservation(original, Path(args.doc).read_text(encoding="utf-8")))
     for w in report.warnings:
         print(f"warning: {w}")
     for v in report.violations:

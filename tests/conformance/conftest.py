@@ -33,7 +33,7 @@ def _words(n: int) -> str:
     return " ".join(["word"] * n)
 
 
-def conformant_entry_text(anchor: str = "what-is-x") -> str:
+def conformant_entry_text(anchor: str = "topic-what-is-x") -> str:
     return (
         f'<a id="{anchor}"></a>\n'
         "### Q. What is X?\n\n"
@@ -59,7 +59,7 @@ def make_entry(**overrides) -> Entry:
             f'**Interview-ready answer.** "{ready}"\n'
         )
     fields = dict(
-        anchor="what-is-x",
+        anchor="topic-what-is-x",
         question="What is X?",
         body=body,
         part="Part B: Concepts",
@@ -73,7 +73,7 @@ def make_entry(**overrides) -> Entry:
 
 def write_clean_doc(tmp_path) -> Path:
     path = Path(tmp_path) / "clean.md"
-    path.write_text("<!-- INDEX:START -->\n- [What is X?](#what-is-x)\n<!-- INDEX:END -->\n\n"
+    path.write_text("<!-- INDEX:START -->\n- [What is X?](#topic-what-is-x)\n<!-- INDEX:END -->\n\n"
         "## Part B: Concepts\n\n" + conformant_entry_text(),
         encoding="utf-8",
     )

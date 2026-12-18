@@ -11,7 +11,7 @@
 | jd path | jd/ml-engineer.md |
 | mode | build |
 | output path | out/retrieval-guide.md |
-| resume path | out/retrieval-guide.manifest.md |
+| cv path | cv/resume.md |
 
 ## Sources
 
@@ -25,16 +25,16 @@
 
 | Anchor | Question | Batch | Word count | Origin | Split from |
 | --- | --- | --- | --- | --- | --- |
-| what-is-x | What is X? | 1 | 62 | seed | |
-| how-x-fails | How does a retry queue fail, and how do you tell? | 1 | 118 | gap-fill | |
-| how-x-fails-2 | Why does a retry queue stall under load? | 2 | 95 | gap-fill | how-x-fails |
+| topic-what-is-x | What is X? | 1 | 62 | seed | |
+| topic-how-x-fails | How does a retry queue fail, and how do you tell? | 1 | 118 | gap-fill | |
+| topic-how-x-fails-2 | Why does a retry queue stall under load? | 2 | 95 | gap-fill | topic-how-x-fails |
 
 ## Terms
 
 | Term | Taught at | First used at |
 | --- | --- | --- |
-| X | what-is-x | what-is-x |
-| failure mode | how-x-fails | how-x-fails-2 |
+| X | topic-what-is-x | topic-what-is-x |
+| failure mode | topic-how-x-fails | topic-how-x-fails-2 |
 
 ## Batches
 
@@ -42,11 +42,11 @@
 | --- | --- | --- | --- | --- |
 | 0 | plan | approved | 2026-12-18 | |
 | 1 | Part B: Concepts, sources 1-2 | approved | 2026-12-18 | |
-| 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after how-x-fails-2, 7 of 12 entries |
+| 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after topic-how-x-fails-2, 7 of 12 entries |
 
 ## Open items
 
-- Unverified: the p99 latency figure in how-x-fails has no source yet.
+- Unverified: the p99 latency figure in topic-how-x-fails has no source yet.
 - Awaiting user: confirm the 40% cost reduction on the resume before Part A uses it.
 - Failed fetch: https://example.com/gone (unreachable).
 - Skipped on purpose: a question on X licensing, out of scope for this role.

@@ -11,7 +11,7 @@
 | jd path | |
 | mode | build |
 | output path | out/retrieval-guide.md |
-| resume path | out/retrieval-guide.manifest.md |
+| cv path | cv/resume.md |
 
 ## Sources
 

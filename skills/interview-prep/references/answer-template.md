@@ -45,7 +45,9 @@ Headings:
 - An empty middle (nothing between the opening and closing blocks) is a violation.
 - Guidance, not a checked ceiling: keep a single mechanism block to about 6 numbered steps or 20 lines of code. Past that, trim it or split the entry (section 5).
 
-Coverage of mechanism and consequence cannot be checked mechanically. You are responsible for it.
+Register: the middle stays in the register the opening sets. Explain to someone meeting the idea for the first time, define each term at first use, and prefer a worked case to a specification. Dense reference prose (correct, complete, and teaching nothing) is a defect, not a safe default.
+
+Coverage of mechanism, consequence and register cannot be checked mechanically. You are responsible for it.
 
 ## 3. Anchor rule
 
@@ -98,7 +100,7 @@ A bold-led block placed after the closing answer (`**Try it.**`, `**Your angle.*
 
 ### Citation rule
 
-Every version, currency amount, percentage, and four-digit year carries a markdown link in the same paragraph or in the first line of the next paragraph. Two-part named versions count (`Python 3.12`, `Llama 3.3`), as do `v2.0` and `1.2.3`. Bare decimals used as arithmetic or hyperparameters (0.75, 0.1) do not. Link only to a page you have read; if you cannot link a claim, remove the claim.
+Every version, currency amount, percentage, and four-digit year carries a markdown link in the same paragraph or in the first line of the next paragraph. Two-part named versions count (`Python 3.12`, `Llama 3.3`), as do `v2.0` and `1.2.3`. Bare decimals used as arithmetic or hyperparameters (0.75, 0.1) do not. Link only to a page you have read; if you cannot link a claim, remove the claim. One exception: the closing `**Interview-ready answer.**` is spoken aloud and carries no links, so a figure there needs no link of its own, but it must already be cited in the body above it.
 
 ## 7. Worked example
 

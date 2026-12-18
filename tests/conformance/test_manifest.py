@@ -32,8 +32,8 @@ def test_column_orders_are_fixed():
 
 def test_terms_record_first_use_separately():
     m = parse_manifest(read_fixture("example.manifest.md"))
-    assert m.terms["X"] == "what-is-x"
-    assert m.terms_first_used["X"] == "what-is-x"
+    assert m.terms["X"] == "topic-what-is-x"
+    assert m.terms_first_used["X"] == "topic-what-is-x"
 
 
 def test_escaped_pipe_in_a_cell_is_kept():
@@ -70,9 +70,9 @@ def test_missing_header_field_is_an_error():
 
 def test_short_row_is_padded_but_long_row_raises():
     md = read_fixture("example.manifest.md")
-    short = md.replace("| what-is-x | What is X? | 1 | 62 | seed | |", "| what-is-x | What is X? | 1 | 62 | seed")
+    short = md.replace("| topic-what-is-x | What is X? | 1 | 62 | seed | |", "| topic-what-is-x | What is X? | 1 | 62 | seed")
     assert parse_manifest(short).questions[0]["split_from"] == ""
-    long = md.replace("| what-is-x | What is X? | 1 | 62 | seed | |", "| what-is-x | What is X? | 1 | 62 | seed | | extra |")
+    long = md.replace("| topic-what-is-x | What is X? | 1 | 62 | seed | |", "| topic-what-is-x | What is X? | 1 | 62 | seed | | extra |")
     with pytest.raises(ValueError, match="Questions"):
         parse_manifest(long)
 
@@ -101,7 +101,7 @@ def test_check_document_passes_manifest_anchors_to_term_order(tmp_path):
     manifest = tmp_path / "m.md"
     manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")
     report = check_document(write_clean_doc(tmp_path), manifest_path=manifest)
-    # "failure mode" is taught at how-x-fails (earlier batch, known anchor): no stale-row warning.
+    # "failure mode" is taught at topic-how-x-fails (earlier batch, known anchor): no stale-row warning.
     assert not any("failure mode" in w for w in report.warnings + report.violations)
 
 

@@ -30,9 +30,9 @@ A two-column table, `Field | Value`, with exactly these fields:
 | jd path | Path to the job description, or empty. |
 | mode | `build`, `rewrite` or `rewrite+extend`. |
 | output path | Path of the guide being written. |
-| resume path | Path of this manifest. |
+| cv path | Path to the user's resume or CV, or empty. Kept so a resumed run can read it again. |
 
-Spaces in a field name read as underscores, so `jd path` is the key `jd_path`.
+Spaces in a field name read as underscores, so `jd path` is the key `jd_path` and `cv path` is `cv_path`.
 
 ### Sources
 
@@ -41,7 +41,7 @@ Columns, in order: `URL | Status | Date | Batch`.
 - **Status** is one of `proposed` (suggested, not yet approved), `pending` (approved, not yet fetched), `fetched`, `failed` (fetch errored, may be retried) or `unreachable` (gave up).
 - **Date** is the ISO date of the last status change.
 - **Batch** is the number of the batch that fetched or tried it. Leave it empty while the source is `proposed` or `pending`. A `failed` or `unreachable` source must carry a batch number, because it was tried in a batch.
-- **Lifecycle.** Batch 0 (the plan) proposes sources as `proposed`. The first act of the batch's work, after the batch sets its own row to `in progress`, in the batch that follows the user's approval of the plan is to set the `proposed` rows to `pending`. A batch fetches only `pending` rows and sets each to `fetched`, `failed` or `unreachable`, recording its own number and the date. A `failed` row returns to `pending` only on the user's explicit instruction, which is recorded under Open items.
+- **Lifecycle.** Batch 0 (the plan) proposes sources as `proposed`. The first act of the batch's work, after the batch sets its own row to `in progress`, in the batch that follows the user's approval of the plan is to set the `proposed` rows to `pending`. A batch fetches only `pending` rows and sets each to `fetched`, `failed` or `unreachable`, recording its own number and the date. A `failed` row returns to `pending` only on the user's explicit instruction, which is recorded under Open items. **One exception to "a batch fetches only `pending` rows":** a row added mid-batch, for a gap-fill prerequisite or a failed-fetch substitute, enters as `fetched` with the adding batch's number, and is named in that batch's stop-and-report.
 
 ### Questions
 
@@ -69,7 +69,7 @@ Columns, in order: `Number | Scope | Status | Date | Resume position`.
 
 - **Scope** names the part and sources the batch covers. Batch 0 has its own row, with scope `plan`, covering the proposal of sources and the batch plan.
 - **Status** moves `planned` → `in progress` → `awaiting approval` → `approved`. The skill writes `planned` rows when batch 0 proposes the plan. It sets a row to `in progress` when the batch starts, and to `awaiting approval` when it stops and reports. It sets the row to `approved` at the start of the next batch, once the user has said to continue: the user's instruction to proceed is the approval. These words are conventions; the parser does not enforce them.
-- **Resume position** records where inside a part the batch stopped. The batch cap beats section boundaries, so a part can span batches. Write the last finished anchor and the progress, for example `after how-x-fails-2, 7 of 12 entries`. Write it after each entry lands, not only when the batch stops, so a crash leaves a true position. Empty on an `in progress` row means the start of the batch. Empty on an `awaiting approval` or `approved` row means the batch ended on a part boundary. A resuming batch starts at the entry after this position. A new batch row starts at the entry after the previous row's position, or at the first entry of the next part if that position is empty.
+- **Resume position** records where inside a part the batch stopped. The batch cap beats section boundaries, so a part can span batches. Write the last finished anchor and the progress, for example `after topic-how-x-fails-2, 7 of 12 entries`. Write it after each entry lands, not only when the batch stops, so a crash leaves a true position. Empty on an `in progress` row means the start of the batch. Empty on an `awaiting approval` or `approved` row means the batch ended on a part boundary. A resuming batch starts at the entry after this position. A new batch row starts at the entry after the previous row's position, or at the first entry of the next part if that position is empty.
 
 ### Open items
 
@@ -105,7 +105,7 @@ A complete manifest. Copy its shape, not its subject.
 | jd path | jd/ml-engineer.md |
 | mode | build |
 | output path | out/retrieval-guide.md |
-| resume path | out/retrieval-guide.manifest.md |
+| cv path | cv/resume.md |
 
 ## Sources
 
@@ -119,16 +119,16 @@ A complete manifest. Copy its shape, not its subject.
 
 | Anchor | Question | Batch | Word count | Origin | Split from |
 | --- | --- | --- | --- | --- | --- |
-| what-is-x | What is X? | 1 | 62 | seed | |
-| how-x-fails | How does a retry queue fail, and how do you tell? | 1 | 118 | gap-fill | |
-| how-x-fails-2 | Why does a retry queue stall under load? | 2 | 95 | gap-fill | how-x-fails |
+| topic-what-is-x | What is X? | 1 | 62 | seed | |
+| topic-how-x-fails | How does a retry queue fail, and how do you tell? | 1 | 118 | gap-fill | |
+| topic-how-x-fails-2 | Why does a retry queue stall under load? | 2 | 95 | gap-fill | topic-how-x-fails |
 
 ## Terms
 
 | Term | Taught at | First used at |
 | --- | --- | --- |
-| X | what-is-x | what-is-x |
-| failure mode | how-x-fails | how-x-fails-2 |
+| X | topic-what-is-x | topic-what-is-x |
+| failure mode | topic-how-x-fails | topic-how-x-fails-2 |
 
 ## Batches
 
@@ -136,11 +136,11 @@ A complete manifest. Copy its shape, not its subject.
 | --- | --- | --- | --- | --- |
 | 0 | plan | approved | 2026-12-18 | |
 | 1 | Part B: Concepts, sources 1-2 | approved | 2026-12-18 | |
-| 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after how-x-fails-2, 7 of 12 entries |
+| 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after topic-how-x-fails-2, 7 of 12 entries |
 
 ## Open items
 
-- Unverified: the p99 latency figure in how-x-fails has no source yet.
+- Unverified: the p99 latency figure in topic-how-x-fails has no source yet.
 - Awaiting user: confirm the 40% cost reduction on the resume before Part A uses it.
 - Failed fetch: https://example.com/gone (unreachable).
 - Skipped on purpose: a question on X licensing, out of scope for this role.

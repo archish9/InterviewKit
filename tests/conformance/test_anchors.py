@@ -15,7 +15,7 @@ def test_slug_collapses_runs_and_trims():
 
 
 def test_slug_truncates_near_60_chars():
-    assert len(slugify("x" * 200)) <= 66
+    assert len(slugify("x" * 200)) <= 60
 
 
 def test_slug_truncation_does_not_split_words_and_leaves_no_trailing_dash():

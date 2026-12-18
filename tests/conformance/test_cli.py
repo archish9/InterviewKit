@@ -31,7 +31,7 @@ def test_manifest_questions_flag_duplicates(tmp_path):
     manifest = tmp_path / "m.md"
     # same question under a different anchor: an earlier-batch row
     manifest.write_text(
-        read_fixture("example.manifest.md").replace("| what-is-x | What is X?", "| earlier-x | What is X?"),
+        read_fixture("example.manifest.md").replace("| topic-what-is-x | What is X?", "| earlier-x | What is X?"),
         encoding="utf-8",
     )
     assert check_document(doc, manifest_path=manifest).violations
@@ -41,7 +41,7 @@ def test_manifest_questions_flag_duplicates(tmp_path):
 def test_post_batch_manifest_rows_for_checked_entries_do_not_self_match(tmp_path):
     doc = write_clean_doc(tmp_path)
     manifest = tmp_path / "m.md"
-    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")  # lists what-is-x
+    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")  # lists topic-what-is-x
     assert not any("near-duplicate" in v for v in check_document(doc, manifest_path=manifest).violations)
 
 
@@ -131,7 +131,7 @@ def test_clean_guide_with_all_sources_failed_manifest_fails(tmp_path, capsys):
     # The manifest records no entries, so only the guide's own entries could contradict it:
     # add a Questions row for batch 1, as a batch that wrongly emitted entries would.
     manifest.write_text(manifest.read_text().replace(
-        "<!-- questions: none -->", "| what-is-x | What is X? | 1 | 62 | seed | |"), encoding="utf-8")
+        "<!-- questions: none -->", "| topic-what-is-x | What is X? | 1 | 62 | seed | |"), encoding="utf-8")
     assert any("every source failed" in v for v in check_document(doc, manifest_path=manifest).violations)
     assert main([str(doc), "--manifest", str(manifest)]) == 1
     assert "every source failed" in capsys.readouterr().out
@@ -145,3 +145,15 @@ def test_all_failed_manifest_with_unrecognised_status_only_warns_when_logged(tmp
     report = check_document(doc, manifest_path=manifest)
     assert any("unrecognised" in w for w in report.warnings)
     assert not any("unrecognised" in v for v in report.violations)
+
+
+def test_original_flag_runs_the_preservation_comparison(tmp_path, capsys):
+    doc = write_clean_doc(tmp_path)
+    original = tmp_path / "orig.md"
+    original.write_text("Led a team of 12 in March 2019, cut cost 40%. *add: your number*\n", encoding="utf-8")
+    assert main([str(doc), "--original", str(original)]) == 1
+    out = capsys.readouterr().out
+    assert "placeholder lost in rewrite" in out and "metric lost in rewrite" in out
+    faithful = tmp_path / "same.md"
+    faithful.write_text(doc.read_text(encoding="utf-8"), encoding="utf-8")
+    assert main([str(doc), "--original", str(faithful)]) == 0

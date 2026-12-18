@@ -173,3 +173,26 @@ def test_link_to_a_different_anchor_does_not_excuse_early_use():
     e.body = e.body.replace("#topic-prefill-vs-decode", "#topic-other")
     out = check_term_order([e, _teacher()], PREFILL)
     assert out and not any(m.startswith("warn:") for m in out)
+
+
+def test_figure_in_spoken_answer_already_cited_above_is_clean():
+    body = (
+        "**In plain words.** Caching cuts cost.\n\n"
+        "**How it works.** Cached input is billed at 10% of the base rate "
+        "([pricing](https://example.com/p)).\n\n"
+        "**Interview-ready answer.** \"Cached input costs about 10% of the base rate.\"\n"
+    )
+    assert check_citation_gate(make_entry(body=body)) == []
+    # the same figure uncited in the body is still caught
+    assert check_citation_gate(make_entry(body=body.replace(" ([pricing](https://example.com/p))", ""))) != []
+
+
+def test_percentage_capture_reports_the_whole_figure():
+    out = check_citation_gate(make_entry(body="**How it works.** Cost fell 40% overall.\n\n**Interview-ready answer.** \"x\"\n"))
+    assert out and "'40%'" in out[0]
+
+
+def test_negative_contraction_stem_is_stripped_for_any_verb():
+    for neg, plain in (("couldn't", "could"), ("wasn't", "was"), ("hasn't", "has")):
+        es = [make_entry(question=f"Why {neg} the cache warm?")]
+        assert check_duplicate_questions(es, [f"Why {plain} the cache warm?"]) != [], neg

@@ -26,7 +26,7 @@ def test_part_a_entry_is_exempt_from_mandatory_blocks():
 
 def test_parse_entries_extracts_fields():
     entry = parse_entries(read_fixture("conformant_entry.md"))[0]
-    assert entry.anchor == "what-is-x"
+    assert entry.anchor == "topic-what-is-x"
     assert entry.question == "What is X?"
     assert entry.part == "Part B: Concepts"
     assert entry.line_no == 4
@@ -129,7 +129,7 @@ def test_optional_block_after_closing_does_not_fail_the_document(tmp_path):
     from conftest import conformant_entry_text
     path = tmp_path / "d.md"
     path.write_text(
-        "<!-- INDEX:START -->\n- [X](#what-is-x)\n<!-- INDEX:END -->\n\n## Part B\n\n"
+        "<!-- INDEX:START -->\n- [X](#topic-what-is-x)\n<!-- INDEX:END -->\n\n## Part B\n\n"
         + conformant_entry_text() + "\n**Try it.** Predict the output.\n",
         encoding="utf-8",
     )
