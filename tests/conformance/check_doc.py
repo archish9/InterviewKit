@@ -6,7 +6,8 @@ instead of reviewed by eye. Layout (later checks extend the sections below):
   1. Parsing        - parse_entries / Entry
   2. Block checks   - check_blocks
   3. Length limits  - word_counts / check_lengths
-  (anchor, term-order and citation checks land after length limits)
+  4. Anchors+index  - slugify / assign_anchors / check_anchors / check_index
+  (term-order and citation checks land after the anchors section)
 
 Format: an entry is a `### Q. <question>` heading, optionally preceded by an
 `<a id="slug"></a>` line. Its answer opens with `**In plain words.**`, closes
@@ -215,3 +216,80 @@ def check_lengths(entry: Entry) -> list[str]:
         elif n > hi:
             out.append(f"warn: {where}: {label} is {n} words, above the {hi}-word target")
     return out
+
+
+# --- 4. Anchors and index ---------------------------------------------------
+
+ANCHOR_PREFIX = "topic-"
+ANCHOR_MAX = 60
+INDEX_START = "<!-- INDEX:START -->"
+INDEX_END = "<!-- INDEX:END -->"
+_NON_ALNUM = re.compile(r"[^a-z0-9]+")
+_INDEX_LINK = re.compile(r"\]\(#([^)\s]+)\)")
+
+
+def slugify(question: str) -> str:
+    """`topic-` + question lowercased, each run of non-alphanumerics collapsed
+    to one `-`, trimmed, truncated near 60 characters.
+
+    Truncation rule: if the slug exceeds 60 characters, cut at 60; when that
+    splits a word (the next character is alphanumeric) and an earlier `-`
+    exists past the prefix, back up to that `-` so no word is split. Trailing
+    `-` is stripped. A single over-long word is hard-cut at 60. Result is
+    therefore always <= 60 characters before any collision suffix."""
+    body = _NON_ALNUM.sub("-", question.lower()).strip("-")
+    slug = ANCHOR_PREFIX + body
+    if len(slug) > ANCHOR_MAX:
+        cut = slug[:ANCHOR_MAX]
+        if slug[ANCHOR_MAX] != "-":
+            head, sep, _ = cut.rpartition("-")
+            if sep and len(head) > len(ANCHOR_PREFIX):
+                cut = head
+        slug = cut.rstrip("-")
+    return slug
+
+
+def assign_anchors(questions: list[str]) -> list[str]:
+    """Slugs in document order; a repeat gets `-2`, then `-3`, and so on."""
+    seen: dict[str, int] = {}
+    taken: set[str] = set()
+    out: list[str] = []
+    for q in questions:
+        base = slugify(q)
+        n = seen.get(base, 0) + 1
+        anchor = base
+        while n > 1 and (anchor := f"{base}-{n}") in taken:
+            n += 1
+        seen[base] = n
+        taken.add(anchor)
+        out.append(anchor)
+    return out
+
+
+def check_anchors(entries: list[Entry]) -> list[str]:
+    """Missing and duplicate anchors across the document."""
+    violations: list[str] = []
+    first: dict[str, Entry] = {}
+    for e in entries:
+        where = f"line {e.line_no} '{e.question}'"
+        if not e.anchor:
+            violations.append(f"{where}: missing <a id=\"...\"></a> anchor")
+        elif e.anchor in first:
+            violations.append(
+                f"{where}: duplicate anchor '{e.anchor}' (first used at line {first[e.anchor].line_no})")
+        else:
+            first[e.anchor] = e
+    return violations
+
+
+def check_index(markdown: str, entries: list[Entry]) -> list[str]:
+    """Every anchored entry needs a `](#anchor)` link between the index markers."""
+    start = markdown.find(INDEX_START)
+    end = markdown.find(INDEX_END, start + len(INDEX_START)) if start != -1 else -1
+    if start == -1 or end == -1:
+        return [f"index markers {INDEX_START} / {INDEX_END} not found"]
+    linked = set(_INDEX_LINK.findall(markdown[start + len(INDEX_START):end]))
+    return [
+        f"line {e.line_no} '{e.question}': not in index (no link to '#{e.anchor}')"
+        for e in entries if e.anchor and e.anchor not in linked
+    ]
