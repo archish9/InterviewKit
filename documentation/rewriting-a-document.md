@@ -1,8 +1,8 @@
 # Rewriting a document you already have
 
-Your original file is not touched unless you name the file to overwrite. By default the skill writes the rewrite to a new file called `<name>.rewritten.md`, saved next to your original. If you do want your original replaced, say so in words that name the file, for example "overwrite `my-prep.md`". "Rewrite my guide" is not enough. Even then, the skill makes a copy of your original first and keeps it where you can find it, whether or not the file is under version control.
+Your original file is not touched unless you name the file to overwrite. By default the skill writes the rewrite to a new file called `<name>.rewritten.md`, saved next to your original. If you do want your original replaced, say so in words that name the file, for example "overwrite `my-prep.md`". "Rewrite my guide" is not enough. Even then, the skill makes a copy of your original first and keeps it where you can find it, whether or not the file is under version control. The same goes for any trial run, such as trying the rewrite on one section: the skill copies your original first and works on the copy, never on your file.
 
-The reason is that your document is probably your own work. It may hold things nobody can regenerate: your real job history, project details, measured numbers and answers you have prepared for awkward questions. It is often not under version control, so if it were lost there would be no earlier version to go back to. Every rule below exists so that a rewrite never costs you something you cannot get back.
+The reason is that your document is probably your own work. It may hold things nobody can regenerate: your real job history, project details, measured numbers and answers you have prepared for awkward questions. It is often not under version control, so if it were lost there would be no earlier version to go back to. Every rule below exists to keep the rewrite from costing you something you cannot get back. These rules lower the risk, but they are not a promise, so keep your own backup of the file as well.
 
 This page covers the rewrite case. To build a new guide from sources or a role, see [building a guide](building-a-guide.md).
 
@@ -23,11 +23,13 @@ The skill also never writes a number, percentage, duration or date that your doc
 
 ## What it leaves alone
 
-The skill first checks each existing question against [the output format](output-format.md). If the entry already fits, it is left alone completely: no new headings, no rewording, no reordering, and no renamed block labels. An entry that uses its own specific headings instead of the default ones still fits, so those headings stay. The reason is that every needless edit is another chance to lose a figure or change a script.
+The skill first checks each existing question against [the output format](output-format.md). If the entry already fits, it is left alone completely. An entry fits when it has an opening block and a closing block, its middle covers the mechanism and the practical consequence, it is within the length ceiling, and its terms are taught before they are used or linked. Then it is left alone: no new headings, no rewording, no reordering, and no renamed block labels. An entry that uses its own specific headings instead of the default ones still fits, so those headings stay. The reason is that every needless edit is another chance to lose a figure or change a script.
 
-If an entry does not fit, the skill makes the smallest change that fixes each problem. It adds a missing opening or closing block, written from the entry's own content. It adds what a thin middle is missing and keeps the prose already there. It adds prerequisite entries for terms used before they are taught, and anything it adds from its own knowledge needs a source read in that run, like any new entry.
+If an entry does not fit, the skill makes the smallest change that fixes each problem. It adds a missing opening or closing block, written from the entry's own content. It adds what a thin middle is missing and keeps the prose already there. Any headings it adds go only on the text it adds, never on text already there. It adds prerequisite entries for terms used before they are taught, and anything it adds from its own knowledge needs a source read in that run, like any new entry.
 
 Personal sections, such as your intro, resume answers, project deep-dives and behavioural answers, are scripts and not explanations. The skill does not force the entry blocks onto them. If your document does not say which sections are personal, the skill asks. If you do not answer, it treats the section as personal and leaves it alone. In those sections, a rewrite that changes almost nothing is the right result.
+
+Older guides use different heading forms (`## Q.`, `### Q.` or `### Q:`). A rewritten entry keeps its own form unless the heading itself breaks a rule, so your document's style survives.
 
 Existing anchors stay too. If a question survives, so does its anchor, even if it would not match today's rule, so links to it keep working. If a question is removed or renamed, the old and new anchors are recorded in the manifest.
 
@@ -45,7 +47,7 @@ The first part keeps the original anchor. Splits are recorded in the manifest.
 
 Rewrite batches run before source batches. New material is then written into a document that is already in the right format, and does not have to be reconciled with old entries afterwards. If you gave the skill both a document and sources, it finishes the rewrite batches, stops for your approval, and only then starts on the sources.
 
-A rewrite batch covers up to 12 of your document's entries, in order. How batches, approval and resuming work is on [batches and resuming](batches-and-resuming.md). Entries left alone still get rows in the manifest, so a later batch can see what your document already covers.
+A rewrite batch takes your document's entries in order. How batches, approval and resuming work is on [batches and resuming](batches-and-resuming.md). Entries left alone still get rows in the manifest, so a later batch can see what your document already covers. Entries that were reworked are marked `rewrite` in the manifest's Origin column. Entries left alone are not re-marked.
 
 ## What the handover report tells you
 
