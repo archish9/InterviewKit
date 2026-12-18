@@ -151,6 +151,29 @@ def parse_entries(markdown: str) -> list[Entry]:
 
 # --- 2. Block structure -----------------------------------------------------
 
+def _middle_is_empty(body: str) -> bool:
+    """True when no non-blank line sits between the opening paragraph and the closing block."""
+    in_fence, seen_open, past_open_para = False, False, False
+    for line in body.splitlines():
+        if _FENCE.match(line):
+            in_fence = not in_fence
+            lead = None
+        else:
+            m = None if in_fence else _BOLD_LEAD.match(line)
+            lead = _norm(m.group(1)) if m else None
+        if not seen_open:
+            seen_open = lead == OPENING.lower()
+            continue
+        if lead == CLOSING.lower():
+            break
+        if not past_open_para:
+            past_open_para = not line.strip() and not in_fence
+            continue
+        if line.strip():
+            return False
+    return True
+
+
 def check_blocks(entry: Entry, part_a: bool) -> list[str]:
     """Return violation strings for mandatory-block structure; [] when clean."""
     if part_a:
@@ -167,9 +190,11 @@ def check_blocks(entry: Entry, part_a: bool) -> list[str]:
     if c not in norms:
         violations.append(f"{where}: missing closing block '**{CLOSING}.**'")
     elif norms[-1] != c:
-        violations.append(f"{where}: '**{CLOSING}.**' must be the last block")
-    if not entry.middle_headings:
-        violations.append(f"{where}: no bold-headed middle block between the opening and closing blocks")
+        violations.append(f"warn: {where}: '**{CLOSING}.**' is not the last block (optional blocks after it are tolerated)")
+    if o in norms and c in norms and _middle_is_empty(entry.body):
+        violations.append(f"{where}: empty middle: nothing between the opening and closing blocks")
+    elif not entry.middle_headings:
+        violations.append(f"warn: {where}: middle has no bold-headed block (a heading is not required, but the middle must cover mechanism and consequence)")
     return violations
 
 

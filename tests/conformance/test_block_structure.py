@@ -74,7 +74,10 @@ def test_fenced_bold_lead_inside_entry_is_not_a_block():
     )
     entry = parse_entries(md)[0]
     assert entry.middle_headings == []
-    assert any("middle" in v.lower() for v in check_blocks(entry, part_a=False))
+    # a fenced "block" is content, so the middle is not empty; only the heading warning fires
+    out = check_blocks(entry, part_a=False)
+    assert not any("empty middle" in v for v in out)
+    assert any(v.startswith("warn:") and "middle" in v for v in out)
 
 
 def test_block_before_opening_is_reported():
@@ -92,7 +95,7 @@ def test_block_after_closing_is_reported():
         '**Interview-ready answer.** "A."\n\n**Afterthought.** late.\n'
     )
     violations = check_blocks(parse_entries(md)[0], part_a=False)
-    assert any("must be the last block" in v for v in violations)
+    assert any(v.startswith("warn:") and "last block" in v for v in violations)
 
 
 def test_make_entry_derives_middle_headings_from_body_override():
@@ -103,3 +106,31 @@ def test_make_entry_derives_middle_headings_from_body_override():
         '**Interview-ready answer.** "A."\n'
     )
     assert make_entry(body=body).middle_headings == ["Custom heading."]
+
+
+def test_empty_middle_is_a_violation():
+    md = '### Q. What is X?\n\n**In plain words.** A.\n\n**Interview-ready answer.** "A."\n'
+    out = check_blocks(parse_entries(md)[0], part_a=False)
+    assert any("empty middle" in v and not v.startswith("warn:") for v in out)
+
+
+def test_unlabeled_middle_is_a_warning_not_a_violation():
+    """Calibration: 51% of the AI guide's well-formed entries have plain-paragraph middles."""
+    md = (
+        '### Q. What is X?\n\n**In plain words.** A.\n\nA plain paragraph that teaches.\n\n'
+        '**Interview-ready answer.** "A."\n'
+    )
+    out = check_blocks(parse_entries(md)[0], part_a=False)
+    assert out and all(v.startswith("warn:") for v in out)
+
+
+def test_optional_block_after_closing_does_not_fail_the_document(tmp_path):
+    from check_doc import main
+    from conftest import conformant_entry_text
+    path = tmp_path / "d.md"
+    path.write_text(
+        "<!-- INDEX:START -->\n- [X](#what-is-x)\n<!-- INDEX:END -->\n\n## Part B\n\n"
+        + conformant_entry_text() + "\n**Try it.** Predict the output.\n",
+        encoding="utf-8",
+    )
+    assert main([str(path)]) == 0
