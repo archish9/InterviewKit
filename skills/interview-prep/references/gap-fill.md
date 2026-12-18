@@ -35,7 +35,7 @@ Separately from the inventory, ask what a reader with zero background needs befo
 
 Being self-generated is not grounds for answering from memory. A prerequisite question feels easy ("everyone knows what a token is"), which makes it the most tempting place to write unsourced material. The rules of `references/research-policy.md` apply in full, and section 5a in particular:
 
-Section 5a is the rule: knowledge supplies the explanation of a mechanism and never a concrete particular, the entry must rest on a source read this run that covers the mechanism it explains, and an illustrative figure must be grammatically hypothetical. What is specific to gap-fill: if no page read covers the prerequisite's mechanism, read one first, and if none can be found, leave the entry out and log it under Open items. The prerequisite is then a gap in the guide, which the user can see, not a paragraph from memory.
+Section 5a is the rule: knowledge supplies the explanation of a mechanism and never a concrete particular, the entry must rest on a source read this run that covers the mechanism it explains, and an illustrative figure must be grammatically hypothetical. What is specific to gap-fill: if no page read covers the prerequisite's mechanism, read one first, and if none can be found, leave the entry out and log it under Open items. **That one read may add a source mid-batch**, even though batch 0 fixed the list: record it in the Sources table with the batch that added it, and name it in the batch's stop-and-report so the user sees the plan changed. The prerequisite is then a gap in the guide, which the user can see, not a paragraph from memory.
 
 ### 5. Order prerequisites before first use
 

@@ -64,9 +64,9 @@ Batch 0 **stops for the user's approval before any research spend.**
 4. Gap-fill: inventory terms, teach the load-bearing ones.
 5. Order entries so each term is taught before it is used.
 6. Run the self-check below.
-7. Append to the guide and rebuild its index.
-8. Update the manifest.
-9. **Stop and report**: what was added, open items, and a resume line such as "Say `continue` for batch 3 (sources 9-12)." Never start the next batch unasked.
+7. Insert the entries into the guide **before its closing scaffolding** (mini glossary, beginner definitions, Sources, the how-to-add block), under their part heading; update the glossary, definitions and Sources list in place; rebuild the index.
+8. Update the manifest. Record each entry and the resume position as it lands (step 3 onward), not once at the end.
+9. **Stop and report**: what was added, any source added mid-batch for a gap-fill prerequisite, open items, and a resume line such as "Say `continue` for batch 3 (sources 9-12)." Never start the next batch unasked.
 
 If a fetch fails or a claim cannot be sourced, the batch fails closed: report it, do not fill the hole from memory.
 

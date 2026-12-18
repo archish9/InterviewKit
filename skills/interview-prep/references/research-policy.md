@@ -15,6 +15,8 @@ Before the first batch, find out how this host can read a page. Try these in ord
 
 Probe once with a real URL, record the rung that worked, and use it for the run. **Never proceed on a source that was not actually read.** A title, a snippet, a URL slug or what you remember about the site is not reading. If no rung works for a page, you are on rung 4: ask.
 
+**Summaries are not page text.** If the only fetch your host offers returns a model-written summary rather than the page's own text, you cannot quote the sentence a claim rests on. A numeric or dated claim must then be confirmed against the raw page by some other route (a different fetch path, a delegate that returns the page text, or the user pasting it) before it enters the guide. If that is impossible, log the claim under Open items and leave it out.
+
 ## 2. Reading a local document: the second probe
 
 A resume, an existing prep document and a job description are local files. Probe in order:
@@ -43,6 +45,7 @@ This is a mechanical rule: you verify it by reading each number and date against
 - **Every number, version, price, benchmark figure and dated fact carries an inline link** to where you read it.
 - Two-part named versions count: `Python 3.12`, `Llama 3.3`. Bare decimals used as arithmetic or hyperparameters (a learning rate of 0.01, a worked example's 2.5) do not.
 - A link in the same paragraph, or in the first line of the next paragraph, satisfies the rule.
+- **The `**Interview-ready answer.**` paragraph carries no links**, because it is quoted speech. Any figure it mentions must already be cited in the body above it, and a figure that cannot be cited there does not belong in the spoken answer.
 
 The link syntax and where links sit in an entry are owned by `references/answer-template.md`. Follow it there rather than restating it here.
 
