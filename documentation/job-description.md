@@ -21,14 +21,14 @@ A schematic row:
 |---|---|---|---|
 | Requirement R1, required | Role Y at Company X: *add: what was built, and the scale* | partial | see the deep-dive for Project P |
 
-The evidence column holds only what your resume states or what you told the skill. If you told it something the resume does not show, the row says so. The skill does not infer experience from a job title or an employer's industry, and it does not reword a requirement so that your evidence fits.
+The evidence column holds only what your resume states or what you told the skill. Whatever you tell the skill counts as evidence, but it is marked as told by you rather than stated on the resume, and it supports a row only as far as you stated it. The note says the resume does not yet show it. So fill placeholders only with what is true. The skill does not infer experience from a job title or an employer's industry, and it does not reword a requirement so that your evidence fits.
 
 ## The four ratings
 
 The rating follows what the resume states now. Your confidence, how much you want the job, and a promise to learn quickly do not raise it.
 
 - **Strong.** The resume states, in a dated role or project, that you did this specific thing, and names a scope or an outcome. Naming only the tool is not enough.
-- **Partial.** The resume states you did it but gives no scope and no outcome, or describes work on the same kind of problem with a different tool.
+- **Partial.** The resume states, in a dated role or project, that you did this specific thing but gives no scope and no outcome. It also covers work the resume itself describes as the same kind of problem with a different tool. Whether work counts as adjacent is decided by the resume's own words, or by you saying so, never by the skill's own judgment of similarity.
 - **Weak.** The only support is indirect, such as coursework or a skills-list entry with no dated role or project behind it.
 - **Gap.** Nothing on the resume supports it.
 

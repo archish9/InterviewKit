@@ -4,7 +4,7 @@ A resume lets the skill add Part A to your guide. Part A is the personal half: t
 
 ## If you do not supply a resume
 
-There is no Part A. The skill produces the subject-knowledge parts of the guide on their own and invents no background for you. It will not guess at one from your job title, your name or the role you are preparing for. If you add a resume later, Part A can be added then.
+There is no Part A, and the same is true of a resume the skill could not read in full. The skill produces the subject-knowledge parts of the guide on their own and invents no background for you. It will not guess at one from your job title, your name or the role you are preparing for. If you add a resume later, Part A can be added then.
 
 ## How to hand it in
 
@@ -18,7 +18,7 @@ Part A needs exact titles and month-level dates, so the skill is strict about on
 2. **Answers to the questions your resume invites.** One entry per red flag found (see below).
 3. **A project cheat-sheet table.** One row per project: name, role, stack, scale and outcome.
 4. **Project deep-dives.** One per significant project: the problem, your part, the decisions and trade-offs, the result, and the follow-up questions likely to come next.
-5. **Behavioural questions in Situation, Task, Action, Result form,** drawn from events on your resume.
+5. **Behavioural questions in Situation, Task, Action, Result form,** drawn from events on your resume. A resume line gives at most an outcome, so expect these to come back largely as `*add: …*` prompts for you to fill in, not as written stories.
 
 Part A entries do not use the full entry layout described in [the output format](output-format.md). The skill cannot write your first-person answer to "what did you do during that gap", so these entries use different blocks where they fit: your actual timeline, suggested wording to say, an angle (what to lead with), and the follow-up questions only you can answer. Some entries are plain prose, or only a question put to you.
 
@@ -32,7 +32,7 @@ The skill never fills one in. A plausible guess is the dangerous case, because y
 
 The rule covers wording as well as numbers. If it is not on your resume and you have not told the skill, it gets a placeholder. That includes your motive for a move, your reason for leaving a job, why you chose a project, how big the team was, what you personally contributed, and what the result was. It also applies to how facts are joined: the skill does not link two true facts with "because" or "which led me to" unless you supplied that link, since the link would state a motive you never gave.
 
-Every placeholder still unfilled is listed under open items in [the manifest](manifest.md), so you can see what remains. Fill them in yourself, in your own words.
+Every placeholder still unfilled is listed under open items in [the manifest](manifest.md), so you can see what remains. Fill them in yourself, in your own words, and only with what is true. Anything you tell the skill becomes evidence marked as told by you, not as stated on your resume.
 
 ## The six red flags
 
@@ -41,10 +41,10 @@ The skill reads your resume date by date and line by line, and looks for six kin
 | Flag | What it looks for | What it asks you |
 |---|---|---|
 | Gap | Over three months between one role ending and the next starting, or since your latest role ended. With years but no months, it cannot tell, so it asks for months. | What is the truthful one-line account of that time? The skill does not pick the reason. |
-| Title mismatch | Your headline title differs in level or function from the titles in your experience section. | Which is right, and how will you explain the difference? |
-| Tenure | Roles under about a year, or one more than double the median of your others. Fixed-term roles such as internships and contracts are not asked about for length alone. | What happened? Short stays often have causes the resume cannot show, so it asks and does not guess. |
+| Title mismatch | Your headline title differs in level or function from the titles in your experience section, especially the latest. It also compares the same employer's title wherever it appears. | What explains the difference? |
+| Tenure | Roles under about a year, especially two or more in a row, or one more than double the median of your others. A role your resume marks as fixed-term (an internship or contract) is not asked about for length alone. A short role not marked that way is asked about, so mark it on your resume if it was fixed-term. | What happened? Short stays often have causes the resume cannot show, so it asks and does not guess. |
 | Career switch | A change of function or domain between adjacent roles. | What led to the switch, and what carries over? |
-| No stated measurement | Any number on the resume where the baseline, method or period is missing. | How was this measured, and against what? |
+| No stated measurement | Every number on the resume (a percentage, a count, a money figure, a latency, a scale) is flagged as one that will be questioned. It checks whether the baseline, method and period are stated, and adds a placeholder only where they are not. | How was this measured, and against what baseline? |
 | Future dates | A start or end date after today, other than a marked expected graduation or future role. | Is this a typo? The skill does not correct it. |
 
 The tenure thresholds are screening rules of thumb. A hit means "ask you", not "this is a problem".
