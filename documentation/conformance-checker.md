@@ -20,7 +20,7 @@ From the root of the repository, run:
 .venv/bin/python -m pytest tests -q
 ```
 
-That runs the conformance tests and the documentation tests together. At the time of writing the whole suite is 188 tests. If the number differs when you run it, trust your run.
+That runs the conformance tests and the documentation tests together. At the time of writing the whole suite is 206 tests. If the number differs when you run it, trust your run.
 
 ## Running the checker on a guide
 
@@ -46,7 +46,7 @@ A full rewrite check looks like this:
 
 ## What each check verifies
 
-- **Entry structure.** An entry is a `##` or `###` heading whose text starts `Q.` or `Q:`, and the examples here use `### Q.`. It must open with `**In plain words.**`, close with `**Interview-ready answer.**`, and have something between them. Missing blocks, a wrong first block and an empty middle are violations. A closing block that is not last, or a middle with no bold heading, is a warning. Part A entries are exempt from these rules. Apart from the block rules, the only other Part A exemption is the four-digit-year clause of the citation gate.
+- **Entry structure.** An entry is a `##` or `###` heading whose text starts `Q.` or `Q:`, and the examples here use `### Q.`. It must open with `**In plain words.**`, close with `**Interview-ready answer.**`, and have something between them. Missing blocks, a wrong first block and an empty middle are violations. A closing block that is not last, or a middle with no bold heading, is a warning. Part A entries are exempt from these rules. Besides those block rules, the only other Part A exemption is the four-digit-year clause of the citation gate.
 - **Length.** An answer body or an interview-ready paragraph over its ceiling is a violation, with the advice to split it. One above its target but under the ceiling is a warning. The numbers are in [the output format](output-format.md). Fenced code and table rows are not counted.
 - **Anchors.** Every entry needs an `<a id="..."></a>` line before its heading, and no anchor may be used twice.
 - **Index.** Between the `INDEX:START` and `INDEX:END` markers there must be a link to every anchored entry. Missing markers are a violation.

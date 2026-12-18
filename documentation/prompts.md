@@ -125,10 +125,10 @@ continue
 - What it triggers: the next batch. The skill reads its manifest, not the whole guide, and picks up where it stopped. See [the manifest](manifest.md). Use this word both to approve batch 0 and to move on after each later batch. It only works in the conversation where the run started. In a fresh conversation, `continue` alone does not match what the skill is for and starts nothing.
 - What comes back first: the next batch's research and entries, then another stop with a report and a new resume line.
 
-In a new conversation, use this longer prompt, which names the manifest:
+In a new conversation, use this longer prompt, which names both the guide and its manifest:
 
 ```text
-Continue my interview prep run. The manifest is at <path to the manifest>.
+Continue my interview prep run. The guide is at <path to the guide> and its manifest is at <path to the manifest>.
 ```
 
 If your host cannot keep files, the skill prints the manifest at the end of every batch. Paste it back with your request, because without it the plan starts over. See [batches and resuming](batches-and-resuming.md) and [inputs and hosts](inputs-and-hosts.md).

@@ -5,7 +5,7 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 ## The skill does not trigger
 
 - **Cause.** The skill is not installed where your tool looks, only part of the folder was installed, or, on a host that has a switch for the skill, the switch is off. The skill is the whole `interview-prep` folder, `SKILL.md` plus its `references/` folder. `SKILL.md` alone is not enough.
-- **Fix.** Check the location for your tool on [the installation page](installation.md). Hosts change their layouts, and the page links to each host's own documentation. Where a host offers it, start the skill by name, as that page describes. Where there is a switch for the skill, check it is on. You can try asking for interview prep in plain words, since the skill's description is what matches your request. The installation notes state this for one host only, so treat it as a suggestion elsewhere.
+- **Fix.** Check the location for your tool on [the installation page](installation.md). Hosts change their layouts, and the page links to each host's own documentation. Where a host offers it, start the skill by name, as that page describes. Where there is a switch for the skill, check it is on. You can try asking for interview prep in plain words, since the skill's description is what matches your request. The installation notes describe plain-words use for all four hosts.
 
 ## The tool cannot fetch pages
 
@@ -46,8 +46,8 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 
 ## The tool never asked for role or stack
 
-- **Cause.** The plain one: you already gave all three, so there was nothing to ask. Otherwise, if your tool cannot ask questions, the skill is meant to state each assumption in its report and mark it `assumed` in the guide's run header, or stop.
-- **Fix.** Look in the run header for `assumed` values. If any are wrong, you can try telling the skill the right role, seniority and stack before the next batch. The skill's files do not describe this correction, so treat it as a suggestion. A tool that could ask but never asked is not following the skill, so you can try restating the three values yourself at the start.
+- **Cause.** The plain one: you already gave all three, so there was nothing to ask. Otherwise, if your tool cannot ask questions, the skill is meant to state each assumption in its report and mark it `assumed` in the manifest's Run header, or stop.
+- **Fix.** Look in the manifest's Run header for `assumed` values. If any are wrong, you can try telling the skill the right role, seniority and stack before the next batch. The skill's files do not describe this correction, so treat it as a suggestion. A tool that could ask but never asked is not following the skill, so you can try restating the three values yourself at the start.
 
 ## Still stuck
 

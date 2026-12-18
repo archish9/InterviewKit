@@ -24,7 +24,7 @@ The skill follows these rules and never bends them. [The seven rules](documentat
 
 ## Install in Claude Code in sixty seconds
 
-From the root of this repository, copy the `skills/interview-prep` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interview-prep/SKILL.md`:
+First clone or download this repository, then, from its root, copy the `skills/interview-prep` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interview-prep/SKILL.md`:
 
 ```bash
 mkdir -p ~/.claude/skills

@@ -23,7 +23,7 @@ The `interview-prep` skill is built to leave things out rather than guess. A gui
 
 ## It will not guess what you are preparing for
 
-- **It asks for role, seniority and stack.** If any is missing, it asks in one message before planning. It does not infer them silently. If your tool cannot ask, it states each assumption in its report and marks it `assumed` in the guide.
+- **It asks for role, seniority and stack.** If any is missing, it asks in one message before planning. It does not infer them silently. If your tool cannot ask, it states each assumption in its report and marks it `assumed` in the manifest's Run header, or it stops.
 
 ## It will not rush
 

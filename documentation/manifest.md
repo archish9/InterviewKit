@@ -32,6 +32,8 @@ Look at the Batches table. Find the first row whose status is not `approved`. It
 - `awaiting approval`: the batch finished and is waiting for you. Saying `continue` approves it.
 - `approved`: done, and you have said to go on.
 
+The run is finished when every row in the Batches table is `approved`.
+
 On an `awaiting approval` or `approved` row, an empty resume position means the batch ended at the end of a part.
 
 The skill writes the position after each entry lands, not only at the end, so a crash still leaves a true position. The status words are conventions. Nothing stops a run if you type a different word, but the column order is enforced.

@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links, RECOMMENDED_CLAUDE_CODE_PATH, parse_frontmatter
+from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, install_paths, hosts, repo_links, RECOMMENDED_CLAUDE_CODE_PATH, parse_frontmatter
 
 
 def test_license_is_mit_naming_the_year_and_holder():
@@ -406,13 +406,30 @@ def test_design_decisions_page_links_the_owners_instead_of_restating_them():
         assert target in links, target
 
 
+def _conformance_ban_list():
+    import ast
+    conformance = REPO / "tests" / "conformance"
+    sys.path.insert(0, str(conformance))
+    try:
+        tree = ast.parse((conformance / "test_skill_md.py").read_text())
+    finally:
+        sys.path.remove(str(conformance))
+    for fn in ast.walk(tree):
+        if isinstance(fn, ast.FunctionDef) and fn.name == "test_skill_md_names_no_host_specific_tools":
+            for node in ast.walk(fn):
+                if isinstance(node, ast.For) and isinstance(node.iter, ast.List):
+                    return [ast.literal_eval(e) for e in node.iter.elts]
+    return []
+
+
 def test_contributing_page_lists_the_real_host_tool_ban_list():
     t = doc("contributing.md")
     assert ".venv/bin/python -m pytest tests -q" in t
     assert "test_skill_md_names_no_host_specific_tools" in t
-    for banned in ["WebFetch", "WebSearch", "Bash(", "mcp__", "str_replace_editor",
-                   "Read tool", "Grep", "pytest", "check_doc"]:
-        assert banned in t, banned
+    banned_list = _conformance_ban_list()
+    assert banned_list, "could not read the conformance ban list"
+    missing = [b for b in banned_list if b not in t]
+    assert missing == [], missing
 
 
 def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
