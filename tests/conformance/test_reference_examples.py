@@ -19,4 +19,5 @@ def test_answer_template_worked_example_is_conformant():
     # the example embedded in the reference must itself pass every rule it states
     report = check_reference("answer-template.md")
     assert report.violations == []
-    assert report.entry_count >= 1
+    assert report.warnings == []
+    assert report.entry_count == 1

@@ -1,6 +1,6 @@
 # Answer template
 
-This file is the single source of truth for how one Q&A entry is written and for the document scaffolding around entries. Other files cite it; they do not restate it. Apply every rule below to each entry you write or rewrite.
+This file is the single source of truth for how one Q&A entry is written and for the document scaffolding around entries. Other files cite it; they do not restate it. Apply every rule below to each entry you write. When rewriting an existing guide, a rewritten entry keeps its existing anchor and its existing heading form (`## Q.`, `### Q:`); every other rule below applies to it in full.
 
 ## 1. Entry format
 
@@ -23,7 +23,7 @@ An entry is an anchor line, a `### Q.` heading, and an answer made of an opening
 
 Rules:
 
-- The heading form is `### Q. ` (hashes, space, `Q.`, space, question). Write only this form. Existing documents may contain `## Q.` and `### Q:`; leave those as they are when rewriting, never produce them.
+- The heading form is `### Q. ` (hashes, space, `Q.`, space, question). Write only this form. Existing documents may contain `## Q.` and `### Q:`; when rewriting, leave an existing heading's form and anchor unchanged, but never produce those forms in new entries.
 - The anchor line sits immediately above the heading, separated by at most blank lines.
 - Phrase the question as the learner would ask it, not as a topic label.
 - The answer MUST open with `**In plain words.**`: a definition that assumes zero knowledge, with an analogy. It is the first block.
@@ -43,7 +43,7 @@ Headings:
 - Prefer a specific heading where it teaches better, for example `**Work through the arithmetic.**`, `**Follow one request.**`, `**Where it breaks.**`.
 - A middle with no bold heading is permitted but discouraged; the checker warns.
 - An empty middle (nothing between the opening and closing blocks) is a violation.
-- A single mechanism block holds at most 6 numbered steps or about 20 lines of code. Longer than that, trim it or split the entry (section 5).
+- Guidance, not a checked ceiling: keep a single mechanism block to about 6 numbered steps or 20 lines of code. Past that, trim it or split the entry (section 5).
 
 Coverage of mechanism and consequence cannot be checked mechanically. You are responsible for it.
 
@@ -60,7 +60,11 @@ The anchor is `topic-` followed by a slug of the question:
 
 Example: `Why does 0.1 + 0.2 not equal 0.3 in Python?` becomes `topic-why-does-0-1-0-2-not-equal-0-3-in-python`.
 
-Every entry carries an anchor and appears in the index (section 8). Record each anchor in the manifest so collisions are caught across batches.
+Truncation example: `How does a Python generator differ from a list when iterating over large files?` slugs to a string longer than 60 characters. The cut at 60 lands inside `iterating` (`...when-i`), so back up to the previous `-`, giving `topic-how-does-a-python-generator-differ-from-a-list-when` (57 characters).
+
+Collision example: a second entry titled `Why does 0.1 + 0.2 not equal 0.3 in Python?` gets `topic-why-does-0-1-0-2-not-equal-0-3-in-python-2`. The suffix is added after truncation, so a suffixed anchor may exceed 60 characters; that is accepted, because the suffix is what guarantees uniqueness.
+
+Every entry carries an anchor and appears in the index (section 8). Record each anchor in the manifest (`references/manifest-format.md`) so collisions are caught across batches.
 
 ## 4. Length limits
 
@@ -70,7 +74,6 @@ Counts exclude fenced code and markdown table rows.
 |---|---|---|
 | Answer body: the opening block through the end of the middle | 250-450 words | 600 words |
 | `**Interview-ready answer.**` paragraph | 60-120 words | 150 words |
-| One mechanism block | 6 numbered steps or about 20 lines of code | none |
 
 Measured medians in real guides: body 242-258 words, interview-ready paragraph 82-113 words. Aim for those, not for the ceilings. A body over target warns; over the ceiling is a violation.
 
@@ -80,8 +83,8 @@ When an answer body would exceed 600 words, or the interview-ready paragraph 150
 
 1. Find the separable sub-questions inside the answer.
 2. Replace the entry with two or more narrower `### Q.` siblings. Each gets its own anchor, its own index line, and its own opening, middle, and closing blocks.
-3. Keep a short parent entry only where the reader needs orientation before the siblings. Make the parent a complete entry too.
-4. Record the split in the manifest: the parent question, the sibling questions, and their anchors. A later batch must see the split and must not merge the siblings back.
+3. Keep a short parent entry only where the reader needs orientation before the siblings. The parent is still a full entry with all three required blocks, but its middle is only a short orientation to how the siblings divide the topic, not a full treatment.
+4. Record the split in the manifest (`references/manifest-format.md`): the parent question, the sibling questions, and their anchors. A later batch must see the split and must not merge the siblings back.
 
 ## 6. Optional blocks
 
@@ -113,11 +116,11 @@ The following is a complete miniature guide: index markers, one index line, an a
 
 **In plain words.** Python stores a decimal fraction like 0.1 as the nearest number it can write using only binary digits, and for 0.1 that nearest number is slightly off. Think of writing one third as a decimal: 0.333 and so on never ends, so any page-sized version is a little wrong. Binary has the same problem with tenths. Adding two slightly wrong numbers gives a result that is slightly wrong in a different way, so it does not land exactly on the nearest stored 0.3.
 
-**Work through the arithmetic.** A Python `float` is a 64-bit binary floating-point number with a 53-bit significand, the layout the [Python tutorial on floating-point arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html) describes. Follow the three values:
+**Work through the arithmetic.** A Python `float` stores a number in 64 bits of binary scientific notation, called a double: a 53-bit significand (the significant digits, in binary) and an exponent that sets the scale, the layout the [Python tutorial on floating-point arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html) describes. Follow the three values:
 
 1. 0.1 in binary is 0.000110011001100... with the pattern `1100` repeating forever. Cut at 53 significant bits, the stored value is 0.1000000000000000055511151231257827, a hair above one tenth.
 2. 0.2 is the same pattern shifted one place, so its stored value is also a hair above, near 0.2000000000000000111.
-3. The exact sum of the two stored values falls between two representable doubles. Rounding picks the upper one, which prints as 0.30000000000000004, while the double nearest 0.3 prints as 0.3. They are different doubles, so `==` is false.
+3. The exact sum of the two stored values falls between two representable doubles, meaning two neighbouring values a double can hold. Rounding picks the upper one, which prints as 0.30000000000000004, while the double nearest 0.3 prints as 0.3. They are different doubles, so `==` is false.
 
 ```python
 >>> 0.1 + 0.2
@@ -132,7 +135,7 @@ False
 | Exact decimal arithmetic | `decimal.Decimal("0.1")` | stores the digits, not a binary approximation |
 | Money | integer cents | whole numbers are exact |
 
-**Why it matters in practice.** The trap is equality. A test such as `total == 0.3` passes on one machine's input and fails on another's, and the failure depends on the order of additions, so it looks random. Summing a long list of prices in floats drifts further each step. The fix is to choose the representation first: tolerance comparison with [`math.isclose`](https://docs.python.org/3/library/math.html#math.isclose) for measurements, `Decimal` or integer cents for money. Never loosen a test by rounding until it passes without knowing which of the three you need.
+**Why it matters in practice.** The trap is equality. A test such as `total == 0.3` passes for some inputs and fails for others, and the result can change with the order of the additions, so it looks random even though the same input always gives the same answer on every machine. Summing a long list of prices in floats lets these small errors accumulate. The fix is to choose the representation first: tolerance comparison with [`math.isclose`](https://docs.python.org/3/library/math.html#math.isclose) for measurements, `Decimal` or integer cents for money. Never loosen a test by rounding until it passes without knowing which of the three you need.
 
 > **Test your understanding.** Would `0.5 + 0.25 == 0.75` be true or false in Python, and why? Check whether each value is a sum of powers of two.
 
@@ -140,7 +143,7 @@ False
 
 ## 8. Document-level scaffolding
 
-A guide wraps its entries in this structure. Build it in this order.
+A guide wraps its entries in this structure. The list below is not document order: the index sits at the top, parts interleave with entries, and the remaining items sit at the end. It is the order to create the pieces in.
 
 - **Index.** An `INDEX:START` / `INDEX:END` pair of HTML comments, written as in the worked example, with one line per entry, in document order, each `- [Question](#anchor)`. Add the line when the entry is written. An entry missing from the index is a violation, as is a missing marker pair. The marker pair must be the first one in the file.
 - **Parts.** Group entries under `#` or `##` headings. A part's heading and index lines are written when its first batch lands. Every `### Q.` entry sits under a part heading; a `#`, `##` or `###` heading that is not a `Q.` heading ends the entry above it, so put no free text after an entry's closing block except an optional bold-led block.
