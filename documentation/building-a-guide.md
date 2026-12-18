@@ -28,7 +28,7 @@ After drafting a batch, the skill lists the technical terms its entries rely on 
 
 These extra entries get the same sourcing as any other. If no page the skill has read covers the basic term, it reads one more. That can add a source in the middle of a batch, even though you approved the list in batch 0. When it happens, the skill records it in the manifest and names it in that batch's report, so you can see the plan changed. If it can find no page, it leaves the entry out and lists the term as an open item.
 
-The skill places each teaching entry before the first entry that uses its term, and reordering is always preferred. Where that cannot work, for example when two entries each use a term the other teaches, it leaves a short forward link at the first use, such as `(see [prefill](#topic-what-is-prefill))`. A link like that is allowed, not a defect, and [the example](examples/kafka-consumer-groups.md) has some. Entries added this way are marked as such in the manifest, so you can see what your sources did not cover.
+The skill places each teaching entry before the first entry that uses its term, and reordering is always preferred. Where that cannot work, for example when two entries each use a term the other teaches, it leaves a short forward link at the first use, such as `(see [prefill](#topic-what-is-prefill))`. A link like that is allowed, not a defect. [The example](examples/kafka-consumer-groups.md) has three forward references to one term, "rebalance", written as plain inline links to the entry that teaches it. The conformance checker reports each as a warning, not a violation. Entries added this way are marked as such in the manifest, so you can see what your sources did not cover.
 
 ## Where new entries go
 
