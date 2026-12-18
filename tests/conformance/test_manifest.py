@@ -112,3 +112,32 @@ def test_reference_inline_example_matches_fixture_and_parses():
     example = re.search(r"```markdown\n(.*?)```", ref, re.S).group(1)
     assert example == read_fixture("example.manifest.md")
     parse_manifest(example)
+
+
+from check_doc import check_failed_batch
+
+
+def test_batch_with_all_sources_failed_must_emit_no_entries():
+    # Review Focus 1
+    m = parse_manifest(read_fixture("all_sources_failed.manifest.md"))
+    violations = check_failed_batch(m)
+    assert violations == []            # the fixture is the CORRECT behaviour:
+    assert m.open_items                # every failure logged
+    assert not m.questions             # and nothing written to the guide
+
+
+def test_batch_claiming_entries_with_all_sources_failed_is_reported():
+    m = parse_manifest(read_fixture("all_sources_failed.manifest.md").replace(
+        "<!-- questions: none -->", "| topic-x | What is X? | 1 | 300 | seed | - |"))
+    assert check_failed_batch(m) != []
+
+
+def test_failure_missing_from_open_items_is_reported():
+    m = parse_manifest(read_fixture("all_sources_failed.manifest.md"))
+    m.open_items = []
+    assert any("Open items" in v for v in check_failed_batch(m))
+
+
+def test_batch_with_one_fetched_source_may_emit_entries():
+    m = parse_manifest(read_fixture("example.manifest.md"))
+    assert check_failed_batch(m) == []   # batch 1 has a fetched source and entries

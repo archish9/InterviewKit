@@ -588,6 +588,34 @@ def parse_manifest(markdown: str) -> Manifest:
     return out
 
 
+_FAILED_STATUSES = {"failed", "unreachable"}
+
+
+def check_failed_batch(manifest: Manifest) -> list[str]:
+    """A batch whose every source failed emits no entries and logs every failure.
+
+    For each batch number that has sources, all of them failed or unreachable:
+    no Questions row may carry that batch number, and each failed URL must
+    appear in an Open items line. Sources with no batch number (pending) and
+    batches with at least one readable source are not judged here.
+    """
+    by_batch: dict[str, list[dict]] = {}
+    for s in manifest.sources:
+        if s["batch"].strip():
+            by_batch.setdefault(s["batch"].strip(), []).append(s)
+    problems = []
+    for batch, srcs in by_batch.items():
+        if not all(s["status"].strip().lower() in _FAILED_STATUSES for s in srcs):
+            continue
+        for q in manifest.questions:
+            if q["batch"].strip() == batch:
+                problems.append(f"batch {batch}: every source failed but entry '{q['anchor']}' was emitted")
+        for s in srcs:
+            if not any(s["url"] in item for item in manifest.open_items):
+                problems.append(f"batch {batch}: failed source {s['url']} is not logged under Open items")
+    return problems
+
+
 # --- 6. Document runner and CLI ---------------------------------------------
 
 @dataclass
