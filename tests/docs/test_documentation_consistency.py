@@ -1,4 +1,5 @@
 import re
+import subprocess
 import sys
 
 from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links
@@ -102,3 +103,38 @@ def test_installation_page_links_the_licence_and_recommends_a_claude_code_path()
     page = doc("installation.md")
     assert RECOMMENDED_CLAUDE_CODE_PATH in page
     assert "../LICENSE" in repo_links(page)
+
+
+def test_the_shipped_example_passes_the_conformance_checker():
+    checker = REPO / "tests" / "conformance" / "check_doc.py"
+    guide = DOCS / "examples" / "kafka-consumer-groups.md"
+    manifest = DOCS / "examples" / "kafka-consumer-groups.manifest.md"
+    r = subprocess.run([sys.executable, str(checker), str(guide), "--manifest", str(manifest)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "0 violations" in r.stdout
+
+
+def test_the_manifest_repairs_are_applied():
+    t = read(DOCS / "examples" / "kafka-consumer-groups.manifest.md")
+    assert "| cv path | |" in t
+    assert "| output path | kafka-consumer-groups.md |" in t
+    assert "resume path" not in t
+    assert "/tmp/" not in t
+
+
+def test_the_provenance_header_names_all_three_repairs():
+    t = read(DOCS / "examples" / "kafka-consumer-groups.md")
+    assert "resume path" in t and "cv path" in t and "output path" in t
+    assert "2026-12-18" in t
+    assert "batch 1" in t.lower()
+    for number in ("45000", "500", "2147483647"):
+        assert number in t
+    assert "docs/" not in t.split("# Kafka consumer groups")[0]
+
+
+def test_the_provenance_header_sits_above_an_unedited_guide_body():
+    src = REPO / "docs" / "superpowers" / "notes" / "acceptance-output" / "kafka-consumer-groups.md"
+    shipped = read(DOCS / "examples" / "kafka-consumer-groups.md")
+    if src.exists():  # the source is gitignored; present only on the author's machine
+        assert shipped.endswith(read(src))

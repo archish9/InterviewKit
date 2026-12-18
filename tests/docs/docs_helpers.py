@@ -7,7 +7,8 @@ DOCS = REPO / "documentation"
 SKILL_DIR = REPO / "skills" / "interview-prep"
 
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
-PAGES: tuple = ("the-seven-rules.md", "installation.md")
+PAGES: tuple = ("the-seven-rules.md", "installation.md",
+               "examples/kafka-consumer-groups.md", "examples/kafka-consumer-groups.manifest.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
 
