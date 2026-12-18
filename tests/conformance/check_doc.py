@@ -657,6 +657,58 @@ class Report:
                 self.violations.append(m)
 
 
+_PLACEHOLDER = re.compile(r"\*add:[^*\n]*\*")
+_MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+_MONTH_YEAR = re.compile(
+    r"\b(" + "|".join(m + r"[a-z]*" for m in _MONTHS) + r")\.?,?\s+((?:19|20)\d{2})\b", re.I
+)
+_PERCENT = re.compile(r"\d[\d,]*(?:\.\d+)?\s?%")
+_BARE_NUMBER = re.compile(r"(?<![\w.#-])\d[\d,]*(?:\.\d+)?(?![\w-])")
+_LIST_MARKER = re.compile(r"^\s*\d+[.)]\s", re.M)
+_ANCHOR_TAG = re.compile(r'<a id="[^"]*"></a>')
+_LINK_TARGET = re.compile(r"\]\(#[^)]*\)")
+
+
+def _preservable(text: str) -> tuple[set[str], set[str], set[str]]:
+    """(placeholders, dates, metrics) in `text`. Dates: month-year and bare years.
+    Metrics: percentages and other numbers. Anchors, link targets and list markers
+    are structure the rewrite is allowed to add, so they are blanked first."""
+    placeholders = {" ".join(m.split()) for m in _PLACEHOLDER.findall(text)}
+    text = _PLACEHOLDER.sub(" ", text)
+    text = _ANCHOR_TAG.sub(" ", text)
+    text = _LINK_TARGET.sub("]", text)
+    text = _LIST_MARKER.sub("", text)
+    dates = {f"{m[:3].lower()} {y}" for m, y in _MONTH_YEAR.findall(text)}
+    text = _MONTH_YEAR.sub(" ", text)
+    metrics = {re.sub(r"[\s,]", "", m) for m in _PERCENT.findall(text)}
+    text = _PERCENT.sub(" ", text)
+    for n in _BARE_NUMBER.findall(text):
+        n = n.replace(",", "")
+        (dates if re.fullmatch(r"(?:19|20)\d{2}", n) else metrics).add(n)
+    return placeholders, dates, metrics
+
+
+def check_preservation(original: str, rewritten: str) -> list[str]:
+    """Compare a rewrite with its original; report personal content lost or invented.
+
+    Reports: an `*add: ...*` placeholder in one text and not the other; a date or
+    percentage in the original and not the rewrite (lost); a number, percentage or
+    date in the rewrite and not the original (invented). Month names compare by
+    their first three letters, so "December 2016" matches "Dec 2016". Set-based:
+    it cannot see a number moved to the wrong entry, so read the diff too.
+    """
+    o_ph, o_dates, o_met = _preservable(original)
+    r_ph, r_dates, r_met = _preservable(rewritten)
+    out = []
+    out += [f"placeholder lost in rewrite: {p}" for p in sorted(o_ph - r_ph)]
+    out += [f"placeholder not in original: {p}" for p in sorted(r_ph - o_ph)]
+    out += [f"date lost in rewrite: {d}" for d in sorted(o_dates - r_dates)]
+    out += [f"percentage lost in rewrite: {m}" for m in sorted(o_met - r_met) if m.endswith("%")]
+    out += [f"invented date: {d}" for d in sorted(r_dates - o_dates)]
+    out += [f"invented metric: {m}" for m in sorted(r_met - o_met)]
+    return out
+
+
 def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     """Run every check on one document.
 
