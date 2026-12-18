@@ -8,6 +8,7 @@ The manifest is the skill's memory. A guide is built in staged batches (at most 
 - **It is the only state a resuming batch reads.** Do not scan the guide for questions, anchors or terms. If a fact is not in the manifest, it is not known.
 - **Update it before stopping.** The last act of every batch is to write the manifest, then stop for approval. A batch that ends without a manifest update is lost.
 - **Plain markdown, edited by hand.** Every platform can edit it without a parser. Keep the six headings exactly as written below, in this order, and keep every table's columns in the order given. The checker (`parse_manifest` in `tests/conformance/check_doc.py`) rejects a table whose columns differ.
+- **Status vocabularies are conventions.** The words listed for Sources status, Batches status and Origin are documented, not enforced: the parser accepts any text, so a typo does not stop a run mid-batch. Column order and section headings are enforced.
 - **Escape a literal pipe in a cell as `\|`.** Leave a cell empty when it has no value.
 - **Entry format is not described here.** Anchors, blocks and length limits live in `references/answer-template.md`.
 - **Do not write the index marker pair in the manifest.** The guide owns it, and the checker takes the first pair it finds in any file.
@@ -57,7 +58,9 @@ One row per entry written. This table is the question list for duplicate checkin
 
 Columns, in order: `Term | Taught at | First used at`. Both anchor columns hold an anchor from the Questions table.
 
-A term is taught at or before its first use. Add a row when an entry teaches a term, and set `First used at` to the earliest entry that uses it. If the two differ, the order check reads `Taught at` as the authority and flags any earlier use.
+A term is taught at or before its first use. The teaching anchor may belong to an earlier batch: a teaching anchor that is in the Questions table but not in the batch being checked counts as taught earlier in the document. A teaching anchor in neither place is reported as a warning (a stale row), not a violation.
+
+A term an entry relies on that has no row here has not been taught, which is a prerequisite failure. Add its row, and the entry that teaches it, before the entry that uses it. Add a row when an entry teaches a term, and set `First used at` to the earliest entry that uses it. If the two differ, the order check reads `Taught at` as the authority and flags any earlier use.
 
 ### Batches
 

@@ -334,18 +334,31 @@ def check_index(markdown: str, entries: list[Entry]) -> list[str]:
 
 # --- 5. Terms, citations, duplicates ----------------------------------------
 
-def check_term_order(entries: list[Entry], terms_table: dict[str, str]) -> list[str]:
+def check_term_order(
+    entries: list[Entry],
+    terms_table: dict[str, str],
+    known_anchors: frozenset[str] | set[str] = frozenset(),
+    required_terms: tuple[str, ...] | list[str] = (),
+) -> list[str]:
     """A term must be taught at or before its first use.
 
-    `terms_table` maps a term to the anchor of the entry that teaches it. Any
-    entry positioned before that entry whose question or body uses the term
-    (case-insensitive, whole word) is reported.
+    `terms_table` maps a term to the anchor of the entry that teaches it. Per term:
+      1. Teaching anchor among `entries`: any entry positioned before it that
+         uses the term (case-insensitive, whole word) is a violation.
+      2. Teaching anchor not among `entries` but in `known_anchors` (the guide's
+         anchors from the manifest): taught in an earlier batch, so earlier in
+         the document. No violation.
+      3. Anchor in neither: a stale manifest row. Reported as a `warn:`.
+    `required_terms` lists terms that must have a Terms row (e.g. from a
+    glossary or the batch plan); one that an entry uses but `terms_table`
+    lacks is a violation. The function cannot discover untabled terms itself.
     """
     out = []
     for term, anchor in terms_table.items():
         teach = next((i for i, e in enumerate(entries) if e.anchor == anchor), None)
         if teach is None:
-            out.append(f"term '{term}': teaching entry '{anchor}' not found")
+            if anchor not in known_anchors:
+                out.append(f"warn: term '{term}': teaching anchor '{anchor}' is in neither the checked entries nor the manifest's questions")
             continue
         pattern = re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE)
         for e in entries[:teach]:
@@ -353,6 +366,15 @@ def check_term_order(entries: list[Entry], terms_table: dict[str, str]) -> list[
                 out.append(
                     f"line {e.line_no} '{e.question}': uses '{term}' before it is taught in '#{anchor}'"
                 )
+    tabled = {t.lower() for t in terms_table}
+    for term in required_terms:
+        if term.lower() in tabled:
+            continue
+        pattern = re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE)
+        for e in entries:
+            if pattern.search(e.question) or pattern.search(e.body):
+                out.append(f"line {e.line_no} '{e.question}': uses '{term}', which has no row in the Terms table")
+                break
     return out
 
 
@@ -584,8 +606,8 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
 
     `part_a_sections`: an entry is Part A (block rules waived) when its `part`
     heading starts with any of these strings. `manifest_path` lists questions
-    from earlier batches (a manifest file, see parse_manifest). Term order is not
-    run (needs a terms table).
+    from earlier batches (a manifest file, see parse_manifest). With a manifest, term order runs
+    against its Terms table, known anchors being its Questions anchors.
     """
     markdown = Path(path).read_text(encoding="utf-8")
     entries = parse_entries(markdown)
@@ -598,7 +620,10 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
         report.add(check_citation_gate(e, years=not part_a))
     report.add(check_anchors(entries))
     report.add(check_index(markdown, entries))
-    report.add(check_duplicate_questions(entries, [q["question"] for q in parse_manifest(Path(manifest_path).read_text(encoding="utf-8")).questions] if manifest_path else []))
+    manifest = parse_manifest(Path(manifest_path).read_text(encoding="utf-8")) if manifest_path else Manifest()
+    report.add(check_duplicate_questions(entries, [q["question"] for q in manifest.questions]))
+    if manifest.terms:
+        report.add(check_term_order(entries, manifest.terms, {q["anchor"] for q in manifest.questions}))
     return report
 
 

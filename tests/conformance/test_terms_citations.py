@@ -35,8 +35,23 @@ def test_term_taught_before_use_is_clean():
     assert check_term_order(entries_in_right_order, PREFILL) == []
 
 
-def test_term_whose_teaching_entry_is_missing_is_reported():
-    assert any("topic-prefill-vs-decode" in v for v in check_term_order([_user()], PREFILL))
+def test_term_taught_in_earlier_batch_with_known_anchor_is_clean():
+    assert check_term_order([_user()], PREFILL, known_anchors={"topic-prefill-vs-decode"}) == []
+
+
+def test_unknown_teaching_anchor_is_a_warning_not_a_violation():
+    out = check_term_order([_user()], PREFILL)
+    assert len(out) == 1 and out[0].startswith("warn:") and "topic-prefill-vs-decode" in out[0]
+
+
+def test_term_used_with_no_terms_row_is_a_violation():
+    out = check_term_order([_user()], {}, required_terms=["prefill"])
+    assert len(out) == 1 and not out[0].startswith("warn:") and "no row" in out[0]
+
+
+def test_required_term_with_a_row_or_unused_is_clean():
+    assert check_term_order([_teacher()], PREFILL, known_anchors={"topic-prefill-vs-decode"}, required_terms=["prefill"]) == []
+    assert check_term_order([_user()], {}, required_terms=["nonexistent"]) == []
 
 
 def test_term_match_is_whole_word():

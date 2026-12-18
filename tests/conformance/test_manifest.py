@@ -12,7 +12,9 @@ def test_manifest_fixture_parses_all_six_sections():
 
 def test_manifest_terms_feed_term_order_check():
     m = parse_manifest(read_fixture("example.manifest.md"))
-    assert check_term_order(parse_entries(read_fixture("conformant_entry.md")), m.terms) == []
+    known = {q["anchor"] for q in m.questions}
+    entries = parse_entries(read_fixture("conformant_entry.md"))
+    assert check_term_order(entries, m.terms, known, required_terms=["X"]) == []
 
 
 def test_within_section_resume_position_round_trips():
@@ -64,3 +66,13 @@ def test_wrong_column_order_is_an_error():
     md = read_fixture("example.manifest.md").replace("| URL | Status | Date | Batch |", "| URL | Date | Status | Batch |")
     with pytest.raises(ValueError, match="Sources"):
         parse_manifest(md)
+
+
+def test_check_document_passes_manifest_anchors_to_term_order(tmp_path):
+    from check_doc import check_document
+    from conftest import write_clean_doc
+    manifest = tmp_path / "m.md"
+    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")
+    report = check_document(write_clean_doc(tmp_path), manifest_path=manifest)
+    # "failure mode" is taught at how-x-fails (earlier batch, known anchor): no stale-row warning.
+    assert not any("failure mode" in w for w in report.warnings + report.violations)

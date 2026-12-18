@@ -34,6 +34,7 @@
 | Term | Taught at | First used at |
 | --- | --- | --- |
 | X | what-is-x | what-is-x |
+| failure mode | how-x-fails | how-x-fails-2 |
 
 ## Batches
 
