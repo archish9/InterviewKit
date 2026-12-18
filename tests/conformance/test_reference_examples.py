@@ -87,7 +87,8 @@ def test_jd_reference_bounds_bridge_lines():
                 "including, for example",            # open enumeration
                 "is not on the list",                # closed-list reasoning forbidden
                 "what you would truthfully say",
-                "*add: "]:
+                "a colon, a dash", "bare juxtaposition", "no claimed transferability",
+                "no claimed plan", "*add: how "]:
         assert cue in text, cue
 
 
@@ -95,7 +96,8 @@ def test_jd_reference_defines_each_strength_rating_by_resume_evidence():
     text = _jd_text()
     for cue in ["strong:", "partial:", "weak:", "gap:",
                 "a rating is a judgment", "never raised", "when in doubt, rate lower",
-                "stated on the resume"]:
+                "stated on the resume", "dated role or project", "naming only the tool is not strong",
+                "never above weak", "decided by the resume's own words", "closed list"]:
         assert cue in text, cue
 
 
@@ -110,4 +112,12 @@ def test_jd_reference_makes_the_rest_of_the_guide_jd_aware():
     text = _jd_text()
     for cue in ["deep-dive", "depth", "likely probe", "references/answer-template.md",
                 "references/manifest-format.md"]:
+        assert cue in text, cue
+
+
+def test_jd_reference_leaves_rows_unrated_without_a_resume_and_names_gaps():
+    text = _jd_text()
+    for cue in ["unrated, awaiting resume", "no bridge line is written",
+                "put a denial in their mouth", "not rated weak to avoid naming it",
+                "told by the user"]:
         assert cue in text, cue
