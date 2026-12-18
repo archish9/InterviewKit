@@ -2,7 +2,7 @@
 
 Supplied URLs and question lists are a **seed**, not the boundary of the guide. The reader is assumed to know nothing about the subject, and a sourced question that leans on a term nobody teaches leaves them stuck. After a batch's seed answers are drafted, gap-fill adds the entries that make the path followable. This file is the procedure. Entry format, the anchor rule and length limits live in `references/answer-template.md`. The manifest's sections and the batch lifecycle live in `references/manifest-format.md`. Sourcing and the citation gate live in `references/research-policy.md`. Follow those; do not copy them here.
 
-**The term inventory and the order check are your duties, done by reading.** No tool finds terms for you, and none is required. Deciding which terms matter is a judgment about meaning ("prefill" carries an answer, "the" does not), and only you can make it. Step 1 builds the inventory by reading your drafted entries; step 5 checks order by reading the Terms table against entry positions. Where the host has a shell and the repository's checker, it can verify order faster, and the inventory is what you pass it as `required_terms`. Without it, you have lost nothing: the duties are the same, and a term you leave off the inventory is a term nothing will catch.
+**The term inventory and the order check are your duties, done by reading.** No tool finds terms for you, and none is required. Deciding which terms matter is a judgment about meaning ("prefill" carries an answer, "the" does not), and only you can make it. Step 1 builds the inventory by reading your drafted entries; step 5 checks order by reading the Terms table against entry positions. Where the host has a shell and the repository's checker, it can verify order faster. Without it, you have lost nothing: the duties are the same, and a term you leave off the inventory is a term nothing will catch.
 
 ## The six steps
 
@@ -66,4 +66,4 @@ The batch then stops at the cap as usual, and the user approves before the next 
 - Every inventory term is either in the Terms table with a teaching entry at or before its first use, or logged under Open items.
 - Every gap-fill entry has a source read this run and covers the mechanism it explains.
 - Every gap-fill entry is marked `gap-fill` in the Questions table.
-- You re-read the batch's entries against the Terms table and found no use ahead of its teaching entry (or, where a checker is available, it agrees and the inventory was passed as `required_terms`).
+- You re-read the batch's entries against the Terms table and found no use ahead of its teaching entry (a tool, where the host has one, is only a second opinion).

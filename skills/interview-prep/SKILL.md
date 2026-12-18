@@ -13,7 +13,7 @@ Turns sources, or just a role, into an interview Q&A guide that teaches the subj
 2. **Answers stay short.** When an answer grows long, split it into narrower sub-questions rather than writing a wall.
 3. **Many sources go into staged batches.** Never read everything and write everything in one pass.
 4. **Prerequisite terms get taught, placed before the answer that uses them.** A term used before its teaching entry is a defect.
-5. **Rewrite mode.** An existing prep document can be rewritten to these rules; sources may be supplied alongside it.
+5. **Rewrite mode.** An existing prep document can be rewritten to these rules, with sources supplied alongside it if the user has them. **Never overwrite the user's file:** write the rewrite to a separate output and leave the original untouched. Leave personal sections (intro, resume answers, project deep-dives, scripts) alone. Rewrite in staged batches like any other build (rule 3).
 6. **Research, never guess.** No guesswork in any question or answer. A claim you could not source is left out or marked unverified, not smoothed over.
 7. **Rewrite preserves personal content.** Never fabricate a metric, never delete an `*add: …*` placeholder, never drop a real timeline or project detail.
 
@@ -49,7 +49,7 @@ How to probe these and what to do when one is missing is in `references/research
 
 ## The batch loop
 
-A guide is built in staged batches of **at most 4 sources or 12 new entries, whichever comes first**. The cap beats section boundaries: a part can span batches. Keep a manifest (the skill's memory); a resuming batch reads it, never the whole guide.
+A guide is built in staged batches of **at most 4 sources or 12 new entries, whichever comes first**. The cap beats section boundaries: a part can span batches. Keep a manifest (the skill's memory); a resuming batch reads it, never the whole guide. **Batch 0 creates the manifest** with its planned rows. **If the host cannot write or keep files**, emit the manifest in full at the end of every batch and ask the user to paste it back to resume; a resume without it starts the plan over.
 
 **Batch 0 is planning only, and writes no entries.** Two forms:
 - *Sources supplied:* group them into batches and propose the order.
@@ -59,7 +59,7 @@ Batch 0 **stops for the user's approval before any research spend.**
 
 **Every later batch:**
 1. Resume from the manifest.
-2. Research: fetch the batch's sources and read them.
+2. Research: fetch the batch's sources and read them. **In rewrite mode** the unit is the existing document's entries, taken in order: at most 12 per batch, so batch 0 groups the document's sections and any supplied sources. Open `references/rewrite-mode.md` first and let it govern steps 3 to 7.
 3. Draft entries in the answer template.
 4. Gap-fill: inventory terms, teach the load-bearing ones.
 5. Order entries so each term is taught before it is used.
@@ -76,7 +76,7 @@ Every rule here is something you verify by **reading** your own output. A tool i
 
 Before appending a batch, confirm:
 - [ ] Each entry opens with plain words, then the mechanism, then the line to say, in the shape the answer template defines, with its anchor.
-- [ ] No answer is over the length limit; long ones are split into sub-questions.
+- [ ] No answer body is over 600 words and no interview-ready paragraph over 150 (the ceilings in `references/answer-template.md`); longer ones are split into sub-questions.
 - [ ] Every term an entry relies on is taught at or before that entry, and has a row in the manifest's terms table.
 - [ ] Every number, version, price and dated fact carries an inline link to where you read it this run.
 - [ ] No claim rests on memory alone; unsourced items are listed as open, not asserted.
@@ -87,7 +87,7 @@ Before appending a batch, confirm:
 
 ## Where each detail lives
 
-Open a reference at the step that needs it. Do not restate its contents from memory.
+Open a reference at the step that needs it (in rewrite mode, `references/rewrite-mode.md` first). Do not restate its contents from memory.
 
 | Reference | Needed for |
 | --- | --- |
@@ -98,4 +98,4 @@ Open a reference at the step that needs it. Do not restate its contents from mem
 | `references/rewrite-mode.md` | Rewriting an existing document: what to preserve, what to leave alone, splitting safely |
 | `references/part-a-resume.md` | Building the personal half from a resume, red flags, no-fabrication |
 | `references/jd-mapping.md` | Mapping JD requirements to evidence, honest gaps, bridge lines |
-| `references/install.md` | Placing and invoking the skill on a given host |
+| `references/install.md` | Telling the user how to install the skill and invoke it on their host |

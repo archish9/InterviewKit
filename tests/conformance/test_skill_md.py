@@ -21,7 +21,8 @@ def test_skill_md_has_name_and_description_frontmatter():
 def test_description_triggers_on_the_no_url_form():
     d = parse_frontmatter(text())["description"].lower()
     assert "interview" in d and "prep" in d
-    assert "no url" in d or "without" in d or "just a role" in d
+    assert "even with no url" in d
+    assert "prep me for a lead genai engineer interview" in d
 
 
 def test_skill_md_references_every_reference_file():
@@ -45,21 +46,38 @@ def test_skill_md_states_the_batch_caps_verbatim():
     assert "4 sources" in t and "12 new entries" in t
 
 
-def test_seven_rules_are_inline_and_distinct():
+RULE_CUES = [
+    r"zero knowledge",
+    r"split",
+    r"staged batches",
+    r"before the answer that uses",
+    r"never overwrite.*separate output.*personal sections",
+    r"research, never guess.*no guesswork",
+    r"never fabricate a metric.*\*add: .*placeholder.*timeline",
+]
+
+
+def rule_lines():
+    items = re.findall(r"^([1-7])\. (\*\*.*)$", text(), re.M)
+    return {int(n): body for n, body in items}
+
+
+def test_each_rule_carries_its_own_cue_on_its_own_line():
+    rules = rule_lines()
+    assert sorted(rules) == [1, 2, 3, 4, 5, 6, 7]
+    for n, cue in enumerate(RULE_CUES, start=1):
+        assert re.search(cue, rules[n], re.I), (n, cue)
+
+
+def test_self_check_states_the_length_ceilings():
     t = text()
-    cues = [
-        r"zero knowledge",
-        r"split",
-        r"staged batches",
-        r"before the answer that uses",
-        r"rewrite mode",
-        r"research, never guess|never guess",
-        r"\*add: ",
-    ]
-    for c in cues:
-        assert re.search(c, t, re.I), c
-    numbered = re.findall(r"^[1-7]\. \*\*", t, re.M)
-    assert len(numbered) == 7
+    assert "600 words" in t and "150" in t
+
+
+def test_rewrite_path_and_chat_only_fallback_are_in_the_router():
+    t = text().lower()
+    assert "rewrite mode" in t and "references/rewrite-mode.md` first" in t
+    assert "paste it back" in t and "batch 0 creates the manifest" in t
 
 
 def test_checker_is_never_required():

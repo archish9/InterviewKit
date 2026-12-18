@@ -101,6 +101,6 @@ By reading, compare the original with the rewrite, part by part:
 5. **Every conformant entry** is byte-for-byte unchanged.
 6. **Every unprovenanced number** is listed under Open items.
 
-Where the host has a shell and the repository's checker, `check_preservation(original, rewritten)` automates the first three (it reports any number lost from the original, accepting false alarms, since a silently lost measurement cannot be recovered) and the CLI runs the entry rules over the result. Pass the personal sections as exempt. It reports a number as lost or invented by comparing sets, so it cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace the diff read, or points 4 and 5.
+Where the host has a shell and the repository's checker, a script can automate the first three by comparing the numbers in the original and the rewrite (it should accept false alarms, since a silently lost measurement cannot be recovered), and run the entry rules over the result with the personal sections exempt. Comparing sets of numbers cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace the diff read, or points 4 and 5.
 
 Report to the user what changed, what was left alone, and what is under Open items, so that nothing was altered without their knowing.
