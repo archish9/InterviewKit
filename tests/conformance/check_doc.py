@@ -13,7 +13,9 @@ instead of reviewed by eye. Layout (later checks extend the sections below):
 Format: an entry is a `### Q. <question>` heading, optionally preceded by an
 `<a id="slug"></a>` line. Its answer opens with `**In plain words.**`, closes
 with `**Interview-ready answer.**`, with one or more bold-headed blocks in
-between. Part A entries (personal/resume content) are exempt.
+between. Part A entries (personal/resume content) are exempt from the mandatory-block
+rules and, in the citation gate, from the four-digit-year clause only; their money,
+percentage and version claims are still gated.
 
 Known limit: whether the middle blocks actually cover mechanism and practical
 consequence is semantic and not machine-checkable. The only structural
@@ -389,10 +391,17 @@ def _paragraphs(body: str) -> list[tuple[str, str]]:
 
 
 def check_citation_gate(entry: Entry, years: bool = True) -> list[str]:
-    """Flag paragraphs with a v-prefixed or three-part version, currency amount, percentage or year and no link.
+    """Flag paragraphs with a claim-like number and no link.
 
-    A markdown link in the same paragraph, or on the line right after it,
-    satisfies the gate. Small incidental numbers ("3 steps") are not claims.
+    Claims: v-prefixed versions (v2.0), three-part versions (1.2.3), named
+    two-part versions (Python 3.12, GPT-4.1, Llama 3.3), currency amounts,
+    percentages, and, when `years` is True, four-digit years. Bare decimals
+    such as 0.75 are arithmetic, not claims. Pass `years=False` for Part A
+    entries, whose years are the user's own resume dates.
+
+    A markdown link in the same paragraph, or in the first line of the next
+    paragraph, satisfies the gate. Small incidental numbers ("3 steps") are
+    not claims.
     """
     out = []
     for text, following in _paragraphs(entry.body):
