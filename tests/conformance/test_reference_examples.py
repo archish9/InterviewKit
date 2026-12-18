@@ -21,3 +21,15 @@ def test_answer_template_worked_example_is_conformant():
     assert report.violations == []
     assert report.warnings == []
     assert report.entry_count == 1
+
+
+def test_gap_fill_reference_states_the_six_step_procedure():
+    # content cues only: gap-fill.md is prose guidance, not a worked guide
+    text = (REFERENCES / "gap-fill.md").read_text(encoding="utf-8").lower()
+    for cue in ["term inventory", "terms table", "foundational", "before first use",
+                "origin", "required_terms", "load-bearing", "(see [", "5a",
+                "references/answer-template.md", "references/manifest-format.md",
+                "references/research-policy.md"]:
+        assert cue.lower() in text, cue
+    for banned in ["tests/", "check_doc.py", "index:start", "index:end"]:
+        assert banned not in text, banned
