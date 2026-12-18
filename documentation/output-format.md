@@ -2,7 +2,7 @@
 
 This page describes the guide the `interview-prep` skill writes: what one entry contains, how long it may be, and what surrounds the entries. Every rule here comes from the skill's `answer-template.md`, so the skill and this page say the same thing.
 
-To see all of it in a real file, open the [worked example](examples/kafka-consumer-groups.md). It is the real output of a real run on Kafka consumer groups. It stops partway on purpose, so it has no later batches, but every kind of entry and every closing section is in it.
+To see all of it in a real file, open the [worked example](examples/kafka-consumer-groups.md). It is the real output of a real run on Kafka consumer groups. It stops partway on purpose, so it has no later batches. It shows the entry blocks, the index, the part headings, and all four closing sections (glossary, definitions, Sources, how to add). It has no comparison table inside an entry, and no split entries or parent entries, so those are described below but not shown there.
 
 ## One entry, block by block
 
@@ -36,7 +36,7 @@ Every entry has an anchor: a line like `<a id="topic-what-is-an-offset-and-who-k
 2. Replace every run of characters that are not letters or digits with a single `-`.
 3. Trim any `-` from the start and the end.
 4. Put `topic-` in front.
-5. If the result is longer than 60 characters, cut it at 60. If that cuts a word in half, go back to the previous `-` instead.
+5. If the result is longer than 60 characters, cut it at 60. If that cuts a word in half, go back to the previous `-` instead. Then strip a trailing `-`.
 6. If an earlier entry already has that anchor, add `-2`, then `-3`, and so on.
 
 So `Why does 0.1 + 0.2 not equal 0.3 in Python?` becomes `topic-why-does-0-1-0-2-not-equal-0-3-in-python`. The `-2` suffix is added after the cut, so a suffixed anchor can be longer than 60 characters. That is accepted.
@@ -48,7 +48,7 @@ So `Why does 0.1 + 0.2 not equal 0.3 in Python?` becomes `topic-why-does-0-1-0-2
 | The body: from the opening block to the end of the middle | 250 to 450 words | 600 words |
 | The `**Interview-ready answer.**` paragraph | 60 to 120 words | 150 words |
 
-Code and table rows are not counted. The skill aims for the usual length, not the ceiling. Going over the usual length is a warning. Going over the ceiling is a violation that must be fixed.
+Code and table rows are not counted. The skill aims for the usual length, not the ceiling. A body over its usual length is a warning. Neither ceiling may be passed: an answer that would pass one is split, as described next.
 
 ## When an answer is split
 

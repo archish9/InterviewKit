@@ -14,7 +14,7 @@ The manifest is plain markdown with six `##` headings, in this order. Keep the h
 
 | Section | What it is for |
 |---|---|
-| Run header | The settings of this run: subject, role, seniority, stack, job description path, mode (`build`, `rewrite` or `rewrite+extend`), output path, and resume (CV) path. A resumed run reads them again. |
+| Run header | The settings of this run: subject, role, seniority, stack, job description path, mode (`build`, `rewrite` or `rewrite+extend`), output path, and resume (CV) path. The CV path is kept so a resumed run can read the resume again. |
 | Sources | Every source, with its status (`proposed`, `pending`, `fetched`, `failed` or `unreachable`), the date, and the batch that tried it. |
 | Questions | One row per entry written: its anchor, the question, the batch, the word count, where it came from (`seed`, `gap-fill` or `rewrite`), and the anchor it was split from, if any. It is the list used to avoid duplicates. |
 | Terms | Each term, the entry that teaches it, and the first entry that uses it. It lets the skill check that a term is taught before it is used. |
@@ -41,8 +41,6 @@ The skill writes the position after each entry lands, not only at the end, so a 
 Some hosts cannot write or keep files between sessions. In that case:
 
 1. At the end of every batch, the skill prints the whole manifest in its reply.
-2. Copy it into a file of your own, or keep the reply.
-3. When you want to go on, start a new session and paste the manifest back, together with the guide so far if you have it.
-4. Say `continue`. The skill reads the pasted manifest as if it had read the file.
+2. When you want to go on, paste the manifest back to the skill.
 
 Do not skip this. A resume without the manifest starts the plan over.

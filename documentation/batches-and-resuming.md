@@ -12,7 +12,7 @@ A batch is at most 4 sources or 12 new entries, whichever comes first. The cap b
 
 When you rewrite an existing prep document instead, the unit is the existing document's entries, taken in order, at most 12 per batch.
 
-## Batch 0 plans and writes nothing
+## Batch 0 plans and writes no entries
 
 The first batch is numbered 0. It only plans, and it writes no entries.
 
@@ -43,7 +43,7 @@ Each report tells you what was added, any source added during the batch to teach
 
 The manifest is the skill's memory, and it is the only thing a resuming batch reads. The skill never reads the whole guide to find out what is done, because a finished guide can run past 5,000 lines.
 
-So to resume, in a new session or on another machine, give the skill both files: the guide and its manifest. Keep them in the same folder. Then say `continue`. The skill reads the manifest, finds the first batch not yet approved, and picks up from the recorded position.
+The skill reads the manifest to learn where it is, and it writes new entries into the guide, so it needs the guide to write into. So to resume, in a new session or on another machine, give the skill both files: the guide and its manifest. The manifest is saved beside the guide. Then say `continue`. The skill reads the manifest, finds the first batch not yet approved, and picks up from the recorded position.
 
 If your host cannot write or keep files, the skill prints the whole manifest at the end of every batch and asks you to paste it back to resume. Without it, a resume starts the plan over. The steps are on [the manifest page](manifest.md).
 
