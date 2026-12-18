@@ -158,3 +158,57 @@ def check_blocks(entry: Entry, part_a: bool) -> list[str]:
     if not entry.middle_headings:
         violations.append(f"{where}: no bold-headed middle block between the opening and closing blocks")
     return violations
+
+
+# --- 3. Length limits -------------------------------------------------------
+
+BODY_TARGET = (250, 450)
+BODY_CEILING = 600
+READY_TARGET = (60, 120)
+READY_CEILING = 150
+
+_TABLE_ROW = re.compile(r"^\s*\|")
+
+
+def _counted_lines(body: str) -> list[str]:
+    """Lines that count toward length: prose only, not fenced code or table rows."""
+    kept, in_fence = [], False
+    for line in body.splitlines():
+        if _FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence or _TABLE_ROW.match(line):
+            continue
+        kept.append(line)
+    return kept
+
+
+def word_counts(entry: Entry) -> tuple[int, int]:
+    """(body_words, interview_ready_words). Body runs from the opening block up
+    to, excluding, the closing block; fenced code and table rows are not counted."""
+    body_lines: list[str] = []
+    ready_lines: list[str] = []
+    in_ready = False
+    for line in _counted_lines(entry.body):
+        m = _BOLD_LEAD.match(line)
+        if m and _norm(m.group(1)) == CLOSING.lower():
+            in_ready = True
+            line = line[m.end():]
+        (ready_lines if in_ready else body_lines).append(line)
+    return len(" ".join(body_lines).split()), len(" ".join(ready_lines).split())
+
+
+def check_lengths(entry: Entry) -> list[str]:
+    """Violations at the ceilings; 'warn:' strings above target, below ceiling."""
+    where = f"line {entry.line_no} '{entry.question}'"
+    body_words, ready_words = word_counts(entry)
+    out: list[str] = []
+    for label, n, (_, hi), ceiling in (
+        ("answer body", body_words, BODY_TARGET, BODY_CEILING),
+        ("interview-ready answer", ready_words, READY_TARGET, READY_CEILING),
+    ):
+        if n > ceiling:
+            out.append(f"{where}: {label} is {n} words, over the {ceiling}-word ceiling; split into narrower sub-questions")
+        elif n > hi:
+            out.append(f"warn: {where}: {label} is {n} words, above the {hi}-word target")
+    return out
