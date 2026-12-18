@@ -39,7 +39,7 @@ def test_repo_links_keeps_relative_targets_and_drops_urls_and_fragments():
     assert repo_links(sample) == ["install.md", "../skills/x.md#topic-y"]
 
 
-def _rule_cues():
+def _conformance_module():
     import importlib.util
     conformance = REPO / "tests" / "conformance"
     sys.path.insert(0, str(conformance))
@@ -51,10 +51,20 @@ def _rule_cues():
         spec.loader.exec_module(module)
     finally:
         sys.path.remove(str(conformance))
-    return module.RULE_CUES
+    return module
 
 
 def test_seven_rules_page_quotes_every_rule_verbatim():
-    t = doc("the-seven-rules.md").lower()
-    missing = [c for c in _rule_cues() if not re.search(c, t, re.S)]
+    module = _conformance_module()
+    page = doc("the-seven-rules.md")
+    rules = module.rule_lines()
+    assert sorted(rules) == [1, 2, 3, 4, 5, 6, 7]
+    positions = []
+    for n in range(1, 8):
+        quote = f"> {rules[n]}"
+        assert quote in page, f"rule {n} is not quoted in full"
+        positions.append(page.index(quote))
+    assert positions == sorted(positions), "rules are not quoted in ascending order"
+    t = page.lower()
+    missing = [c for c in module.RULE_CUES if not re.search(c, t, re.S)]
     assert missing == []
