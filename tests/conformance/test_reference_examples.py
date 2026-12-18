@@ -40,7 +40,7 @@ def test_part_a_reference_lists_all_six_red_flag_classes():
     text = (REFERENCES / "part-a-resume.md").read_text(encoding="utf-8").lower()
     for cue in ["over three months", "adjacent pair", "today's date", "ask for months",
                 "title mismatch", "headline title", "median", "consecutive", "fixed-term",
-                "no stated measurement", "baseline", "how it was measured",
+                "change of function or domain", "no stated measurement", "baseline", "how it was measured",
                 "future", "do not correct it yourself"]:
         assert cue in text, cue
     for banned in ["tests/", "check_doc", "../", "conftest", "fixtures", "index:start", "index:end"]:
@@ -56,7 +56,8 @@ def test_part_a_reference_requires_asking_when_resume_is_unreadable():
 
 def test_part_a_reference_forbids_fabrication_and_bounds_the_exemption():
     text = (REFERENCES / "part-a-resume.md").read_text(encoding="utf-8").lower()
-    for cue in ["never fabricate", "*add:", "exactly two things", "motive",
+    for cue in ["never fabricate", "team size", "exactly two things", "motive",
+                "the problem a project solved", "stakeholders", "because, so, in-order-to",
                 "situation, task and action", "never pick the reason",
                 "is **not** exempt from anything else"]:
         assert cue in text, cue
