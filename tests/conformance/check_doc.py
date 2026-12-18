@@ -465,6 +465,104 @@ def check_duplicate_questions(entries: list[Entry], manifest_questions: list[str
     return out
 
 
+# --- 7. Manifest ---------------------------------------------------------------
+
+# Column orders are an interface shared with references/manifest-format.md.
+MANIFEST_HEADER_FIELDS = ("subject", "role", "seniority", "stack", "jd_path", "mode", "output_path", "resume_path")
+MANIFEST_COLUMNS = {
+    "Sources": ("url", "status", "date", "batch"),
+    "Questions": ("anchor", "question", "batch", "word_count", "origin", "split_from"),
+    "Terms": ("term", "taught_at", "first_used_at"),
+    "Batches": ("number", "scope", "status", "date", "resume_position"),
+}
+MANIFEST_SECTIONS = ("Run header", "Sources", "Questions", "Terms", "Batches", "Open items")
+
+
+@dataclass
+class Manifest:
+    header: dict = field(default_factory=dict)
+    sources: list = field(default_factory=list)
+    questions: list = field(default_factory=list)
+    terms: dict = field(default_factory=dict)             # term -> anchor that teaches it
+    terms_first_used: dict = field(default_factory=dict)  # term -> anchor of first use
+    batches: list = field(default_factory=list)
+    open_items: list = field(default_factory=list)
+
+
+def _split_row(line: str) -> list[str]:
+    inner = line.strip()
+    inner = inner[1:-1] if inner.endswith("|") and len(inner) > 1 else inner[1:]
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", inner)]
+
+
+def _norm_col(name: str) -> str:
+    return re.sub(r"[\s-]+", "_", name.strip().lower())
+
+
+def _table_rows(section: str, lines: list[str], columns: tuple[str, ...]) -> list[dict]:
+    """Rows of the section's table as dicts keyed by `columns`; no table means no rows."""
+    table = [ln for ln in lines if ln.lstrip().startswith("|")]
+    if not table:
+        return []
+    got = tuple(_norm_col(c) for c in _split_row(table[0]))
+    if got != columns:
+        raise ValueError(f"manifest section '{section}': columns {got} must be exactly {columns}")
+    rows = []
+    for ln in table[2:]:
+        cells = _split_row(ln)
+        if len(cells) != len(columns):
+            raise ValueError(f"manifest section '{section}': row has {len(cells)} cells, expected {len(columns)}: {ln}")
+        rows.append(dict(zip(columns, cells)))
+    return rows
+
+
+def parse_manifest(markdown: str) -> Manifest:
+    """Parse a manifest (see references/manifest-format.md) into a Manifest.
+
+    Sections are `##` headings; fenced code is ignored. Sections 2-5 are tables
+    whose columns must match MANIFEST_COLUMNS exactly (header text is
+    case-insensitive, spaces and hyphens read as underscores). A section with no
+    table, or a header-only table, yields an empty list: an empty tabled
+    section is a normal state (`<!-- questions: none -->`). Every section
+    must be present. `.terms` maps term -> teaching anchor, the shape
+    check_term_order takes.
+    """
+    sections: dict[str, list[str]] = {}
+    current = None
+    in_fence = False
+    for line in markdown.splitlines():
+        if _FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        m = None if in_fence else re.match(r"##\s+(.+?)\s*$", line)
+        if m:
+            current = next((s for s in MANIFEST_SECTIONS if s.lower() == m.group(1).lower()), None)
+            if current:
+                sections[current] = []
+        elif current and not in_fence:
+            sections[current].append(line)
+    for name in MANIFEST_SECTIONS:
+        if name not in sections:
+            raise ValueError(f"manifest is missing section '{name}'")
+
+    out = Manifest()
+    header_rows = _table_rows("Run header", sections["Run header"], ("field", "value"))
+    out.header = {_norm_col(r["field"]): r["value"] for r in header_rows}
+    missing = [f for f in MANIFEST_HEADER_FIELDS if f not in out.header]
+    if missing:
+        raise ValueError(f"manifest section 'Run header' is missing fields {missing}")
+    out.sources = _table_rows("Sources", sections["Sources"], MANIFEST_COLUMNS["Sources"])
+    out.questions = _table_rows("Questions", sections["Questions"], MANIFEST_COLUMNS["Questions"])
+    for r in _table_rows("Terms", sections["Terms"], MANIFEST_COLUMNS["Terms"]):
+        out.terms[r["term"]] = r["taught_at"]
+        out.terms_first_used[r["term"]] = r["first_used_at"]
+    out.batches = _table_rows("Batches", sections["Batches"], MANIFEST_COLUMNS["Batches"])
+    out.open_items = [
+        re.sub(r"^\s*[-*]\s+", "", ln).strip() for ln in sections["Open items"] if re.match(r"\s*[-*]\s+\S", ln)
+    ]
+    return out
+
+
 # --- 6. Document runner and CLI ---------------------------------------------
 
 @dataclass
@@ -481,22 +579,13 @@ class Report:
                 self.violations.append(m)
 
 
-def _read_manifest(path) -> list[str]:
-    """One earlier-batch question per line; blank lines, list bullets and `### Q.` prefixes are stripped."""
-    questions = []
-    for line in Path(path).read_text(encoding="utf-8").splitlines():
-        line = re.sub(r"^\s*(?:[-*]\s+|###\s+Q\.\s*)", "", line).strip()
-        if line:
-            questions.append(line)
-    return questions
-
-
 def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
     """Run every check on one document.
 
     `part_a_sections`: an entry is Part A (block rules waived) when its `part`
     heading starts with any of these strings. `manifest_path` lists questions
-    from earlier batches. Term order is not run (needs a terms table).
+    from earlier batches (a manifest file, see parse_manifest). Term order is not
+    run (needs a terms table).
     """
     markdown = Path(path).read_text(encoding="utf-8")
     entries = parse_entries(markdown)
@@ -509,14 +598,14 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
         report.add(check_citation_gate(e, years=not part_a))
     report.add(check_anchors(entries))
     report.add(check_index(markdown, entries))
-    report.add(check_duplicate_questions(entries, _read_manifest(manifest_path) if manifest_path else []))
+    report.add(check_duplicate_questions(entries, [q["question"] for q in parse_manifest(Path(manifest_path).read_text(encoding="utf-8")).questions] if manifest_path else []))
     return report
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Check an interview-prep guide against the format rules.")
     parser.add_argument("doc")
-    parser.add_argument("--manifest", help="file of earlier-batch questions, one per line")
+    parser.add_argument("--manifest", help="manifest file; its Questions table lists earlier-batch questions (pass the manifest as it stood before this batch)")
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",
                         help="heading prefix of a Part A section (repeatable); exempt from block rules")
     args = parser.parse_args(argv)

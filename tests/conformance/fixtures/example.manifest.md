@@ -1,0 +1,50 @@
+# Interview prep manifest
+
+## Run header
+
+| Field | Value |
+| --- | --- |
+| subject | Retrieval systems |
+| role | ML engineer |
+| seniority | senior |
+| stack | Python, PostgreSQL |
+| jd path | jd/ml-engineer.md |
+| mode | build |
+| output path | out/retrieval-guide.md |
+| resume path | out/retrieval-guide.manifest.md |
+
+## Sources
+
+| URL | Status | Date | Batch |
+| --- | --- | --- | --- |
+| https://example.com/what-is-x | fetched | 2026-12-18 | 1 |
+| https://example.com/x-internals | pending | 2026-12-18 | 2 |
+| https://example.com/gone | unreachable | 2026-12-18 | 1 |
+
+## Questions
+
+| Anchor | Question | Batch | Word count | Origin | Split from |
+| --- | --- | --- | --- | --- | --- |
+| what-is-x | What is X? | 1 | 62 | seed | |
+| how-x-fails | How does X fail, and how do you tell? | 1 | 118 | gap-fill | |
+| how-x-fails-2 | Why does X fail under load? | 2 | 95 | gap-fill | how-x-fails |
+
+## Terms
+
+| Term | Taught at | First used at |
+| --- | --- | --- |
+| X | what-is-x | what-is-x |
+
+## Batches
+
+| Number | Scope | Status | Date | Resume position |
+| --- | --- | --- | --- | --- |
+| 1 | Part B: Concepts, sources 1-2 | approved | 2026-12-18 | |
+| 2 | Part B: Concepts, sources 3-4 | in progress | 2026-12-18 | after how-x-fails-2, 7 of 12 entries |
+
+## Open items
+
+- Unverified: the p99 latency figure in how-x-fails has no source yet.
+- Awaiting user: confirm the 40% cost reduction on the resume before Part A uses it.
+- Failed fetch: https://example.com/gone (unreachable).
+- Skipped on purpose: a question on X licensing, out of scope for this role.

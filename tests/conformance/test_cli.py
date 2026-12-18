@@ -1,5 +1,5 @@
 from check_doc import check_document, main
-from conftest import write_clean_doc, write_violating_doc
+from conftest import read_fixture, write_clean_doc, write_violating_doc
 
 
 def test_cli_exits_nonzero_on_violating_document(tmp_path):
@@ -28,8 +28,8 @@ def test_part_a_flag_exempts_matching_sections(tmp_path):
 
 def test_manifest_questions_flag_duplicates(tmp_path):
     doc = write_clean_doc(tmp_path)
-    manifest = tmp_path / "m.txt"
-    manifest.write_text("What is X?\n", encoding="utf-8")
+    manifest = tmp_path / "m.md"
+    manifest.write_text(read_fixture("example.manifest.md"), encoding="utf-8")
     assert check_document(doc, manifest_path=manifest).violations
     assert main([str(doc), "--manifest", str(manifest)]) == 1
 
