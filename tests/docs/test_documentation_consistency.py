@@ -215,3 +215,35 @@ def test_task6_pages_link_only_to_real_places_and_hide_private_files():
         for target in repo_links(page):
             assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
             assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+
+
+def test_rewrite_page_leads_with_the_safety_rule():
+    t = doc("rewriting-a-document.md")
+    head = t[:1200].lower()
+    assert "not touched" in head or "never overwrite" in head
+    assert "name the file" in t.lower()
+    assert "copy" in head
+
+
+def test_task7_pages_are_listed_link_only_to_real_places_and_hide_private_files():
+    for name in ("building-a-guide.md", "rewriting-a-document.md"):
+        assert name in PAGES
+        page = doc(name)
+        assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
+        for target in repo_links(page):
+            assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
+            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+
+
+def test_building_page_covers_its_topics_and_links_the_batch_owner():
+    t = doc("building-a-guide.md")
+    low = t.lower()
+    assert "batches-and-resuming.md" in repo_links(t)
+    for cue in ["batch 0", "approval", "failed", "mid-batch", "closing", "load-bearing"]:
+        assert cue in low, cue
+
+
+def test_rewrite_page_covers_its_topics():
+    low = doc("rewriting-a-document.md").lower()
+    for cue in ["*add:", "say this", "splitting", "before source", "open items", "left alone"]:
+        assert cue in low, cue

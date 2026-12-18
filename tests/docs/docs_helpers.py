@@ -10,7 +10,8 @@ SKILL_DIR = REPO / "skills" / "interview-prep"
 PAGES: tuple = ("the-seven-rules.md", "installation.md",
                "examples/kafka-consumer-groups.md", "examples/kafka-consumer-groups.manifest.md",
                "output-format.md", "batches-and-resuming.md", "manifest.md",
-               "inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md")
+               "inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md",
+               "building-a-guide.md", "rewriting-a-document.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
 
