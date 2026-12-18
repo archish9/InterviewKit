@@ -1,3 +1,6 @@
+import re
+import sys
+
 from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, code_spans, install_paths, hosts, repo_links
 
 
@@ -34,3 +37,24 @@ def test_repo_links_keeps_relative_targets_and_drops_urls_and_fragments():
         "[c](https://example.com/x) [d](#local)\n"
     )
     assert repo_links(sample) == ["install.md", "../skills/x.md#topic-y"]
+
+
+def _rule_cues():
+    import importlib.util
+    conformance = REPO / "tests" / "conformance"
+    sys.path.insert(0, str(conformance))
+    try:
+        path = conformance / "test_skill_md.py"
+        spec = importlib.util.spec_from_file_location("conformance_test_skill_md", path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.remove(str(conformance))
+    return module.RULE_CUES
+
+
+def test_seven_rules_page_quotes_every_rule_verbatim():
+    t = doc("the-seven-rules.md").lower()
+    missing = [c for c in _rule_cues() if not re.search(c, t, re.S)]
+    assert missing == []

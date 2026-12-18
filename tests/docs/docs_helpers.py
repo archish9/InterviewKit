@@ -7,7 +7,7 @@ DOCS = REPO / "documentation"
 SKILL_DIR = REPO / "skills" / "interview-prep"
 
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
-PAGES: tuple = ()
+PAGES: tuple = ("the-seven-rules.md",)
 
 
 def read(path) -> str:
