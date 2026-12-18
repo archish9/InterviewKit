@@ -692,7 +692,8 @@ def check_preservation(original: str, rewritten: str) -> list[str]:
     """Compare a rewrite with its original; report personal content lost or invented.
 
     Reports: an `*add: ...*` placeholder in one text and not the other; a date or
-    percentage in the original and not the rewrite (lost); a number, percentage or
+    any other number in the original and not the rewrite (lost; false positives are
+    accepted, a silently lost measurement cannot be recovered); a number, percentage or
     date in the rewrite and not the original (invented). Month names compare by
     their first three letters, so "December 2016" matches "Dec 2016". Set-based:
     it cannot see a number moved to the wrong entry, so read the diff too.
@@ -703,7 +704,7 @@ def check_preservation(original: str, rewritten: str) -> list[str]:
     out += [f"placeholder lost in rewrite: {p}" for p in sorted(o_ph - r_ph)]
     out += [f"placeholder not in original: {p}" for p in sorted(r_ph - o_ph)]
     out += [f"date lost in rewrite: {d}" for d in sorted(o_dates - r_dates)]
-    out += [f"percentage lost in rewrite: {m}" for m in sorted(o_met - r_met) if m.endswith("%")]
+    out += [f"metric lost in rewrite: {m}" for m in sorted(o_met - r_met)]
     out += [f"invented date: {d}" for d in sorted(r_dates - o_dates)]
     out += [f"invented metric: {m}" for m in sorted(r_met - o_met)]
     return out

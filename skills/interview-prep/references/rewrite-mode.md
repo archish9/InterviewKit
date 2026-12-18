@@ -84,15 +84,17 @@ Heading forms differ between old guides (`## Q.`, `### Q.`, `### Q:`). Leave eac
 
 ## 7. Check the result before handing it over
 
+**Read the diff.** Comparing sets of numbers cannot see a figure that moved to a different entry, or a script that was reworded around the same numbers. Whatever a tool reports, read the original and the rewrite side by side, entry by entry. This step is the safeguard; a tool only speeds it up.
+
 By reading, compare the original with the rewrite, part by part:
 
 1. **Every `*add: …*` placeholder** in the original appears unchanged in the rewrite, and none appears that was not there.
 2. **Every date** in the original (month-level dates, years) appears in the rewrite, and the rewrite has no date the original lacked.
-3. **Every percentage and number** in the original appears in the rewrite. The rewrite has no number the original lacked, except structure you added (anchors, list numbers, links).
+3. **Every number** in the original, with its unit or multiplier (percentages, durations, counts, benchmark figures), appears in the rewrite. The rewrite has no number the original lacked, except structure you added (anchors, list numbers, links).
 4. **Every "Say this:" script** is word for word.
 5. **Every conformant entry** is byte-for-byte unchanged.
 6. **Every unprovenanced number** is listed under Open items.
 
-Where the host has a shell and the repository's checker, `check_preservation(original, rewritten)` automates the first three and the CLI runs the entry rules over the result. Pass the personal sections as exempt. It reports a number as lost or invented by comparing sets, so it cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace points 4 and 5.
+Where the host has a shell and the repository's checker, `check_preservation(original, rewritten)` automates the first three (it reports any number lost from the original, accepting false alarms, since a silently lost measurement cannot be recovered) and the CLI runs the entry rules over the result. Pass the personal sections as exempt. It reports a number as lost or invented by comparing sets, so it cannot see a figure moved into the wrong entry, and it does not read the scripts. Read the diff as well. A clean report from the tool does not replace the diff read, or points 4 and 5.
 
 Report to the user what changed, what was left alone, and what is under Open items, so that nothing was altered without their knowing.
