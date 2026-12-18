@@ -1,6 +1,6 @@
 # InterviewKit
 
-InterviewKit holds `interview-prep`, a skill for AI coding assistants such as Claude Code. You tell it the job you are preparing for, and it builds an interview study guide. It can start from articles you give it, from a role alone, or from a prep document you already have. Each answer in the guide teaches the idea first and only then gives you the sentence to say. It also researches before it writes, and it will not state a fact it did not read. If you add your resume and a job description, it adds a personal half and a map of each requirement to your evidence.
+InterviewKit holds `interview-prep`, a skill for AI coding assistants such as Claude Code. You tell it the job you are preparing for, and it builds an interview study guide. It can start from articles you give it, from a role alone, or from a prep document you already have. Each answer in the guide teaches the idea first and only then gives you the sentence to say. It also researches before it writes, and it will not state a number, version or date that it did not read in a source. If you add your resume and a job description, it adds a personal half and a map of each requirement to your evidence.
 
 ## What the output looks like
 
@@ -14,34 +14,34 @@ That line sits at the end of an entry that first explains topics, partitions and
 
 The skill follows these rules and never bends them. [The seven rules](documentation/the-seven-rules.md) quotes each one exactly and says what it costs you.
 
-1. Assume you know nothing: every answer teaches first, then gives the line to say.
+1. Assume the reader knows nothing: every answer teaches first, then gives the line to say.
 2. Keep answers short: a long answer is split into smaller questions.
 3. Work through many sources in staged batches, never all in one pass.
 4. Teach a term before the answer that uses it.
-5. Rewrite an existing prep document to these rules, without overwriting your file unless you name it.
+5. Rewrite an existing prep document to these rules, without overwriting your file unless you explicitly ask for that exact file to be replaced.
 6. Research, never guess: a claim without a source is left out or marked unverified.
-7. A rewrite keeps what is yours: no invented metrics, no deleted `*add: …*` placeholders, no lost timelines.
+7. A rewrite keeps what is yours: no invented metrics, no deleted `*add: …*` placeholders, no lost timelines or project details.
 
 ## Install in Claude Code in sixty seconds
 
-Copy the `skills/interview-prep` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interview-prep/SKILL.md`:
+From the root of this repository, copy the `skills/interview-prep` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interview-prep/SKILL.md`:
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -r skills/interview-prep ~/.claude/skills/
 ```
 
-Then start Claude Code and type `/interview-prep`, or just ask for interview prep. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
+Then restart Claude Code if it is already running, so it sees the new folder. Type `/interview-prep`, or just ask for interview prep. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
 
 ## Try it
 
 Paste this into your assistant:
 
 ```text
-"prep me for a Lead GenAI Engineer interview"
+prep me for a Lead GenAI Engineer interview
 ```
 
-The skill stops and asks you to approve its plan before it spends any research. If you want the whole walkthrough first, read [getting started](documentation/getting-started.md).
+The skill first asks, in one message, for whatever of role, seniority and stack your prompt left out. It then plans the work, and it stops and waits for your approval before it spends any research. If you want the whole walkthrough first, read [getting started](documentation/getting-started.md).
 
 ## Documentation map
 
@@ -54,10 +54,11 @@ The skill stops and asks you to approve its plan before it spends any research. 
 | For contributors | [Architecture](documentation/architecture.md), [design decisions](documentation/design-decisions.md), [the conformance checker](documentation/conformance-checker.md), [contributing](documentation/contributing.md) |
 | Index | [The documentation index](documentation/README.md), with a suggested reading order |
 
-## Three honest limits
+## Honest limits
 
 - It leaves out what it cannot source. Expect gaps and "unverified" notes, which are a to-do list for you.
-- It will not invent your history. Without a resume, you get the subject parts only, and where only you know the answer it leaves an `*add: …*` placeholder.
+- Without a resume, you get the subject parts only. The personal half needs your resume.
+- It will not invent your history. Where only you know the answer, such as how a figure was measured, it leaves an `*add: …*` placeholder.
 - A large job takes several turns. It stops after every batch and waits for you.
 
 [Limits and safety](documentation/limits-and-safety.md) lists everything the skill refuses to do, and why.

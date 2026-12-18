@@ -470,8 +470,8 @@ def test_every_repository_link_resolves():
 def test_readme_quick_start_prompt_is_one_the_skill_description_triggers_on():
     readme = read(REPO / "README.md")
     description = parse_frontmatter(read(SKILL_DIR / "SKILL.md"))["description"]
-    quoted = re.findall(r'"([^"\n]{20,})"', readme)
-    assert any(q in description for q in quoted), quoted
+    blocks = [b.strip() for b in re.findall(r"```text\n(.*?)```", readme, re.S)]
+    assert any(len(b) >= 20 and b in description for b in blocks), blocks
 
 
 def test_readme_claude_code_path_matches_the_installation_page():
@@ -487,6 +487,18 @@ def test_readme_states_seven_distinct_rules():
     assert len(rules_section) == 1, "exactly one heading names the rules"
     rules = [l for l in rules_section[0].splitlines() if re.match(r"\s*\d+\.\s", l)]
     assert len(rules) == 7 and len(set(rules)) == 7
+    anchors = {
+        1: ["teaches first"],
+        2: ["short", "split"],
+        3: ["batches"],
+        4: ["before"],
+        5: ["explicitly", "overwrit"],
+        6: ["unverified", "sourc"],
+        7: ["add:", "metric"],
+    }
+    assert len(rules) == len(anchors)
+    lost = [(n, k) for n, line in enumerate(rules, 1) for k in anchors[n] if k not in line.lower()]
+    assert lost == [], f"rule lost its anchor (rule number, missing word): {lost}"
 
 
 def test_documentation_index_lists_every_page_and_both_reading_orders():
