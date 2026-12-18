@@ -8,7 +8,7 @@ The skill is a folder of plain markdown files. There is no code in it and nothin
 
 The folder has a short router, [`SKILL.md`](../skills/interview-prep/SKILL.md), and eight reference files in its `references/` folder. The router is the only file the host loads up front. It holds what must always be in mind: the seven rules, how to pick a mode, the list of capabilities, the batch loop and the self-check. It does not hold the detail. For that it points at a reference, in a table at the bottom, and the skill opens a reference only at the step that needs it.
 
-The split is so that each detail has one home. The other files point to it instead of repeating it.
+Each detail has one home, and the other files point to it instead of repeating it.
 
 | Reference | What it owns |
 | --- | --- |
