@@ -6,7 +6,7 @@ The skill is a folder of plain markdown files. There is no code in it and nothin
 
 ## One router and eight references
 
-The folder has a short router, [`SKILL.md`](../skills/interview-prep/SKILL.md), and eight reference files in its `references/` folder. The router is the only file the host loads up front. It holds what must always be in mind: the seven rules, how to pick a mode, the list of capabilities, the batch loop and the self-check. It does not hold the detail. For that it points at a reference, in a table at the bottom, and the skill opens a reference only at the step that needs it.
+The folder has a short router, [`SKILL.md`](../skills/interviewkit/SKILL.md), and eight reference files in its `references/` folder. The router is the only file the host loads up front. It holds what must always be in mind: the seven rules, how to pick a mode, the list of capabilities, the batch loop and the self-check. It does not hold the detail. For that it points at a reference, in a table at the bottom, and the skill opens a reference only at the step that needs it.
 
 Each detail has one home, and the other files point to it instead of repeating it.
 
@@ -69,7 +69,7 @@ The checker has no test for the first rule's teaching quality, and none for rewr
 
 ## How the repository is arranged
 
-- `skills/interview-prep/` is the skill and the only thing to install.
+- `skills/interviewkit/` is the skill and the only thing to install.
 - `tests/conformance/` holds the checker and the tests that pin the skill's format.
 - `tests/docs/` holds tests for these documentation pages.
 - `documentation/` is this documentation.

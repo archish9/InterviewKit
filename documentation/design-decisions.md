@@ -28,7 +28,7 @@ When a page cannot be fetched, or a claim cannot be traced to something read in 
 
 This is rule six applied to a bad day. A guide that teaches a confident falsehood is worse than a guide with a hole in it, because the reader trusts it. The same reasoning covers the extreme case: if every source in a batch failed, the batch writes no entries at all, reports what failed, and stops. It does not borrow the next batch's sources to look finished. You then decide whether to supply other sources, paste the text, or drop the topic.
 
-What knowledge may and may not supply is set out in [the research policy](../skills/interview-prep/references/research-policy.md), in the section titled "What knowledge may supply". Read it before you change the research rules.
+What knowledge may and may not supply is set out in [the research policy](../skills/interviewkit/references/research-policy.md), in the section titled "What knowledge may supply". Read it before you change the research rules.
 
 ## Why a router and reference files
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from check_doc import check_document
 
-REFERENCES = Path(__file__).resolve().parents[2] / "skills" / "interview-prep" / "references"
+REFERENCES = Path(__file__).resolve().parents[2] / "skills" / "interviewkit" / "references"
 
 
 def check_reference(name: str):

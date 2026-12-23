@@ -1,10 +1,10 @@
 # The prompt book
 
-These are prompts you can copy, change and paste to start a run. Each one is written so that it matches what the `interview-prep` skill is for: preparing for a job interview, building a study guide, rewriting a prep document, or mapping a resume to a job description. If your wording drifts away from that, the host may not start the skill. Mentioning interview prep or a study guide is the safest way to keep it on track.
+These are prompts you can copy, change and paste to start a run. Each one is written so that it matches what the `interviewkit` skill is for: preparing for a job interview, building a study guide, rewriting a prep document, or mapping a resume to a job description. If your wording drifts away from that, the host may not start the skill. Mentioning interview prep or a study guide is the safest way to keep it on track.
 
 Replace anything in angle brackets with your own details. The roles below are examples only.
 
-On Claude Code you can also type `/interview-prep` before your request, and in the Antigravity App the same. In Codex, type `$interview-prep` instead. See [installation](installation.md) for each host. Asking in plain words works on every host.
+On Claude Code you can also type `/interviewkit` before your request, and in the Antigravity App the same. In Codex, type `$interviewkit` instead. See [installation](installation.md) for each host. Asking in plain words works on every host.
 
 ## Before you start: the stop after batch 0
 

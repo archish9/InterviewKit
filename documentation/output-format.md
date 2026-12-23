@@ -1,6 +1,6 @@
 # What a finished guide looks like
 
-This page describes the guide the `interview-prep` skill writes: what one entry contains, how long it may be, and what surrounds the entries. Every rule here comes from the skill's `answer-template.md`, so the skill and this page say the same thing.
+This page describes the guide the `interviewkit` skill writes: what one entry contains, how long it may be, and what surrounds the entries. Every rule here comes from the skill's `answer-template.md`, so the skill and this page say the same thing.
 
 To see all of it in a real file, open the [worked example](examples/kafka-consumer-groups.md). It is the real output of a real run on Kafka consumer groups. It stops partway on purpose, so it has no later batches. It shows the entry blocks, the index, the part headings, and all four closing sections (glossary, definitions, Sources, how to add). It has no comparison table inside an entry, and no split entries or parent entries, so those are described below but not shown there.
 

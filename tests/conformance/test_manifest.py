@@ -108,7 +108,7 @@ def test_check_document_passes_manifest_anchors_to_term_order(tmp_path):
 def test_reference_inline_example_matches_fixture_and_parses():
     import re
     from conftest import read, FIXTURES
-    ref = read(FIXTURES.parents[2] / "skills/interview-prep/references/manifest-format.md")
+    ref = read(FIXTURES.parents[2] / "skills/interviewkit/references/manifest-format.md")
     example = re.search(r"```markdown\n(.*?)```", ref, re.S).group(1)
     assert example == read_fixture("example.manifest.md")
     parse_manifest(example)

@@ -2,22 +2,22 @@
 
 Where to put the skill on each host and how to start it. Read this when the user asks how to install or run it, or when a host cannot find it. Every location below was read from the host's own documentation on 2026-12-18; each carries its URL. Hosts change these layouts, so if a path fails, check the linked page before anything else.
 
-The unit to install is the whole `interview-prep` folder (`SKILL.md` plus its `references/` folder). Do not install `SKILL.md` alone: the router points at eight files in `references/` and is not enough by itself.
+The unit to install is the whole `interviewkit` folder (`SKILL.md` plus its `references/` folder). Do not install `SKILL.md` alone: the router points at eight files in `references/` and is not enough by itself.
 
 ## Claude Code (verified 2026-12-18)
 
 Source: https://code.claude.com/docs/en/skills
 
-- Personal, every project: `~/.claude/skills/interview-prep/SKILL.md`
-- One project, shared by committing it: `.claude/skills/interview-prep/SKILL.md`
-- Invoke: type `/interview-prep`, or just ask; Claude loads the skill when the request matches its description.
+- Personal, every project: `~/.claude/skills/interviewkit/SKILL.md`
+- One project, shared by committing it: `.claude/skills/interviewkit/SKILL.md`
+- Invoke: type `/interviewkit`, or just ask; Claude loads the skill when the request matches its description.
 - Bundled files: supported. The docs say a skill folder may hold extra files that `SKILL.md` references and Claude loads when needed.
 
 ## Claude.ai (verified 2026-12-18, one point unconfirmed)
 
 Sources: https://support.claude.com/en/articles/12512180-use-skills-in-claude.md and https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 
-- Package: the cited page states only that the folder name must match the skill name and that the folder must contain a SKILL.md. The zip layout is conventional and not stated by that page: zip the `interview-prep` folder itself, so `interview-prep/SKILL.md` sits inside the archive rather than `SKILL.md` at the zip root.
+- Package: the cited page states only that the folder name must match the skill name and that the folder must contain a SKILL.md. The zip layout is conventional and not stated by that page: zip the `interviewkit` folder itself, so `interviewkit/SKILL.md` sits inside the archive rather than `SKILL.md` at the zip root.
 - Upload: Plugins in the sidebar (or claude.ai/plugins), then Add, then Upload plugin. Where the sidebar still says Customize, go to Customize, then Skills, then +, then Create skill, then Upload a skill.
 - Requirements: a plan that offers custom skills, and code execution and file creation switched on (Settings, Capabilities, on individual plans; an owner setting on Team and Enterprise). The platform overview says custom skills do not sync across surfaces, so this upload does not reach Claude Code or the API.
 - Invoke: ask for interview prep in plain words. The skill's description is what triggers it. Check the skill's switch is on.
@@ -31,20 +31,20 @@ Sources: https://support.claude.com/en/articles/12512180-use-skills-in-claude.md
 
 Source: https://learn.chatgpt.com/docs/build-skills (the page https://developers.openai.com/codex/skills redirects there)
 
-- Repository: `.agents/skills/interview-prep/` in the working directory, or in any parent directory up to the repository root.
-- Personal: `$HOME/.agents/skills/interview-prep/`
+- Repository: `.agents/skills/interviewkit/` in the working directory, or in any parent directory up to the repository root.
+- Personal: `$HOME/.agents/skills/interviewkit/`
 - Admin: `/etc/codex/skills`
-- Invoke: in the Codex CLI or IDE extension, run `/skills` or type `$interview-prep`. Codex may also pick the skill by itself when the task matches.
+- Invoke: in the Codex CLI or IDE extension, run `/skills` or type `$interviewkit`. Codex may also pick the skill by itself when the task matches.
 - Format: `SKILL.md` needs `name` and `description`, which this one has. Optional `scripts/`, `references/` and `assets/` folders are supported, so the layout carries over unchanged. An optional `agents/openai.yaml` is not needed.
 
 ## Antigravity (verified 2026-12-18, global path inconsistent)
 
 Source: https://antigravity.google/docs/skills.md
 
-- Workspace: `<workspace-root>/.agents/skills/interview-prep/`. The older `.agent/skills` spelling is still supported, and parent folders up to the repository root are also checked.
-- Global, shared with other tools: `~/.agents/skills/interview-prep/`
-- Global, Antigravity App and CLI: `~/.gemini/config/skills/interview-prep/`. The IDE also lists it as global, with the legacy `~/.gemini/antigravity/skills/` still supported, and the CLI has extra locations of its own, so the global path differs by product. If a global install is not found, use the workspace location, which is the same in all three.
-- Invoke: name the skill in the prompt, or in the App type `/interview-prep`. In the CLI each skill becomes a slash command. The agent also reads a skill on its own when its description fits.
+- Workspace: `<workspace-root>/.agents/skills/interviewkit/`. The older `.agent/skills` spelling is still supported, and parent folders up to the repository root are also checked.
+- Global, shared with other tools: `~/.agents/skills/interviewkit/`
+- Global, Antigravity App and CLI: `~/.gemini/config/skills/interviewkit/`. The IDE also lists it as global, with the legacy `~/.gemini/antigravity/skills/` still supported, and the CLI has extra locations of its own, so the global path differs by product. If a global install is not found, use the workspace location, which is the same in all three.
+- Invoke: name the skill in the prompt, or in the App type `/interviewkit`. In the CLI each skill becomes a slash command. The agent also reads a skill on its own when its description fits.
 - Bundled files: the docs say files in `references/` are loaded on demand when `SKILL.md` indicates they are needed, so the layout carries over.
 
 ## Any other host

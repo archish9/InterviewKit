@@ -1,6 +1,6 @@
 # What you can hand the skill
 
-This page lists what the `interview-prep` skill accepts, what it needs from the tool you run it in to read each thing, and what it does when that tool cannot do something. It does not list which tools can do what, because the skill's own install notes do not say. For where to put the skill and how to start it, see [the installation page](installation.md).
+This page lists what the `interviewkit` skill accepts, what it needs from the tool you run it in to read each thing, and what it does when that tool cannot do something. It does not list which tools can do what, because the skill's own install notes do not say. For where to put the skill and how to start it, see [the installation page](installation.md).
 
 ## What you can hand it
 

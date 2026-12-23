@@ -1,6 +1,6 @@
 # InterviewKit
 
-InterviewKit holds `interview-prep`, a skill for AI coding assistants such as Claude Code. You tell it the job you are preparing for, and it builds an interview study guide. It can start from articles you give it, from a role alone, or from a prep document you already have. Each answer in the guide teaches the idea first and only then gives you the sentence to say. It also researches before it writes, and it will not state a number, version or date that it did not read in a source. If you add your resume and a job description, it adds a personal half and a map of each requirement to your evidence.
+InterviewKit holds `interviewkit`, a skill for AI coding assistants such as Claude Code. You tell it the job you are preparing for, and it builds an interview study guide. It can start from articles you give it, from a role alone, or from a prep document you already have. Each answer in the guide teaches the idea first and only then gives you the sentence to say. It also researches before it writes, and it will not state a number, version or date that it did not read in a source. If you add your resume and a job description, it adds a personal half and a map of each requirement to your evidence.
 
 ## What the output looks like
 
@@ -24,14 +24,14 @@ The skill follows these rules and never bends them. [The seven rules](documentat
 
 ## Install in Claude Code in sixty seconds
 
-First clone or download this repository, then, from its root, copy the `skills/interview-prep` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interview-prep/SKILL.md`:
+First clone or download this repository, then, from its root, copy the `skills/interviewkit` folder into your personal skills folder, so that the file ends up at `~/.claude/skills/interviewkit/SKILL.md`:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r skills/interview-prep ~/.claude/skills/
+cp -r skills/interviewkit ~/.claude/skills/
 ```
 
-Then type `/interview-prep`, or just ask for interview prep. If it does not appear, [troubleshooting](documentation/troubleshooting.md) covers it. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
+Then type `/interviewkit`, or just ask for interview prep. If it does not appear, [troubleshooting](documentation/troubleshooting.md) covers it. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
 
 ## Try it
 
@@ -66,7 +66,7 @@ The skill first asks, in one message, for whatever of role, seniority and stack 
 ## Repository layout
 
 ```text
-skills/interview-prep/   the skill: SKILL.md and its references/ folder
+skills/interviewkit/   the skill: SKILL.md and its references/ folder
 documentation/           these pages, with real output under examples/
 tests/conformance/       the checker that tests a guide against the rules
 tests/docs/              tests that keep these pages honest

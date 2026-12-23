@@ -1,6 +1,6 @@
 # The seven rules
 
-The interview-prep skill follows seven rules that it never bends. They are the reason its output looks the way it does: answers are short, terms are explained before you meet them, and a build can take several turns instead of one. This page quotes each rule exactly as the skill states it, then tells you what it means for you and what it costs.
+The interviewkit skill follows seven rules that it never bends. They are the reason its output looks the way it does: answers are short, terms are explained before you meet them, and a build can take several turns instead of one. This page quotes each rule exactly as the skill states it, then tells you what it means for you and what it costs.
 
 ## 1. Assume zero knowledge
 

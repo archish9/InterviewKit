@@ -1,4 +1,4 @@
-"""Dev-time conformance checker for interview-prep guide markdown.
+"""Dev-time conformance checker for interviewkit guide markdown.
 
 Mechanically encodes the guide format so authored documents can be verified
 instead of reviewed by eye. Layout (later checks extend the sections below):
@@ -780,7 +780,7 @@ def check_document(path, manifest_path=None, part_a_sections=()) -> Report:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Check an interview-prep guide against the format rules.")
+    parser = argparse.ArgumentParser(description="Check an interviewkit guide against the format rules.")
     parser.add_argument("doc")
     parser.add_argument("--manifest", help="manifest file, read after this batch's rows are written; Questions rows whose anchor is in the checked guide are skipped (the guide's entries are already compared with each other)")
     parser.add_argument("--part-a", action="append", default=[], metavar="PREFIX",

@@ -1,6 +1,6 @@
 # Batches and resuming
 
-The `interview-prep` skill does not write a whole guide in one go. It works in batches, and it stops after each one so you can look at what it wrote. This page explains why, how you approve each stop, and what happens when something goes wrong.
+The `interviewkit` skill does not write a whole guide in one go. It works in batches, and it stops after each one so you can look at what it wrote. This page explains why, how you approve each stop, and what happens when something goes wrong.
 
 ## Why it stops
 

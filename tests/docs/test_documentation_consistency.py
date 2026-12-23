@@ -21,7 +21,7 @@ def test_every_expected_documentation_page_exists():
 
 
 def test_install_paths_extracts_paths_and_not_slash_commands():
-    sample = "- Admin: `/etc/codex/skills`\n- The older `.agent/skills` spelling\n- run `/skills` or type `$interview-prep`\n"
+    sample = "- Admin: `/etc/codex/skills`\n- The older `.agent/skills` spelling\n- run `/skills` or type `$interviewkit`\n"
     assert install_paths(sample) == {"/etc/codex/skills", ".agent/skills"}
 
 

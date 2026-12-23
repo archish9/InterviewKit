@@ -3,7 +3,7 @@ from pathlib import Path
 
 from conftest import parse_frontmatter, read
 
-SKILL = Path(__file__).resolve().parents[2] / "skills" / "interview-prep" / "SKILL.md"
+SKILL = Path(__file__).resolve().parents[2] / "skills" / "interviewkit" / "SKILL.md"
 REFS = ["answer-template", "research-policy", "gap-fill", "rewrite-mode",
         "part-a-resume", "jd-mapping", "manifest-format", "install"]
 
@@ -14,7 +14,7 @@ def text() -> str:
 
 def test_skill_md_has_name_and_description_frontmatter():
     fm = parse_frontmatter(text())
-    assert fm["name"] == "interview-prep"
+    assert fm["name"] == "interviewkit"
     assert 0 < len(fm["description"]) <= 1024
 
 
@@ -94,3 +94,7 @@ def test_every_reference_named_in_skill_md_exists_on_disk():
     refs_dir = SKILL.parent / "references"
     on_disk = {p.stem for p in refs_dir.glob("*.md")}
     assert on_disk == named, (on_disk ^ named)
+
+
+def test_old_skill_folder_is_gone():
+    assert not (SKILL.parents[1] / "interview-prep").exists()

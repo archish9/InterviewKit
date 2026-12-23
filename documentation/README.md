@@ -1,6 +1,6 @@
 # Documentation index
 
-Every page about the `interview-prep` skill is listed here, with the question it answers. Two reading orders follow the list.
+Every page about the `interviewkit` skill is listed here, with the question it answers. Two reading orders follow the list.
 
 ## Start here
 

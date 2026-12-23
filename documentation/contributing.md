@@ -66,7 +66,7 @@ If you need to say something the list blocks, describe the action instead. Say "
 
 ## Adding a host to the installation page
 
-Where to install the skill is written twice: once for the skill, in `skills/interview-prep/references/install.md`, and once for readers, in [installation.md](installation.md). Two tests keep them level, and both directions must pass. Every install path in one file must appear in the other, and the two files must have the same list of hosts.
+Where to install the skill is written twice: once for the skill, in `skills/interviewkit/references/install.md`, and once for readers, in [installation.md](installation.md). Two tests keep them level, and both directions must pass. Every install path in one file must appear in the other, and the two files must have the same list of hosts.
 
 To add a host:
 

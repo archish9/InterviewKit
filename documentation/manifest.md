@@ -1,6 +1,6 @@
 # The manifest
 
-The manifest is a small file that records what the `interview-prep` skill has done and where it stopped. It is how a batch remembers the previous ones. How batches work is on [the batches page](batches-and-resuming.md).
+The manifest is a small file that records what the `interviewkit` skill has done and where it stopped. It is how a batch remembers the previous ones. How batches work is on [the batches page](batches-and-resuming.md).
 
 ## Where it is written
 

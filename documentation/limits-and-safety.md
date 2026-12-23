@@ -1,6 +1,6 @@
 # What the skill refuses to do
 
-The `interview-prep` skill is built to leave things out rather than guess. A guide that teaches a confident falsehood is worse than no guide, because you will say it aloud in an interview. This page lists each thing the skill refuses to do and why. The first few come from [the seven rules](the-seven-rules.md).
+The `interviewkit` skill is built to leave things out rather than guess. A guide that teaches a confident falsehood is worse than no guide, because you will say it aloud in an interview. This page lists each thing the skill refuses to do and why. The first few come from [the seven rules](the-seven-rules.md).
 
 ## It will not state a fact it did not read
 

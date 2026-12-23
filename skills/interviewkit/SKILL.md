@@ -1,9 +1,9 @@
 ---
-name: interview-prep
-description: Builds teaching-first interview prep guides (Q&A a beginner can learn from) and rewrites existing prep documents to the same rules. Use when someone is preparing for a job interview, even with no URL or source, for example "prep me for a Lead GenAI Engineer interview", "make interview questions for a senior data engineer role", "turn these articles or this JD into a study guide", "rewrite my interview prep doc so I can learn from it", or "map my resume to this job description". Works from sources, a subject, a role, an existing prep document, a resume and a job description. Not for general résumé writing, cover letters, or answering a single interview question.
+name: interviewkit
+description: Builds teaching-first interview prep guides (Q&A a beginner can learn from) and rewrites existing prep documents to the same rules. Use when someone is preparing for a job interview, even with no URL or source, for example "prep me for a Lead GenAI Engineer interview", "make interview questions for a senior data engineer role", "turn these articles or this JD into a study guide", "rewrite my interview prep doc so I can learn from it", or "map my resume to this job description". Works from sources, a subject, a role, an existing prep document, a resume and a job description. Not for general résumé writing, cover letters, or answering a single interview question. Can be started explicitly as interviewkit (for example /interviewkit, /interviewkit:interviewkit, $interviewkit or @interviewkit, depending on the host).
 ---
 
-# Interview prep
+# InterviewKit
 
 Turns sources, or just a role, into an interview Q&A guide that teaches the subject first and the answer second. It can also rewrite an existing prep document to the same rules, and add a personal half (resume) and a JD-to-evidence map.
 

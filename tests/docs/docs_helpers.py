@@ -4,7 +4,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DOCS = REPO / "documentation"
-SKILL_DIR = REPO / "skills" / "interview-prep"
+SKILL_DIR = REPO / "skills" / "interviewkit"
 
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
 PAGES: tuple = ("the-seven-rules.md", "installation.md",
@@ -17,7 +17,7 @@ PAGES: tuple = ("the-seven-rules.md", "installation.md",
                "design-decisions.md", "contributing.md",
                "getting-started.md", "README.md")
 
-RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interview-prep/SKILL.md"
+RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interviewkit/SKILL.md"
 
 
 def read(path) -> str:
