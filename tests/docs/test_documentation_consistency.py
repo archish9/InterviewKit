@@ -60,7 +60,7 @@ def _conformance_module():
 
 def test_seven_rules_page_quotes_every_rule_verbatim():
     module = _conformance_module()
-    page = doc("the-seven-rules.md")
+    page = doc("technical-docs/the-seven-rules.md")
     rules = module.rule_lines()
     assert sorted(rules) == [1, 2, 3, 4, 5, 6, 7]
     positions = []
@@ -110,8 +110,8 @@ def test_installation_page_links_the_licence_and_recommends_a_claude_code_path()
 
 def test_the_shipped_example_passes_the_conformance_checker():
     checker = REPO / "tests" / "conformance" / "check_doc.py"
-    guide = DOCS / "examples" / "kafka-consumer-groups.md"
-    manifest = DOCS / "examples" / "kafka-consumer-groups.manifest.md"
+    guide = DOCS / "sample-output" / "kafka-consumer-groups.md"
+    manifest = DOCS / "sample-output" / "kafka-consumer-groups.manifest.md"
     r = subprocess.run([sys.executable, str(checker), str(guide), "--manifest", str(manifest)],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
@@ -119,7 +119,7 @@ def test_the_shipped_example_passes_the_conformance_checker():
 
 
 def test_the_manifest_repairs_are_applied():
-    t = read(DOCS / "examples" / "kafka-consumer-groups.manifest.md")
+    t = read(DOCS / "sample-output" / "kafka-consumer-groups.manifest.md")
     assert "| cv path | |" in t
     assert "| output path | kafka-consumer-groups.md |" in t
     assert "resume path" not in t
@@ -127,7 +127,7 @@ def test_the_manifest_repairs_are_applied():
 
 
 def test_the_provenance_header_names_all_three_repairs():
-    t = read(DOCS / "examples" / "kafka-consumer-groups.md")
+    t = read(DOCS / "sample-output" / "kafka-consumer-groups.md")
     assert "resume path" in t and "cv path" in t and "output path" in t
     assert "2026-12-18" in t
     assert "batch 1" in t.lower()
@@ -138,7 +138,7 @@ def test_the_provenance_header_names_all_three_repairs():
 
 def test_the_provenance_header_sits_above_an_unedited_guide_body():
     src = REPO / "docs" / "superpowers" / "notes" / "acceptance-output" / "kafka-consumer-groups.md"
-    shipped = read(DOCS / "examples" / "kafka-consumer-groups.md")
+    shipped = read(DOCS / "sample-output" / "kafka-consumer-groups.md")
     if not src.exists():
         pytest.skip("preserved original is gitignored; body is pinned by hash instead")
     assert shipped.endswith(read(src))
@@ -151,22 +151,22 @@ EXAMPLE_BODY_SHA256 = "3bbc9182c3971eefef995650b0b1ea7b7edddfa66751a7fbeb1f860a8
 
 
 def test_the_example_body_is_pinned_by_hash():
-    raw = (DOCS / "examples" / "kafka-consumer-groups.md").read_bytes()
+    raw = (DOCS / "sample-output" / "kafka-consumer-groups.md").read_bytes()
     body = raw[raw.index(b"# Kafka consumer groups"):]
     assert len(body) == EXAMPLE_BODY_LENGTH
     assert hashlib.sha256(body).hexdigest() == EXAMPLE_BODY_SHA256
 
 
 def test_the_pinned_numbers_are_on_their_owning_pages():
-    assert "4 sources" in doc("batches-and-resuming.md")
-    assert "12 new entries" in doc("batches-and-resuming.md")
-    assert "600 words" in doc("output-format.md")
-    assert "150 words" in doc("output-format.md")
+    assert "4 sources" in doc("technical-docs/batches-and-resuming.md")
+    assert "12 new entries" in doc("technical-docs/batches-and-resuming.md")
+    assert "600 words" in doc("technical-docs/output-format.md")
+    assert "150 words" in doc("technical-docs/output-format.md")
 
 
 def test_no_other_documentation_page_restates_a_pinned_number():
-    owners = {"4 sources": "batches-and-resuming.md", "12 new entries": "batches-and-resuming.md",
-              "600 words": "output-format.md", "150 words": "output-format.md"}
+    owners = {"4 sources": "technical-docs/batches-and-resuming.md", "12 new entries": "technical-docs/batches-and-resuming.md",
+              "600 words": "technical-docs/output-format.md", "150 words": "technical-docs/output-format.md"}
     for needle, owner in owners.items():
         elsewhere = [p for p in PAGES if p.endswith(".md") and p != owner
                      and needle in (DOCS / p).read_text(encoding="utf-8")]
@@ -174,7 +174,7 @@ def test_no_other_documentation_page_restates_a_pinned_number():
 
 
 def test_the_new_pages_are_listed_and_link_only_to_real_places():
-    for name in ("output-format.md", "batches-and-resuming.md", "manifest.md"):
+    for name in ("technical-docs/output-format.md", "technical-docs/batches-and-resuming.md", "technical-docs/manifest.md"):
         assert name in PAGES
         page = doc(name)
         assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
@@ -184,17 +184,17 @@ def test_the_new_pages_are_listed_and_link_only_to_real_places():
 
 
 def test_output_format_links_the_shipped_example():
-    assert "examples/kafka-consumer-groups.md" in repo_links(doc("output-format.md"))
+    assert "../sample-output/kafka-consumer-groups.md" in repo_links(doc("technical-docs/output-format.md"))
 
 
 def test_inputs_page_names_no_host():
-    t = doc("inputs-and-hosts.md")
+    t = doc("technical-docs/inputs-and-hosts.md")
     for host in ["Claude Code", "Claude.ai", "Codex", "Antigravity"]:
         assert host not in t, host
 
 
 def test_limits_page_lists_every_refusal():
-    t = doc("limits-and-safety.md").lower()
+    t = doc("technical-docs/limits-and-safety.md").lower()
     for cue in ["every source failed", "never overwrite", "no part a", "unrated",
                 "open item", "role, seniority and stack"]:
         assert cue in t, cue
@@ -208,17 +208,17 @@ def test_troubleshooting_covers_every_symptom():
 
 
 def test_task6_pages_link_only_to_real_places_and_hide_private_files():
-    for name in ("inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md"):
+    for name in ("technical-docs/inputs-and-hosts.md", "technical-docs/limits-and-safety.md", "troubleshooting.md"):
         assert name in PAGES
         page = doc(name)
         assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
         for target in repo_links(page):
             assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
-            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
 
 
 def test_rewrite_page_leads_with_the_safety_rule():
-    t = doc("rewriting-a-document.md")
+    t = doc("technical-docs/rewriting-a-document.md")
     head = t[:1200].lower()
     assert "not touched" in head or "never overwrite" in head
     assert "name the file" in t.lower()
@@ -226,17 +226,17 @@ def test_rewrite_page_leads_with_the_safety_rule():
 
 
 def test_task7_pages_are_listed_link_only_to_real_places_and_hide_private_files():
-    for name in ("building-a-guide.md", "rewriting-a-document.md"):
+    for name in ("technical-docs/building-a-guide.md", "technical-docs/rewriting-a-document.md"):
         assert name in PAGES
         page = doc(name)
         assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
         for target in repo_links(page):
             assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
-            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
 
 
 def test_building_page_covers_its_topics_and_links_the_batch_owner():
-    t = doc("building-a-guide.md")
+    t = doc("technical-docs/building-a-guide.md")
     low = t.lower()
     assert "batches-and-resuming.md" in repo_links(t)
     for cue in ["batch 0", "approval", "failed", "mid-batch", "closing", "load-bearing"]:
@@ -244,45 +244,45 @@ def test_building_page_covers_its_topics_and_links_the_batch_owner():
 
 
 def test_rewrite_page_covers_its_topics():
-    low = doc("rewriting-a-document.md").lower()
+    low = doc("technical-docs/rewriting-a-document.md").lower()
     for cue in ["*add:", "say this", "splitting", "before source", "open items", "left alone"]:
         assert cue in low, cue
 
 
 def test_resume_page_covers_all_six_red_flag_classes():
-    t = doc("your-resume.md").lower()
+    t = doc("technical-docs/your-resume.md").lower()
     for cue in ["gap", "title mismatch", "tenure", "career switch",
                 "no stated measurement", "future"]:
         assert cue in t, cue
 
 
 def test_personal_pages_use_only_schematic_illustrations():
-    for name in ["your-resume.md", "job-description.md"]:
+    for name in ["technical-docs/your-resume.md", "technical-docs/job-description.md"]:
         t = doc(name)
         assert "*add:" in t
         assert "Company X" in t or "Role Y" in t
 
 
 def test_personal_pages_are_listed_link_cleanly_and_hide_private_files():
-    for name in ("your-resume.md", "job-description.md"):
+    for name in ("technical-docs/your-resume.md", "technical-docs/job-description.md"):
         assert name in PAGES
         page = doc(name)
         assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
         for target in repo_links(page):
             assert not target.startswith("docs/") and "/docs/" not in target, (name, target)
-            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), (name, target)
         for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
             assert owned not in page, (name, owned)
 
 
 def test_resume_page_states_the_no_resume_rule():
-    low = doc("your-resume.md").lower()
+    low = doc("technical-docs/your-resume.md").lower()
     assert "no part a" in low
     assert "invent" in low
 
 
 def test_job_description_page_covers_ratings_and_unrated_case():
-    low = doc("job-description.md").lower()
+    low = doc("technical-docs/job-description.md").lower()
     for cue in ["strong", "partial", "weak", "gap", "bridge line", "unrated",
                 "awaiting", "no resume"]:
         assert cue in low, cue
@@ -317,21 +317,21 @@ def test_prompts_page_is_listed_links_cleanly_and_owns_no_shared_numbers():
 
 
 def test_checker_page_says_first_that_it_is_not_part_of_the_skill():
-    t = doc("conformance-checker.md")
+    t = doc("for-contributors/conformance-checker.md")
     head = t[:600].lower()
     assert "not part of the skill" in head
     assert "never required" in head or "not required" in head
 
 
 def test_architecture_page_names_every_reference_file():
-    t = doc("architecture.md")
+    t = doc("for-contributors/architecture.md")
     for name in ["answer-template", "research-policy", "gap-fill", "rewrite-mode",
                  "part-a-resume", "jd-mapping", "manifest-format", "install"]:
         assert f"references/{name}.md" in t, name
 
 
 def test_checker_page_names_the_real_flags_and_command():
-    t = doc("conformance-checker.md")
+    t = doc("for-contributors/conformance-checker.md")
     for flag in ("--manifest", "--original", "--part-a"):
         assert flag in t, flag
     assert ".venv/bin/python -m pytest tests -q" in t
@@ -341,13 +341,13 @@ def test_checker_page_names_the_real_flags_and_command():
 
 
 def test_architecture_and_checker_pages_are_listed_link_cleanly_and_own_no_shared_numbers():
-    for name in ("architecture.md", "conformance-checker.md"):
+    for name in ("for-contributors/architecture.md", "for-contributors/conformance-checker.md"):
         assert name in PAGES, name
         page = doc(name)
         assert "AI_Interview_Master_Guide_ready" not in page and "Python Interview" not in page
         for target in repo_links(page):
             assert not target.startswith("docs/") and "/docs/" not in target, target
-            assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
+            assert (DOCS / name).parent.joinpath(target.split("#")[0]).resolve().exists(), target
         for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
             assert owned not in page, (name, owned)
 
@@ -375,13 +375,13 @@ def test_no_documentation_page_names_the_private_guides():
 
 
 def test_contributing_page_explains_the_drift_test_and_local_only_enforcement():
-    t = doc("contributing.md").lower()
+    t = doc("for-contributors/contributing.md").lower()
     assert "test_documentation_consistency" in t
     assert "no continuous integration" in t or "runs locally" in t
 
 
 def test_task11_pages_are_listed_link_cleanly_and_own_no_shared_numbers():
-    for name in ("design-decisions.md", "contributing.md"):
+    for name in ("for-contributors/design-decisions.md", "for-contributors/contributing.md"):
         assert name in PAGES, name
         page = doc(name)
         for target in repo_links(page):
@@ -392,8 +392,8 @@ def test_task11_pages_are_listed_link_cleanly_and_own_no_shared_numbers():
 
 
 def test_design_decisions_page_points_at_no_path_under_the_private_docs_folder():
-    t = doc("design-decisions.md")
-    assert "docs/" not in t.replace("documentation/", "")
+    t = doc("for-contributors/design-decisions.md")
+    assert "docs/" not in t.replace("documentation/", "").replace("technical-docs/", "")
     low = t.lower()
     for cue in ["seven rules", "staged batches", "fails closed", "router", "no checker",
                 "three heading forms", "214"]:
@@ -401,7 +401,7 @@ def test_design_decisions_page_points_at_no_path_under_the_private_docs_folder()
 
 
 def test_design_decisions_page_links_the_owners_instead_of_restating_them():
-    links = repo_links(doc("design-decisions.md"))
+    links = repo_links(doc("for-contributors/design-decisions.md"))
     for target in ("architecture.md", "conformance-checker.md"):
         assert target in links, target
 
@@ -423,7 +423,7 @@ def _conformance_ban_list():
 
 
 def test_contributing_page_lists_the_real_host_tool_ban_list():
-    t = doc("contributing.md")
+    t = doc("for-contributors/contributing.md")
     assert ".venv/bin/python -m pytest tests -q" in t
     assert "test_skill_md_names_no_host_specific_tools" in t
     banned_list = _conformance_ban_list()
@@ -433,7 +433,7 @@ def test_contributing_page_lists_the_real_host_tool_ban_list():
 
 
 def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
-    t = doc("contributing.md")
+    t = doc("for-contributors/contributing.md")
     assert "references/install.md" in t and "installation.md" in t
     low = t.lower()
     assert "both directions" in low
@@ -445,13 +445,13 @@ def test_getting_started_declares_itself_an_illustration_up_front():
     head = t[:900].lower()
     assert "illustration" in head or "illustrative" in head
     assert "not a transcript" in head
-    assert "examples/kafka-consumer-groups.md" in t
+    assert "sample-output/kafka-consumer-groups.md" in t
 
 
 def test_getting_started_opening_paragraph_says_what_is_real_and_what_is_composed():
     t = doc("getting-started.md")
     first = next(p for p in t.split("\n\n")[1:] if p.strip() and not p.startswith("#")).lower()
-    assert "examples/kafka-consumer-groups.md" in first
+    assert "sample-output/kafka-consumer-groups.md" in first
     assert "real run" in first
     assert "batch 1 of a planned 2" in first
     assert "composed" in first

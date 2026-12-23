@@ -1,4 +1,4 @@
-> **About this example.** This is the real output of a real run of the `interview-prep` skill on 2026-12-18. The subject was Kafka consumer groups.
+> **About this example.** This is the real output of a real run of InterviewKit on 2026-12-18, made when the skill was still called `interview-prep`. The subject was Kafka consumer groups.
 >
 > **It is batch 1 of a planned 2, so it is deliberately incomplete.** The run stopped between batches to ask for approval, and that stop is what you see here: ten entries now, with the offsets and delivery topics left for batch 2. The companion file `kafka-consumer-groups.manifest.md` records what is done, what is pending, and where to resume.
 >

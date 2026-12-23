@@ -31,4 +31,4 @@ The `interviewkit` skill is built to leave things out rather than guess. A guide
 
 ## What it is not for
 
-The skill's own description says it is not for general resume writing, cover letters, or answering a single interview question. It builds study guides, rewrites existing prep documents, and adds the resume half and the job description map. For ways to resolve problems when it does not behave this way, see [troubleshooting](troubleshooting.md).
+The skill's own description says it is not for general resume writing, cover letters, or answering a single interview question. It builds study guides, rewrites existing prep documents, and adds the resume half and the job description map. For ways to resolve problems when it does not behave this way, see [troubleshooting](../troubleshooting.md).

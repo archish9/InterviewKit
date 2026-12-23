@@ -1,6 +1,6 @@
 # Why the skill is built this way
 
-This page is for contributors. It gives the reasons behind the skill's main choices, so that when you change something you can tell whether your change fits. It does not repeat how the pieces work. For that, see [how the skill is built](architecture.md), [the seven rules](the-seven-rules.md) and [the conformance checker](conformance-checker.md).
+This page is for contributors. It gives the reasons behind the skill's main choices, so that when you change something you can tell whether your change fits. It does not repeat how the pieces work. For that, see [how the skill is built](architecture.md), [the seven rules](../technical-docs/the-seven-rules.md) and [the conformance checker](conformance-checker.md).
 
 The design notes the skill was built from are not published with this repository. The reasons below are restated here so you do not need them.
 
@@ -12,7 +12,7 @@ Two other failures count just as much. One is a fabricated fact, because the rea
 
 ## Why seven rules
 
-Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived from reading existing guides. It exists because a rewrite that drops a reader's own content cannot be undone; [rewriting a document](rewriting-a-document.md) explains what is preserved. [The seven rules page](the-seven-rules.md) quotes the rule as the skill states it.
+Rules one to six state what the owner of the project asked for: teach from zero, keep answers short, work in stages, teach prerequisite terms first, support rewriting, and research instead of guessing. Rule seven was derived from reading existing guides. It exists because a rewrite that drops a reader's own content cannot be undone; [rewriting a document](../technical-docs/rewriting-a-document.md) explains what is preserved. [The seven rules page](../technical-docs/the-seven-rules.md) quotes the rule as the skill states it.
 
 ## Why staged batches and not one pass
 
@@ -20,7 +20,7 @@ Source material is large. The hand-written guides the skill was calibrated again
 
 So a build is split into batches, each with a cap on how much it takes in. The skill also stops after every batch with a report and a line telling you how to continue, and it never starts the next batch on its own.
 
-Staging only works if the next batch knows what the last one did. That is the job of the manifest, a small file beside the guide. A resuming batch reads the manifest and never rereads the guide, which is too long to read each time. Without the manifest, a later batch would ask again what an earlier one had already settled. The manifest is plain markdown rather than a data file so that any host can edit it without a parser. The caps themselves, and the loop, are owned by [batches and resuming](batches-and-resuming.md).
+Staging only works if the next batch knows what the last one did. That is the job of the manifest, a small file beside the guide. A resuming batch reads the manifest and never rereads the guide, which is too long to read each time. Without the manifest, a later batch would ask again what an earlier one had already settled. The manifest is plain markdown rather than a data file so that any host can edit it without a parser. The caps themselves, and the loop, are owned by [batches and resuming](../technical-docs/batches-and-resuming.md).
 
 ## Why a batch fails closed
 
@@ -28,7 +28,7 @@ When a page cannot be fetched, or a claim cannot be traced to something read in 
 
 This is rule six applied to a bad day. A guide that teaches a confident falsehood is worse than a guide with a hole in it, because the reader trusts it. The same reasoning covers the extreme case: if every source in a batch failed, the batch writes no entries at all, reports what failed, and stops. It does not borrow the next batch's sources to look finished. You then decide whether to supply other sources, paste the text, or drop the topic.
 
-What knowledge may and may not supply is set out in [the research policy](../skills/interviewkit/references/research-policy.md), in the section titled "What knowledge may supply". Read it before you change the research rules.
+What knowledge may and may not supply is set out in [the research policy](../../skills/interviewkit/references/research-policy.md), in the section titled "What knowledge may supply". Read it before you change the research rules.
 
 ## Why a router and reference files
 

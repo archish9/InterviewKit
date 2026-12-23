@@ -22,8 +22,8 @@ The documentation tests are in `tests/docs/test_documentation_consistency.py`, w
 | --- | --- | --- |
 | The licence test | `LICENSE` lost its holder, year or warranty text. | Restore the text. |
 | A page is missing, or the list does not match the files on disk | A page was added, removed or renamed without the list `PAGES` in `docs_helpers.py`. | Add the page to the end of `PAGES`, or remove the entry. Only append. |
-| The seven-rules page does not quote a rule | A rule in `SKILL.md` was edited and the quote on [the seven rules page](the-seven-rules.md) was not. | Copy the rule over word for word, keeping the order. |
-| The install paths or host names disagree | `references/install.md` and [installation.md](installation.md) name different paths or hosts. | See "Adding a host" below. |
+| The seven-rules page does not quote a rule | A rule in `SKILL.md` was edited and the quote on [the seven rules page](../technical-docs/the-seven-rules.md) was not. | Copy the rule over word for word, keeping the order. |
+| The install paths or host names disagree | `references/install.md` and [installation.md](../installation.md) name different paths or hosts. | See "Adding a host" below. |
 | The installation page lost a caveat | A required warning about verification or about the whole folder was removed. | Put the caveat back. |
 | The shipped example fails the checker, or its pinned body changed | The example guide was edited or the checker's rules moved. | Replace the example only by a deliberate new run, and update its pinned hash with it. |
 | A page owns a number it should not | A number belongs to one page and another page repeated it. | Link to the owning page instead of repeating the number. |
@@ -66,7 +66,7 @@ If you need to say something the list blocks, describe the action instead. Say "
 
 ## Adding a host to the installation page
 
-Where to install the skill is written twice: once for the skill, in `skills/interviewkit/references/install.md`, and once for readers, in [installation.md](installation.md). Two tests keep them level, and both directions must pass. Every install path in one file must appear in the other, and the two files must have the same list of hosts.
+Where to install the skill is written twice: once for the skill, in `skills/interviewkit/references/install.md`, and once for readers, in [installation.md](../installation.md). Two tests keep them level, and both directions must pass. Every install path in one file must appear in the other, and the two files must have the same list of hosts.
 
 To add a host:
 

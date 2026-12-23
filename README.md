@@ -8,11 +8,11 @@ This is one answer from a real run on Kafka consumer groups, copied unchanged:
 
 > **Interview-ready answer.** "A topic is Kafka's named, append-only log of records. It is split into partitions, which live on different brokers so the load can spread out. The producer decides which partition a record goes to, usually from the record's key, so all records with the same key stay together and stay in order. The key point I always make is that Kafka only guarantees order inside one partition, not across the topic, so if two events must be processed in order, they need the same key."
 
-That line sits at the end of an entry that first explains topics, partitions and brokers in plain words. Read the whole run, and the manifest that records where it stopped, in [the Kafka consumer groups example](documentation/examples/kafka-consumer-groups.md).
+That line sits at the end of an entry that first explains topics, partitions and brokers in plain words. Read the whole run, and the manifest that records where it stopped, in [the Kafka consumer groups example](documentation/sample-output/kafka-consumer-groups.md).
 
 ## The seven rules
 
-The skill follows these rules and never bends them. [The seven rules](documentation/the-seven-rules.md) quotes each one exactly and says what it costs you.
+The skill follows these rules and never bends them. [The seven rules](documentation/technical-docs/the-seven-rules.md) quotes each one exactly and says what it costs you.
 
 1. Assume the reader knows nothing: every answer teaches first, then gives the line to say.
 2. Keep answers short: a long answer is split into smaller questions.
@@ -48,10 +48,11 @@ The skill first asks, in one message, for whatever of role, seniority and stack 
 | Group | Pages |
 | --- | --- |
 | Start here | [Getting started](documentation/getting-started.md), [installation](documentation/installation.md), [prompts you can copy](documentation/prompts.md) |
-| Use the skill | [Building a guide](documentation/building-a-guide.md), [rewriting a document](documentation/rewriting-a-document.md), [your resume](documentation/your-resume.md), [a job description](documentation/job-description.md), [inputs and hosts](documentation/inputs-and-hosts.md) |
-| Understand the output | [The seven rules](documentation/the-seven-rules.md), [output format](documentation/output-format.md), [batches and resuming](documentation/batches-and-resuming.md), [the manifest](documentation/manifest.md), [limits and safety](documentation/limits-and-safety.md), [troubleshooting](documentation/troubleshooting.md) |
-| Real output | [Kafka consumer groups guide](documentation/examples/kafka-consumer-groups.md), [its manifest](documentation/examples/kafka-consumer-groups.manifest.md) |
-| For contributors | [Architecture](documentation/architecture.md), [design decisions](documentation/design-decisions.md), [the conformance checker](documentation/conformance-checker.md), [contributing](documentation/contributing.md) |
+| Use the skill | [Building a guide](documentation/technical-docs/building-a-guide.md), [rewriting a document](documentation/technical-docs/rewriting-a-document.md), [your resume](documentation/technical-docs/your-resume.md), [a job description](documentation/technical-docs/job-description.md), [inputs and hosts](documentation/technical-docs/inputs-and-hosts.md) |
+| Understand the output | [The seven rules](documentation/technical-docs/the-seven-rules.md), [output format](documentation/technical-docs/output-format.md), [batches and resuming](documentation/technical-docs/batches-and-resuming.md), [the manifest](documentation/technical-docs/manifest.md), [limits and safety](documentation/technical-docs/limits-and-safety.md), [troubleshooting](documentation/troubleshooting.md) |
+| Real output | [Kafka consumer groups guide](documentation/sample-output/kafka-consumer-groups.md), [its manifest](documentation/sample-output/kafka-consumer-groups.manifest.md) |
+| For contributors | [Architecture](documentation/for-contributors/architecture.md), [design decisions](documentation/for-contributors/design-decisions.md), [the conformance checker](documentation/for-contributors/conformance-checker.md), [contributing](documentation/for-contributors/contributing.md) |
+| Folder indexes | [Technical docs](documentation/technical-docs/README.md), [for contributors](documentation/for-contributors/README.md) |
 | Index | [The documentation index](documentation/README.md), with a suggested reading order |
 
 ## Honest limits
@@ -61,13 +62,13 @@ The skill first asks, in one message, for whatever of role, seniority and stack 
 - It will not invent your history. Where only you know the answer, such as how a figure was measured, it leaves an `*add: …*` placeholder.
 - A large job takes several turns. It stops after every batch and waits for you.
 
-[Limits and safety](documentation/limits-and-safety.md) lists everything the skill refuses to do, and why.
+[Limits and safety](documentation/technical-docs/limits-and-safety.md) lists everything the skill refuses to do, and why.
 
 ## Repository layout
 
 ```text
 skills/interviewkit/   the skill: SKILL.md and its references/ folder
-documentation/           these pages, with real output under examples/
+documentation/           these pages, with real output under sample-output/
 tests/conformance/       the checker that tests a guide against the rules
 tests/docs/              tests that keep these pages honest
 LICENSE                  MIT

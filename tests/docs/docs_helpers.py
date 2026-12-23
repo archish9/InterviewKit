@@ -7,15 +7,18 @@ DOCS = REPO / "documentation"
 SKILL_DIR = REPO / "skills" / "interviewkit"
 
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
-PAGES: tuple = ("the-seven-rules.md", "installation.md",
-               "examples/kafka-consumer-groups.md", "examples/kafka-consumer-groups.manifest.md",
-               "output-format.md", "batches-and-resuming.md", "manifest.md",
-               "inputs-and-hosts.md", "limits-and-safety.md", "troubleshooting.md",
-               "building-a-guide.md", "rewriting-a-document.md",
-               "your-resume.md", "job-description.md", "prompts.md",
-               "architecture.md", "conformance-checker.md",
-               "design-decisions.md", "contributing.md",
-               "getting-started.md", "README.md")
+PAGES: tuple = ("installation.md",
+               "sample-output/kafka-consumer-groups.md", "sample-output/kafka-consumer-groups.manifest.md",
+               "troubleshooting.md", "prompts.md", "getting-started.md", "README.md",
+               "technical-docs/README.md",
+               "technical-docs/the-seven-rules.md", "technical-docs/output-format.md",
+               "technical-docs/batches-and-resuming.md", "technical-docs/manifest.md",
+               "technical-docs/inputs-and-hosts.md", "technical-docs/limits-and-safety.md",
+               "technical-docs/building-a-guide.md", "technical-docs/rewriting-a-document.md",
+               "technical-docs/your-resume.md", "technical-docs/job-description.md",
+               "for-contributors/README.md",
+               "for-contributors/architecture.md", "for-contributors/conformance-checker.md",
+               "for-contributors/design-decisions.md", "for-contributors/contributing.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interviewkit/SKILL.md"
 

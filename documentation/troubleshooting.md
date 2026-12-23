@@ -10,13 +10,13 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 ## The tool cannot fetch pages
 
 - **Cause.** The tool has no way to read a URL.
-- **What the skill does.** It tries a search that returns real page text, then a helper that can fetch, then asks you to paste the page. It never writes from a URL's name. See [what you can hand the skill](inputs-and-hosts.md).
+- **What the skill does.** It tries a search that returns real page text, then a helper that can fetch, then asks you to paste the page. It never writes from a URL's name. See [what you can hand the skill](technical-docs/inputs-and-hosts.md).
 - **Fix.** Paste the page text when it asks.
 
 ## The tool cannot write files
 
 - **What you will see.** The guide appears in the reply, and the manifest is printed in full at the end of every batch.
-- **Fix.** You can try saving each manifest yourself, since the skill only prints it. To resume, paste it back and say `continue`. Without it, a resume starts the plan over. See [the manifest](manifest.md).
+- **Fix.** You can try saving each manifest yourself, since the skill only prints it. To resume, paste it back and say `continue`. Without it, a resume starts the plan over. See [the manifest](technical-docs/manifest.md).
 
 ## Reference files are not being read
 
@@ -32,16 +32,16 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 ## A batch produced nothing
 
 - **Cause.** There are two. The first batch, batch 0, only plans and writes no entries by design: it proposes the batches and waits for your approval. Or every source in a later batch failed, so that batch writes no entries by design, reports what failed and why, and stops.
-- **Fix.** If it was batch 0, approve the plan and say `continue`. If sources failed, read the failure list, then supply other sources, paste text, or drop the topic. See [what the skill refuses to do](limits-and-safety.md) and [batches and resuming](batches-and-resuming.md).
+- **Fix.** If it was batch 0, approve the plan and say `continue`. If sources failed, read the failure list, then supply other sources, paste text, or drop the topic. See [what the skill refuses to do](technical-docs/limits-and-safety.md) and [batches and resuming](technical-docs/batches-and-resuming.md).
 
 ## A fresh session has lost the run
 
 - **Cause.** A new session does not remember the old one. The manifest is the skill's memory.
-- **Fix.** Give the new session both the guide and its manifest, which is saved beside the guide, then say `continue`. If your tool cannot keep files, paste in the manifest the skill printed. See [batches and resuming](batches-and-resuming.md).
+- **Fix.** Give the new session both the guide and its manifest, which is saved beside the guide, then say `continue`. If your tool cannot keep files, paste in the manifest the skill printed. See [batches and resuming](technical-docs/batches-and-resuming.md).
 
 ## The guide used a term before teaching it
 
-- **Cause.** Using a term before its teaching entry is a defect under the fourth of [the seven rules](the-seven-rules.md).
+- **Cause.** Using a term before its teaching entry is a defect under the fourth of [the seven rules](technical-docs/the-seven-rules.md).
 - **Fix.** You can try naming the term and the entry that uses it, and asking the skill to teach it first. The skill's files do not spell out this exact request, so treat it as a suggestion.
 
 ## The tool never asked for role or stack
@@ -51,4 +51,4 @@ Each entry gives a symptom, the likely cause and what to do. Where the skill's o
 
 ## Still stuck
 
-Check [the output format](output-format.md) for what an entry should look like, and compare.
+Check [the output format](technical-docs/output-format.md) for what an entry should look like, and compare.

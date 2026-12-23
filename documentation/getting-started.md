@@ -1,6 +1,6 @@
 # Getting started
 
-This page is an illustration, not a transcript. It walks through one run of the `interviewkit` skill from install to the second batch, so you can learn the rhythm: ask, plan, stop, build a batch, stop, `continue`. The loop of batches and stops is what the skill really does. The conversation is composed for this page, and no recorded run matches it. The question step in particular was never observed. The only output from a real run is [the Kafka consumer groups example](examples/kafka-consumer-groups.md). It is real, but it is batch 1 of a planned 2. The skill always stops after each batch to wait for you, and that run stopped there, so you see only the first. That run was also limited in other ways: it could not ask questions, so it asked nothing and recorded its role and seniority as `assumed`, and its approval of the batch 0 plan was assumed rather than given. This walkthrough shows both batches and asks the question, so it differs from the example at the start and again where it carries on past the example's stop. Neither is wrong.
+This page is an illustration, not a transcript. It walks through one run of the `interviewkit` skill from install to the second batch, so you can learn the rhythm: ask, plan, stop, build a batch, stop, `continue`. The loop of batches and stops is what the skill really does. The conversation is composed for this page, and no recorded run matches it. The question step in particular was never observed. The only output from a real run is [the Kafka consumer groups example](sample-output/kafka-consumer-groups.md). It is real, but it is batch 1 of a planned 2. The skill always stops after each batch to wait for you, and that run stopped there, so you see only the first. That run was also limited in other ways: it could not ask questions, so it asked nothing and recorded its role and seniority as `assumed`, and its approval of the batch 0 plan was assumed rather than given. This walkthrough shows both batches and asks the question, so it differs from the example at the start and again where it carries on past the example's stop. Neither is wrong.
 
 The subject is the same as in the example, Kafka consumer groups, so you can read the two side by side. Every other page in this documentation assumes the rhythm you see here.
 
@@ -41,15 +41,15 @@ The skill first states the mode it chose in one line, for example "Mode: build a
 
 Because you gave no sources, it searches and proposes a list drawn only from results it saw in this run, with the sources grouped into batches. For this subject, the plan might group the sources into two batches. The example's manifest plans a first batch on foundations and rebalancing and a second on the newer rebalance protocol, offsets and delivery. Take that as a shape, not a count. It also creates the manifest, with the planned batches listed.
 
-Then it stops and waits. Nothing further happens until you approve. You can reply `continue`, or ask for changes to the plan. See [batches and resuming](batches-and-resuming.md) for why it stops and how large a batch is.
+Then it stops and waits. Nothing further happens until you approve. You can reply `continue`, or ask for changes to the plan. See [batches and resuming](technical-docs/batches-and-resuming.md) for why it stops and how large a batch is.
 
 ## Step 5: Batch 1 builds the first entries
 
 You reply `continue`. Batch 1 resumes from the manifest, fetches its pages and reads them, drafts entries, teaches the terms the entries rely on, puts the entries in order so each term is taught before it is used, checks its own work, writes the entries into the guide, and updates the manifest.
 
-If a page fails to load, or a claim cannot be sourced, the batch does not fill the gap from memory. It reports the problem instead. See [limits and safety](limits-and-safety.md).
+If a page fails to load, or a claim cannot be sourced, the batch does not fill the gap from memory. It reports the problem instead. See [limits and safety](technical-docs/limits-and-safety.md).
 
-The result in the real example is ten entries, from "What are a Kafka topic and a partition?" to the new consumer rebalance protocol. Open [the example](examples/kafka-consumer-groups.md) to see what an entry looks like, or read [output format](output-format.md) for how an entry is built.
+The result in the real example is ten entries, from "What are a Kafka topic and a partition?" to the new consumer rebalance protocol. Open [the example](sample-output/kafka-consumer-groups.md) to see what an entry looks like, or read [output format](technical-docs/output-format.md) for how an entry is built.
 
 ## Step 6: The stop, and `continue`
 
@@ -70,11 +70,11 @@ Batch 2 reads the manifest, not the whole guide, finds where batch 1 stopped, an
 Two files come out of a run, saved side by side:
 
 - The guide, for example `kafka-consumer-groups.md`. This is the study document, and each batch adds entries to it.
-- Its manifest, `kafka-consumer-groups.manifest.md`. This is the skill's memory of what is done and where to resume. See [the manifest](manifest.md) for what it holds, and the [shipped example manifest](examples/kafka-consumer-groups.manifest.md).
+- Its manifest, `kafka-consumer-groups.manifest.md`. This is the skill's memory of what is done and where to resume. See [the manifest](technical-docs/manifest.md) for what it holds, and the [shipped example manifest](sample-output/kafka-consumer-groups.manifest.md).
 
-The manifest's Run header has an `output path` field, which records where the guide is written. If your host cannot write files, the skill emits the manifest in its reply at the end of each batch, and you paste it back to resume. See [the manifest](manifest.md). Keep both files together. To pick a run up in a fresh session, give the skill both and say `continue`.
+The manifest's Run header has an `output path` field, which records where the guide is written. If your host cannot write files, the skill emits the manifest in its reply at the end of each batch, and you paste it back to resume. See [the manifest](technical-docs/manifest.md). Keep both files together. To pick a run up in a fresh session, give the skill both and say `continue`.
 
 ## Where to go next
 
-- To build from your own sources, or watch a whole build in detail, read [building a guide](building-a-guide.md).
+- To build from your own sources, or watch a whole build in detail, read [building a guide](technical-docs/building-a-guide.md).
 - To copy a prompt for your situation, use [the prompt book](prompts.md).

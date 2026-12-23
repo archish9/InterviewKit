@@ -10,7 +10,7 @@ On Claude Code you can also type `/interviewkit` before your request, and in the
 
 Every run that builds or rewrites a guide begins with batch 0. Batch 0 only plans. It writes no entries and spends no research. It then stops and waits for you to approve the plan.
 
-This is the skill working as designed, not the skill failing. Reply with `continue` (or ask for changes to the plan) to go on. See [batches and resuming](batches-and-resuming.md) for why it stops and what each later batch does.
+This is the skill working as designed, not the skill failing. Reply with `continue` (or ask for changes to the plan) to go on. See [batches and resuming](technical-docs/batches-and-resuming.md) for why it stops and what each later batch does.
 
 One more thing applies to most prompts below. The skill needs your role, seniority and stack. If your prompt leaves any of them out, it asks for the missing ones in one message before it plans. It does not guess.
 
@@ -23,7 +23,7 @@ Prepare me for an interview using these pages as sources:
 <URL 3>
 ```
 
-- What it triggers: a new guide built from your sources. It fetches every URL you give it, a batch at a time as the run goes on. See [building a guide](building-a-guide.md).
+- What it triggers: a new guide built from your sources. It fetches every URL you give it, a batch at a time as the run goes on. See [building a guide](technical-docs/building-a-guide.md).
 - What comes back first: because no role, seniority or stack is given, one message asking for them. After you answer, a batch 0 plan that groups your URLs into batches and proposes an order, then a stop for your approval.
 
 ## URLs plus role
@@ -47,7 +47,7 @@ find them.
 ```
 
 - What it triggers: a new guide where batch 0 finds the sources. A subject alone is enough to start. If the host cannot search the web, it asks you for sources instead of proposing any.
-- What comes back first: a proposed source list, drawn only from search results it saw in that run, with a line on why each earns a place and how they are grouped. Then a stop for your approval before any research is spent. If your prompt leaves out any of role, seniority or stack, the first reply is a question asking for the missing ones, before the proposal. A finished example is in [the Kafka consumer groups guide](examples/kafka-consumer-groups.md).
+- What comes back first: a proposed source list, drawn only from search results it saw in that run, with a line on why each earns a place and how they are grouped. Then a stop for your approval before any research is spent. If your prompt leaves out any of role, seniority or stack, the first reply is a question asking for the missing ones, before the proposal. A finished example is in [the Kafka consumer groups guide](sample-output/kafka-consumer-groups.md).
 
 ## Rewrite to a new file
 
@@ -57,7 +57,7 @@ Rewrite my interview prep document so I can learn from it. The file is
 original alone.
 ```
 
-- What it triggers: rewrite mode. This is also the default, so the skill behaves this way even if you do not say so. The result is saved beside the original as `<name>.rewritten.md`. See [rewriting a document](rewriting-a-document.md).
+- What it triggers: rewrite mode. This is also the default, so the skill behaves this way even if you do not say so. The result is saved beside the original as `<name>.rewritten.md`. See [rewriting a document](technical-docs/rewriting-a-document.md).
 - What comes back first: this prompt names no role, seniority or stack, so the first reply is a question asking for the missing ones, in one message. After you answer, the mode in one line, then a batch 0 plan that groups your document's sections, then a stop for your approval. Your original is not touched.
 
 ## Rewrite in place
@@ -92,7 +92,7 @@ Prep me for a senior backend engineer interview. My resume is at
 personal half from my resume.
 ```
 
-- What it triggers: a new guide plus the personal half, called Part A, built from your resume. See [your resume](your-resume.md). Anything your resume does not state becomes an `*add: …*` placeholder for you to fill, not an invented fact. If the skill cannot read the resume in full, it asks you to paste the text.
+- What it triggers: a new guide plus the personal half, called Part A, built from your resume. See [your resume](technical-docs/your-resume.md). Anything your resume does not state becomes an `*add: …*` placeholder for you to fill, not an invented fact. If the skill cannot read the resume in full, it asks you to paste the text.
 - What comes back first: this prompt names no stack, so the first reply is a question asking for it, in one message. After you answer, the mode in one line, then the batch 0 plan, then a stop for your approval. The prompt gives no sources and no subject, so batch 0 searches for sources and proposes a list. If you give no resume at all, there is no Part A, and the skill does not make up a background.
 
 ## Resume plus a job description
@@ -103,7 +103,7 @@ guide. Resume: <path to your resume>. Job description: <path to the
 job description, or paste it below>.
 ```
 
-- What it triggers: a new guide with the personal half and a table that sets each requirement against your resume evidence, rated strong, partial, weak or gap. See [job description](job-description.md) and [your resume](your-resume.md).
+- What it triggers: a new guide with the personal half and a table that sets each requirement against your resume evidence, rated strong, partial, weak or gap. See [job description](technical-docs/job-description.md) and [your resume](technical-docs/your-resume.md).
 - What comes back first: this prompt names no role, seniority or stack, so the first reply is a question asking for the missing ones, in one message. After you answer, the mode in one line, then the batch 0 plan, then a stop for your approval. The table is not part of that first reply.
 
 ## A job description with no resume
@@ -113,8 +113,8 @@ Map this job description to my experience and prep me for the interview:
 <path to the job description, or paste it here>
 ```
 
-- What it triggers: the requirement table without a resume to check it against. See [job description](job-description.md).
-- What comes back first: like every run, a question asking for any missing role, seniority or stack (this prompt gives none), then the mode in one line, then the batch 0 plan, then a stop for your approval. The table is not in that first reply. When it does arrive, the requirements are listed with every row marked unrated, awaiting your resume. No gaps are recorded and no bridge lines are written, because the skill cannot know what you lack without a resume. It asks you for the resume. To supply one, see [your resume](your-resume.md).
+- What it triggers: the requirement table without a resume to check it against. See [job description](technical-docs/job-description.md).
+- What comes back first: like every run, a question asking for any missing role, seniority or stack (this prompt gives none), then the mode in one line, then the batch 0 plan, then a stop for your approval. The table is not in that first reply. When it does arrive, the requirements are listed with every row marked unrated, awaiting your resume. No gaps are recorded and no bridge lines are written, because the skill cannot know what you lack without a resume. It asks you for the resume. To supply one, see [your resume](technical-docs/your-resume.md).
 
 ## Resuming a run
 
@@ -122,7 +122,7 @@ Map this job description to my experience and prep me for the interview:
 continue
 ```
 
-- What it triggers: the next batch. The skill reads its manifest, not the whole guide, and picks up where it stopped. See [the manifest](manifest.md). Use this word both to approve batch 0 and to move on after each later batch. It only works in the conversation where the run started. In a fresh conversation, `continue` alone does not match what the skill is for and starts nothing.
+- What it triggers: the next batch. The skill reads its manifest, not the whole guide, and picks up where it stopped. See [the manifest](technical-docs/manifest.md). Use this word both to approve batch 0 and to move on after each later batch. It only works in the conversation where the run started. In a fresh conversation, `continue` alone does not match what the skill is for and starts nothing.
 - What comes back first: the next batch's research and entries, then another stop with a report and a new resume line.
 
 In a new conversation, use this longer prompt, which names both the guide and its manifest:
@@ -131,8 +131,8 @@ In a new conversation, use this longer prompt, which names both the guide and it
 Continue my interview prep run. The guide is at <path to the guide> and its manifest is at <path to the manifest>.
 ```
 
-If your host cannot keep files, the skill prints the manifest at the end of every batch. Paste it back with your request, because without it the plan starts over. See [batches and resuming](batches-and-resuming.md) and [inputs and hosts](inputs-and-hosts.md).
+If your host cannot keep files, the skill prints the manifest at the end of every batch. Paste it back with your request, because without it the plan starts over. See [batches and resuming](technical-docs/batches-and-resuming.md) and [inputs and hosts](technical-docs/inputs-and-hosts.md).
 
 ## If a prompt does not seem to start the skill
 
-Check that it is installed ([installation](installation.md)), and that your wording is about interview prep. If a run stops and you are unsure why, see [troubleshooting](troubleshooting.md). What the skill will and will not do is on [limits and safety](limits-and-safety.md).
+Check that it is installed ([installation](installation.md)), and that your wording is about interview prep. If a run stops and you are unsure why, see [troubleshooting](troubleshooting.md). What the skill will and will not do is on [limits and safety](technical-docs/limits-and-safety.md).

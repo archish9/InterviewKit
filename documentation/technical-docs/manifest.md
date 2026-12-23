@@ -6,7 +6,7 @@ The manifest is a small file that records what the `interviewkit` skill has done
 
 There is one manifest per guide. It is named `<guide-name>.manifest.md` and saved next to the guide. If the guide is `kafka-consumer-groups.md`, the manifest is `kafka-consumer-groups.manifest.md`. Keep it with the guide, and commit it with the guide if you use git. It is state, not scratch.
 
-Batch 0 creates it. Every batch updates it before stopping. You can open it in any text editor, and you can edit it by hand. See the [shipped example](examples/kafka-consumer-groups.manifest.md).
+Batch 0 creates it. Every batch updates it before stopping. You can open it in any text editor, and you can edit it by hand. See the [shipped example](../sample-output/kafka-consumer-groups.manifest.md).
 
 ## The six sections
 
