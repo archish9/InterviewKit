@@ -1,0 +1,10 @@
+{
+  "name": "interviewkit",
+  "version": "1.0.0",
+  "description": "Builds teaching-first interview study guides that a beginner can learn from, from sources, a role, or an existing prep document.",
+  "author": { "name": "Archish Patel" },
+  "homepage": "https://github.com/archish9/InterviewKit",
+  "repository": "https://github.com/archish9/InterviewKit",
+  "license": "MIT",
+  "keywords": ["interview", "interview-prep", "study-guide", "skills"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "interviewkit",
+  "owner": { "name": "Archish Patel" },
+  "plugins": [
+    {
+      "name": "interviewkit",
+      "source": "./",
+      "description": "Builds teaching-first interview study guides that a beginner can learn from, from sources, a role, or an existing prep document."
+    }
+  ]
+}
