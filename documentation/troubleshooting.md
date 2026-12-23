@@ -1,54 +1,127 @@
 # When something goes wrong
 
-Each entry gives a symptom, the likely cause and what to do. Where the skill's own files say what it does, this page repeats it. Where this page suggests something the skill's files do not state, it says "you can try".
+Each entry below starts with what you see, then says why it happens and what to do. Find the one that matches, or skim the headings.
 
-## The skill does not trigger
+A few words used on this page. InterviewKit is a **skill**: a set of written instructions your AI assistant loads when it needs them. Some assistants install it as a **plugin**, a package that installs skills for you. Your **assistant** is the app you chat with, such as Claude Code, Claude.ai, ChatGPT, Codex or Antigravity. InterviewKit works in small **steps**: it writes a few answers, then stops and waits for you to say `continue`. The first step is **the planning step**, which only shows a plan. As it works, it keeps **progress notes**: a second file, saved next to your guide with a name that starts the same way, recording what is done and where to pick up.
 
-- **Cause.** The skill is not installed where your tool looks, only part of the folder was installed, or, on a host that has a switch for the skill, the switch is off. The skill is the whole `interviewkit` folder, `SKILL.md` plus its `references/` folder. `SKILL.md` alone is not enough.
-- **Fix.** Check the install steps on the page for your assistant: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md) or [Antigravity](antigravity.md). Hosts change their layouts, and each page links to the host's own documentation. Where a host offers it, start the skill by name, as its page describes. Where there is a switch for the skill, check it is on. You can try asking for interview prep in plain words, since the skill's description is what matches your request. The install notes say a matching request can trigger the skill on every host they list.
+Where this page suggests something InterviewKit's own instructions do not cover, it says "you can try".
 
-## The tool cannot fetch pages
+## InterviewKit does not trigger
 
-- **Cause.** The tool has no way to read a URL.
-- **What the skill does.** It tries a search that returns real page text, then a helper that can fetch, then asks you to paste the page. It never writes from a URL's name. See [what you can hand the skill](technical-docs/inputs-and-hosts.md).
-- **Fix.** Paste the page text when it asks.
+**What you see.** You ask for interview prep and get an ordinary answer. InterviewKit does not start, or "trigger".
 
-## The tool cannot write files
+**Why.** InterviewKit is not added to your assistant, only part of it was added, or it is added but switched off. InterviewKit is a whole folder: a main file called `SKILL.md` plus a `references` folder beside it. The main file on its own is not enough. Your wording can matter too: your assistant decides whether to start InterviewKit by comparing your request with what InterviewKit says it is for.
 
-- **What you will see.** The guide appears in the reply, and the manifest is printed in full at the end of every batch.
-- **Fix.** You can try saving each manifest yourself, since the skill only prints it. To resume, paste it back and say `continue`. Without it, a resume starts the plan over. See [the manifest](technical-docs/manifest.md).
+**What to do.**
+
+1. Follow the install steps again on your assistant's page: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md) or [Antigravity](antigravity.md). Each page links to the assistant's own help pages, which change from time to time.
+2. Where your assistant has an on/off switch for skills or plugins, check that InterviewKit's is on.
+3. Start your message with your assistant's start word, as shown in [the prompt book](prompts.md#how-to-start-interviewkit-in-your-assistant), and mention interview prep or a study guide.
+
+## The slash command does not appear
+
+**What you see.** You type your assistant's start word, or the `/` that should list it, and InterviewKit is not offered. In Claude Code, Claude.ai and Antigravity the start word is a **slash command**, a word that begins with `/`. ChatGPT uses `@interviewkit` and Codex uses `$interviewkit` instead, so the same problem looks slightly different there.
+
+**Why.** Usually InterviewKit was not added in the place your assistant looks, or your assistant has not noticed it yet. On Claude.ai, the list may simply not offer skills by name.
+
+**What to do.** Check the one for your assistant:
+
+- **Claude Code, `/interviewkit:interviewkit`.** Type `/plugin` and open the Installed tab. If InterviewKit is not there, install it again. If it is there but off, turn it on. If you installed it from the terminal while Claude Code was open, type `/reload-plugins` or restart Claude Code. If you copied the folder by hand instead of installing the plugin, look for `/interviewkit`. See [If it does not start in Claude Code](claude-code.md#if-it-does-not-start).
+- **Claude.ai, `/interviewkit`.** If the list does not offer it, send your message anyway, or ask by name: "Use the InterviewKit skill to …". Check that InterviewKit's switch is on in your list of plugins, then start a new chat. See [If it does not start on Claude.ai](claude-web.md#if-it-does-not-start).
+- **ChatGPT, `@interviewkit`.** Check that InterviewKit is under Installed on the Skills page, in the same place (web, desktop or mobile) where you are chatting. If there is no Skills tab at all, your plan, or your company or school account, does not allow skills. Then ask by name: "Use the InterviewKit skill to …". See [If it does not start in ChatGPT](chatgpt-web.md#if-it-does-not-start).
+- **Codex, `$interviewkit`.** Start a new session after installing. Then run `/skills` and look for InterviewKit, and run `/plugins` to check it is installed and turned on. See [If it does not start in Codex](codex.md#if-it-does-not-start).
+- **Antigravity, `/interviewkit`.** Check the folder. Inside your workspace (the folder you opened in Antigravity) there should be `.agents`, then `skills`, then `interviewkit`, holding `SKILL.md` and a `references` folder, with no extra `interviewkit` folder in between. Make sure you opened the workspace you copied it into, then reopen it. See [If it does not start in Antigravity](antigravity.md#if-it-does-not-start).
+
+## The assistant cannot fetch pages
+
+**What you see.** InterviewKit says it cannot open a web address you gave it.
+
+**Why.** Some assistants, or some settings, cannot read web pages.
+
+**What InterviewKit does.** It tries a web search that returns the page's real text, then any helper your assistant has that can fetch pages, and then asks you to paste the page. It never writes from a page's title or address alone. More detail: [what you can hand InterviewKit](technical-docs/inputs-and-hosts.md).
+
+**What to do.** When it asks, open the page in your browser, copy its text and paste it into the chat.
+
+## The assistant cannot write files
+
+**What you see.** The guide appears in the reply instead of as a file, and InterviewKit shows its progress notes in full at the end of every step.
+
+**Why.** Your assistant cannot save files, or cannot keep them between conversations. InterviewKit shows the progress notes so you can keep them yourself.
+
+**What to do.** You can try copying the guide and the progress notes into files of your own after each step, since InterviewKit only shows them. To carry on later, paste the progress notes back and say `continue`. Without them, the run starts its plan over. More detail: [batches and resuming](technical-docs/batches-and-resuming.md).
 
 ## Reference files are not being read
 
-- **What it looks like.** A reply that ignores the entry format, cites no reference, or says it cannot open files.
-- **Cause.** The tool may not load the files in `references/`. The installation notes could not confirm on-demand loading in a live session for one host.
-- **Fix.** Follow the fallback under "If it does not start" on [the Claude.ai page](claude-web.md): paste the seven rules and the entry format section directly into the start of the conversation. That is enough for correct entries, but the skill then lacks the manifest, research, gap-fill, rewrite, resume and job description procedures, so keep each batch small.
+**What you see.** A reply that ignores InterviewKit's answer format, names no sources, or says it cannot open files.
+
+**Why.** InterviewKit keeps most of its detailed instructions in extra files, called reference files, in the `references` folder beside `SKILL.md`. Your assistant is meant to open them when it needs them. Some assistants may not. On Claude.ai this was not tested.
+
+**What to do.** Use the fallback on [the Claude.ai page](claude-web.md#if-it-does-not-start). In short: from the InterviewKit project folder, paste two pieces of text at the start of a new chat, then ask for your guide. They are the section titled "The seven non-negotiable rules" from `SKILL.md`, and the section titled "Entry format" from `references/answer-template.md`. That is enough for answers written the right way. But your assistant then lacks InterviewKit's instructions for keeping progress notes, researching, adding missing basic terms, rewriting, and using your resume or a job description, so ask for a few answers at a time.
 
 ## A source returns 403 or times out
 
-- **What the skill does.** A page can return 403, sit behind a paywall, need a browser to render, or be a dead link. The skill looks for the same material elsewhere, such as an official copy or the documentation it summarises. If it finds one, it reads and cites that, and records both the failed page and the replacement. If not, it leaves the claim out and lists the failure as an open item.
-- **Fix.** Check the open items in the manifest. You can paste the page text or supply another source.
+**What you see.** InterviewKit reports that a page failed. "403" is a web page's "access refused" error; a page can also be behind a paywall, need a full browser to show, time out, or no longer exist.
 
-## A batch produced nothing
+**What InterviewKit does.** It looks for the same material somewhere else, such as an official copy or the documentation the page was summarising. If it finds one, it reads and cites that, and notes both the failed page and the replacement. If not, it leaves the claim out and lists the failure as an open item: something not yet settled, shown in its report at the stop and kept in the progress notes. It never fills the hole from memory.
 
-- **Cause.** There are two. The first batch, batch 0, only plans and writes no entries by design: it proposes the batches and waits for your approval. Or every source in a later batch failed, so that batch writes no entries by design, reports what failed and why, and stops.
-- **Fix.** If it was batch 0, approve the plan and say `continue`. If sources failed, read the failure list, then supply other sources, paste text, or drop the topic. See [what the skill refuses to do](technical-docs/limits-and-safety.md) and [batches and resuming](technical-docs/batches-and-resuming.md).
+**What to do.** Read the open items in the report. You can paste the page's text, or give another source for the same topic.
 
-## A fresh session has lost the run
+## It shows a plan and then stops
 
-- **Cause.** A new session does not remember the old one. The manifest is the skill's memory.
-- **Fix.** Give the new session both the guide and its manifest, which is saved beside the guide, then say `continue`. If your tool cannot keep files, paste in the manifest the skill printed. See [batches and resuming](technical-docs/batches-and-resuming.md).
+**What you see.** A plan, and nothing else happens.
+
+**Why.** That is the planning step, waiting for you. It is how InterviewKit is meant to work: it writes nothing until you approve the plan.
+
+**What to do.** Reply `continue`, or ask for changes to the plan first.
+
+## A step produced nothing
+
+**What you see.** A step ends with no new answers.
+
+**Why.** There are two reasons. Either it was the planning step, which writes no answers by design. Or every source for that step failed, so InterviewKit wrote nothing rather than write from memory, reported what failed and why, and stopped.
+
+**What to do.** If it was the planning step, reply `continue`. If sources failed, read the list of failures, then give other sources, paste the pages' text, or tell it to drop that topic. More detail: [limits and safety](technical-docs/limits-and-safety.md) and [batches and resuming](technical-docs/batches-and-resuming.md).
+
+## A new conversation has lost the run
+
+**What you see.** In a new conversation, `continue` does nothing, or InterviewKit starts planning from scratch.
+
+**Why.** A new conversation does not remember the old one. The progress notes are InterviewKit's memory.
+
+**What to do.** Tell the new conversation where the guide and its progress notes are, or attach both, using the longer prompt in [Resuming a run](prompts.md#resuming-a-run). If your assistant cannot keep files, paste in the progress notes InterviewKit showed you. More detail: [batches and resuming](technical-docs/batches-and-resuming.md).
+
+## It wrote a new file instead of changing mine
+
+**What you see.** You asked for a rewrite, and your original is unchanged while a new file with `.rewritten` in its name appeared next to it.
+
+**Why.** This is a safety rule. InterviewKit never overwrites your file unless your message names that exact file and says to overwrite it. "Rewrite my guide" is not enough.
+
+**What to do.** If you want the original replaced, use the [Rewrite in place](prompts.md#rewrite-in-place) prompt. Even then, InterviewKit saves a copy of your original first.
+
+## The guide says "unverified" or has `*add: …*` notes
+
+**What you see.** Some facts are marked unverified, are missing, or the part about you (the section of questions about your own background) has notes like `*add: …*`.
+
+**Why.** InterviewKit only writes facts it found in a source it read in this run, and never invents numbers or your history. If it cannot check a fact, it leaves it out or marks it unverified. If your resume does not say something, such as how you measured a result, it leaves an `*add: …*` note for you.
+
+**What to do.** Fill in the `*add: …*` notes yourself. For an unverified fact, you can give a source that states it and ask InterviewKit to check it. More detail: [limits and safety](technical-docs/limits-and-safety.md) and [your resume](technical-docs/your-resume.md).
 
 ## The guide used a term before teaching it
 
-- **Cause.** Using a term before its teaching entry is a defect under the fourth of [the seven rules](technical-docs/the-seven-rules.md).
-- **Fix.** You can try naming the term and the entry that uses it, and asking the skill to teach it first. The skill's files do not spell out this exact request, so treat it as a suggestion.
+**What you see.** An answer uses a word, such as a technical term, that the guide has not explained yet.
 
-## The tool never asked for role or stack
+**Why.** It should not happen. InterviewKit's rule is to teach every term in its own short entry (one question with its answer) before any answer uses it. This is the fourth of [the seven rules](technical-docs/the-seven-rules.md).
 
-- **Cause.** The plain one: you already gave all three, so there was nothing to ask. Otherwise, if your tool cannot ask questions, the skill is meant to state each assumption in its report and mark it `assumed` in the manifest's Run header, or stop.
-- **Fix.** Look in the manifest's Run header for `assumed` values. If any are wrong, you can try telling the skill the right role, seniority and stack before the next batch. The skill's files do not describe this correction, so treat it as a suggestion. A tool that could ask but never asked is not following the skill, so you can try restating the three values yourself at the start.
+**What to do.** You can try naming the term and the answer that uses it, and asking InterviewKit to teach the term first. Its instructions do not spell out this exact request, so treat it as a suggestion.
+
+## It never asked for my role or stack
+
+**What you see.** InterviewKit went straight to a plan without asking for your role, seniority (your level, such as junior or senior) or stack (the tools the job uses).
+
+**Why.** Most often, your prompt already gave all three, so there was nothing to ask. Otherwise, your assistant may not be able to ask questions. Then InterviewKit is meant to say each guess in its report and mark it `assumed` in the run settings at the top of the progress notes, or to stop.
+
+**What to do.** Look at the top of the progress notes for `assumed` values. If any are wrong, you can try telling InterviewKit the right role, seniority and stack before the next step. Its instructions do not describe this correction, so treat it as a suggestion. If your assistant could have asked but did not, it is not following InterviewKit's instructions, so you can try stating all three yourself at the start of your prompt.
 
 ## Still stuck
 
-Check [the output format](technical-docs/output-format.md) for what an entry should look like, and compare.
+Compare what you got with [what a finished guide looks like](technical-docs/output-format.md), or open [a real guide InterviewKit made](sample-output/kafka-consumer-groups.md). For your assistant's own checks, see its page: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md) or [Antigravity](antigravity.md).

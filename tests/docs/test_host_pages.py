@@ -176,11 +176,35 @@ def test_untested_hosts_keep_the_caveats():
     assert "the seven non-negotiable rules" in web and "entry format" in web
 
 
+# Beginner pages other than the host pages, held to the same plain-words rule.
+BEGINNER_PAGES = ("prompts.md", "troubleshooting.md")
+
+
 def test_host_pages_teach_before_jargon():
-    for page in HOST_PAGES.values():
+    for page in list(HOST_PAGES.values()) + list(BEGINNER_PAGES):
         t = doc(page)
         found = [j for j in JARGON if re.search(j, t, re.I)]
         assert found == [], (page, found)
+
+
+def test_prompts_page_shows_each_hosts_trigger():
+    # each host has its own table row, naming its trigger and linking its page
+    rows = [l for l in doc("prompts.md").splitlines() if l.startswith("|")]
+    for page, triggers in TRIGGERS.items():
+        mine = [r for r in rows if f"]({page})" in r
+                and not any(f"]({other})" in r for other in TRIGGERS if other != page)]
+        assert len(mine) == 1, (page, mine)
+        assert f"`{triggers[0]}`" in mine[0], (page, triggers[0])
+
+
+def test_troubleshooting_covers_a_missing_slash_command_for_every_host():
+    t = doc("troubleshooting.md")
+    m = re.search(r"^## [^\n]*the slash command does not appear[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M | re.I)
+    assert m, "no 'the slash command does not appear' section"
+    links = [l.split("#")[0] for l in repo_links(m.group(1))]
+    for page, triggers in TRIGGERS.items():
+        assert page in links, page
+        assert f"`{triggers[0]}`" in m.group(1), (page, triggers[0])
 
 
 def test_host_pages_link_cleanly_and_own_no_pinned_numbers():
