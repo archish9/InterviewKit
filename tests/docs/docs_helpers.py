@@ -7,7 +7,7 @@ DOCS = REPO / "documentation"
 SKILL_DIR = REPO / "skills" / "interviewkit"
 
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
-PAGES: tuple = ("installation.md",
+PAGES: tuple = ("claude-code.md", "claude-web.md", "chatgpt-web.md", "codex.md", "antigravity.md",
                "sample-output/kafka-consumer-groups.md", "sample-output/kafka-consumer-groups.manifest.md",
                "troubleshooting.md", "prompts.md", "getting-started.md", "README.md",
                "technical-docs/README.md",
@@ -21,6 +21,11 @@ PAGES: tuple = ("installation.md",
                "for-contributors/design-decisions.md", "for-contributors/contributing.md")
 
 RECOMMENDED_CLAUDE_CODE_PATH = "~/.claude/skills/interviewkit/SKILL.md"
+
+# One beginner page per host, keyed by the `## ` headings of references/install.md
+# (as returned by hosts(), which strips the parenthesised date).
+HOST_PAGES = {"Claude Code": "claude-code.md", "Claude.ai": "claude-web.md",
+              "ChatGPT": "chatgpt-web.md", "Codex": "codex.md", "Antigravity": "antigravity.md"}
 
 
 def read(path) -> str:

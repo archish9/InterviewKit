@@ -74,40 +74,6 @@ def test_seven_rules_page_quotes_every_rule_verbatim():
     assert missing == []
 
 
-def _install_md():
-    return read(SKILL_DIR / "references" / "install.md")
-
-
-def test_install_paths_agree_in_both_directions():
-    runtime = install_paths(_install_md())
-    human = install_paths(doc("installation.md"))
-    assert runtime - human == set()
-    assert human - runtime == set()
-
-
-def test_the_same_hosts_are_named_in_both():
-    assert set(hosts(_install_md())) == set(hosts(doc("installation.md")))
-
-
-def test_installation_page_carries_the_verification_caveats():
-    t = doc("installation.md").lower()
-    assert "not tested in a live claude.ai session" in t
-    assert "differs by product" in t
-
-
-def test_installation_page_says_the_unit_is_the_whole_folder():
-    t = doc("installation.md").lower().replace("`", "")
-    assert "the whole" in t and "folder" in t
-    assert "never skill.md alone" in t
-
-
-def test_installation_page_links_the_licence_and_recommends_a_claude_code_path():
-    from docs_helpers import RECOMMENDED_CLAUDE_CODE_PATH
-    page = doc("installation.md")
-    assert RECOMMENDED_CLAUDE_CODE_PATH in page
-    assert "../LICENSE" in repo_links(page)
-
-
 def test_the_shipped_example_passes_the_conformance_checker():
     checker = REPO / "tests" / "conformance" / "check_doc.py"
     guide = DOCS / "sample-output" / "kafka-consumer-groups.md"
@@ -434,7 +400,7 @@ def test_contributing_page_lists_the_real_host_tool_ban_list():
 
 def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
     t = doc("for-contributors/contributing.md")
-    assert "references/install.md" in t and "installation.md" in t
+    assert "references/install.md" in t and "host page" in t.lower()
     low = t.lower()
     assert "both directions" in low
     assert "conftest.py" in t
@@ -491,9 +457,11 @@ def test_readme_quick_start_prompt_is_one_the_skill_description_triggers_on():
     assert any(len(b) >= 20 and b in description for b in blocks), blocks
 
 
-def test_readme_claude_code_path_matches_the_installation_page():
-    assert RECOMMENDED_CLAUDE_CODE_PATH in read(REPO / "README.md")
-    assert RECOMMENDED_CLAUDE_CODE_PATH in doc("installation.md")
+def test_readme_claude_code_path_matches_the_claude_code_page():
+    page_paths = install_paths(doc("claude-code.md"))
+    assert RECOMMENDED_CLAUDE_CODE_PATH in page_paths
+    readme_paths = {p for p in install_paths(read(REPO / "README.md")) if ".claude/skills" in p}
+    assert readme_paths <= page_paths, readme_paths - page_paths
 
 
 def test_readme_states_seven_distinct_rules():

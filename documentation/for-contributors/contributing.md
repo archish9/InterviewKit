@@ -16,15 +16,15 @@ There is no continuous integration in this repository. Nothing runs these tests 
 
 ## What the documentation tests check
 
-The documentation tests are in `tests/docs/test_documentation_consistency.py`, with shared helpers in `tests/docs/docs_helpers.py`. Together they are the drift test: they fail when a page and the skill stop agreeing. Here is what each kind of failure means and what to do.
+The documentation tests are in `tests/docs/test_documentation_consistency.py` and `tests/docs/test_host_pages.py`, with shared helpers in `tests/docs/docs_helpers.py`. Together they are the drift test: they fail when a page and the skill stop agreeing. Here is what each kind of failure means and what to do.
 
 | If this fails | It means | Do this |
 | --- | --- | --- |
 | The licence test | `LICENSE` lost its holder, year or warranty text. | Restore the text. |
 | A page is missing, or the list does not match the files on disk | A page was added, removed or renamed without the list `PAGES` in `docs_helpers.py`. | Add the page to the end of `PAGES`, or remove the entry. Only append. |
 | The seven-rules page does not quote a rule | A rule in `SKILL.md` was edited and the quote on [the seven rules page](../technical-docs/the-seven-rules.md) was not. | Copy the rule over word for word, keeping the order. |
-| The install paths or host names disagree | `references/install.md` and [installation.md](../installation.md) name different paths or hosts. | See "Adding a host" below. |
-| The installation page lost a caveat | A required warning about verification or about the whole folder was removed. | Put the caveat back. |
+| The install paths, install commands or host names disagree | `references/install.md` and a host page (such as [claude-code.md](../claude-code.md)) name different paths, commands or hosts. | See "Adding a host" below. |
+| A host page lost a section, a trigger, a caveat or its dated source | A required part of the page was removed, or a beginner page used a term it never explains. | The message names the page and the missing part. Put it back. |
 | The shipped example fails the checker, or its pinned body changed | The example guide was edited or the checker's rules moved. | Replace the example only by a deliberate new run, and update its pinned hash with it. |
 | A page owns a number it should not | A number belongs to one page and another page repeated it. | Link to the owning page instead of repeating the number. |
 | A link does not resolve | A page links to a file that does not exist. | Fix the path. Links are checked relative to the page. |
@@ -64,18 +64,19 @@ The skill runs on several hosts, and each names its tools differently. So `SKILL
 
 If you need to say something the list blocks, describe the action instead. Say "fetch a page" and not the name of a tool. The last two strings keep the checker and the test suite out of the router, which also must not point at a `tests/` path or a path that leaves its own folder. The skill must work with nothing but its own folder. [Architecture](architecture.md) explains why.
 
-## Adding a host to the installation page
+## Adding a host
 
-Where to install the skill is written twice: once for the skill, in `skills/interviewkit/references/install.md`, and once for readers, in [installation.md](../installation.md). Two tests keep them level, and both directions must pass. Every install path in one file must appear in the other, and the two files must have the same list of hosts.
+Where to install the skill is written twice: once for the skill, in `skills/interviewkit/references/install.md`, and once for readers, on that host's own page in `documentation/`, such as [claude-code.md](../claude-code.md). The tests in `tests/docs/test_host_pages.py` keep them level, and both directions must pass. Every install path, and every install command (a `marketplace add`, `plugin install` or `plugin add` line, or a `.zip` file name), in a host's section of `install.md` must appear on its host page, and every one on the host page must appear in that section. `install.md` must also name exactly the hosts in `HOST_PAGES`, plus "Any other host".
 
 To add a host:
 
-1. Read the host's own documentation, and note the page's URL and the date you read it.
-2. In `references/install.md`, add a section with a second-level heading, `## Host name`, with the verification date in parentheses after the name, as `(verified YYYY-MM-DD)`. Under it, give the source URL and each install path, the way the existing sections do. Put each path in code quotes.
-3. In `installation.md`, add a section with the same host name as a second-level heading, without the parenthesised date. Give the source URL, the date you read it, which path you recommend, and how to start the skill. Put each path in code quotes, spelled the same as in `install.md`.
-4. Keep "Any other host" as the last section in both files.
-5. Run the suite.
+1. Read the host's own documentation, and note the page's URL and the date you read it. If you can, try the install for real, and note what you saw.
+2. In `references/install.md`, add a section with a second-level heading, `## Host name`, with the date in parentheses after the name, as `(tested YYYY-MM-DD)` if you tried it, or `(from the host's docs, read YYYY-MM-DD, not tested)` if you did not. Under it, give the source URL, each install path or command, and how to start the skill. Put each path and command in code quotes.
+3. Write the host page, `documentation/<host>.md`, for someone who has never heard of InterviewKit. Copy the shape of an existing host page: who can use it, what you need, install, start it, example prompts, what happens first, if it does not start, other ways to install, and a dated source line at the foot. Put each path and command in code quotes, spelled the same as in `install.md`.
+4. Add the page to `HOST_PAGES` and `PAGES` in `tests/docs/docs_helpers.py`, and to the trigger and source tables at the top of `tests/docs/test_host_pages.py`. Link the page from the README.
+5. Keep "Any other host" as the last section of `install.md`.
+6. Run the suite.
 
-The path check looks at code-quoted text that contains `skills` and either starts with a dot or has at least two slashes. Any code-quoted text of that shape in one file must also be in the other. A path in one file but not the other fails one direction, and the host list fails if the headings differ after the trailing parenthesis is removed. Do not put a path that fits that shape in code quotes unless you mean it as an install path.
+The path check looks at code-quoted text that contains `skills` and either starts with a dot or has at least two slashes. Any code-quoted text of that shape in one file must also be in the other. Do not put a path that fits that shape in code quotes unless you mean it as an install path. The command check also reads the lines inside code blocks.
 
 If you could not confirm something, say so on both pages in the same way, and keep the warning the tests look for.

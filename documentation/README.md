@@ -5,7 +5,7 @@ Every page about the `interviewkit` skill is listed here, with the question it a
 ## Start here
 
 - [Getting started](getting-started.md): what does one run look like, from install to the second batch?
-- [Installation](installation.md): where do I put the skill on my tool, and how do I start it?
+- [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md), [Antigravity](antigravity.md): how do I install InterviewKit on my assistant, and how do I start it?
 - [Prompts](prompts.md): what can I paste to start a run?
 
 ## Use the skill
@@ -44,7 +44,7 @@ Every page about the `interviewkit` skill is listed here, with the question it a
 
 ## Reading order for a first-time user
 
-1. [Installation](installation.md), to get the skill running.
+1. The page for your assistant ([Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md) or [Antigravity](antigravity.md)), to get the skill running.
 2. [Getting started](getting-started.md), to see the rhythm of a run.
 3. [The seven rules](technical-docs/the-seven-rules.md), to know what to expect.
 4. [Building a guide](technical-docs/building-a-guide.md) or [rewriting a document](technical-docs/rewriting-a-document.md), whichever fits you.

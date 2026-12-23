@@ -4,7 +4,7 @@ These are prompts you can copy, change and paste to start a run. Each one is wri
 
 Replace anything in angle brackets with your own details. The roles below are examples only.
 
-On Claude Code you can also type `/interviewkit` before your request, and in the Antigravity App the same. In Codex, type `$interviewkit` instead. See [installation](installation.md) for each host. Asking in plain words works on every host.
+You can also start your request with the assistant's own word for InterviewKit: `/interviewkit:interviewkit` in Claude Code (installed as a plugin), `/interviewkit` on Claude.ai and in Antigravity, `@interviewkit` in ChatGPT, and `$interviewkit` in Codex. Each assistant's page explains its own: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md), [Antigravity](antigravity.md).
 
 ## Before you start: the stop after batch 0
 
@@ -135,4 +135,4 @@ If your host cannot keep files, the skill prints the manifest at the end of ever
 
 ## If a prompt does not seem to start the skill
 
-Check that it is installed ([installation](installation.md)), and that your wording is about interview prep. If a run stops and you are unsure why, see [troubleshooting](troubleshooting.md). What the skill will and will not do is on [limits and safety](technical-docs/limits-and-safety.md).
+Check that it is installed (see the page for your assistant: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md), [Antigravity](antigravity.md)), and that your wording is about interview prep. If a run stops and you are unsure why, see [troubleshooting](troubleshooting.md). What the skill will and will not do is on [limits and safety](technical-docs/limits-and-safety.md).

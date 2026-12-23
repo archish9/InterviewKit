@@ -6,7 +6,7 @@ The subject is the same as in the example, Kafka consumer groups, so you can rea
 
 ## Step 1: Install the skill on one host
 
-Copy the whole `interviewkit` folder, with its `references/` folder, to where your host looks for skills. On Claude Code, for example, that is `~/.claude/skills/interviewkit/`. Every other host has its own location, and [installation](installation.md) lists them all. Install the folder, never `SKILL.md` alone.
+Copy the whole `interviewkit` folder, with its `references/` folder, to where your host looks for skills. On Claude Code, for example, that is `~/.claude/skills/interviewkit/`. Each assistant has its own page with the steps: [Claude Code](claude-code.md), [Claude.ai](claude-web.md), [ChatGPT](chatgpt-web.md), [Codex](codex.md) and [Antigravity](antigravity.md). Install the folder, never `SKILL.md` alone.
 
 ## Step 2: Send the first prompt
 

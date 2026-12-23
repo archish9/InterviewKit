@@ -31,7 +31,7 @@ mkdir -p ~/.claude/skills
 cp -r skills/interviewkit ~/.claude/skills/
 ```
 
-Then type `/interviewkit`, or just ask for interview prep. If it does not appear, [troubleshooting](documentation/troubleshooting.md) covers it. For Claude.ai, Codex and other hosts, see [installation](documentation/installation.md).
+Then type `/interviewkit`, or just ask for interview prep. If it does not appear, [troubleshooting](documentation/troubleshooting.md) covers it. The [Claude Code page](documentation/claude-code.md) shows the plugin install instead. For other assistants, see the page for yours: [Claude.ai](documentation/claude-web.md), [ChatGPT](documentation/chatgpt-web.md), [Codex](documentation/codex.md) or [Antigravity](documentation/antigravity.md).
 
 ## Try it
 
@@ -47,7 +47,8 @@ The skill first asks, in one message, for whatever of role, seniority and stack 
 
 | Group | Pages |
 | --- | --- |
-| Start here | [Getting started](documentation/getting-started.md), [installation](documentation/installation.md), [prompts you can copy](documentation/prompts.md) |
+| Start here | [Getting started](documentation/getting-started.md), [prompts you can copy](documentation/prompts.md) |
+| Install on your assistant | [Claude Code](documentation/claude-code.md), [Claude.ai](documentation/claude-web.md), [ChatGPT](documentation/chatgpt-web.md), [Codex](documentation/codex.md), [Antigravity](documentation/antigravity.md) |
 | Use the skill | [Building a guide](documentation/technical-docs/building-a-guide.md), [rewriting a document](documentation/technical-docs/rewriting-a-document.md), [your resume](documentation/technical-docs/your-resume.md), [a job description](documentation/technical-docs/job-description.md), [inputs and hosts](documentation/technical-docs/inputs-and-hosts.md) |
 | Understand the output | [The seven rules](documentation/technical-docs/the-seven-rules.md), [output format](documentation/technical-docs/output-format.md), [batches and resuming](documentation/technical-docs/batches-and-resuming.md), [the manifest](documentation/technical-docs/manifest.md), [limits and safety](documentation/technical-docs/limits-and-safety.md), [troubleshooting](documentation/troubleshooting.md) |
 | Real output | [Kafka consumer groups guide](documentation/sample-output/kafka-consumer-groups.md), [its manifest](documentation/sample-output/kafka-consumer-groups.manifest.md) |

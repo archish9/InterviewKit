@@ -21,7 +21,7 @@ Each detail has one home, and the other files point to it instead of repeating i
 | `references/jd-mapping.md` | Mapping job description requirements to resume evidence, with honest gaps and bridge lines. |
 | `references/install.md` | Where to put the skill on each host and how to start it. |
 
-[Installing the skill](../installation.md) explains the last one from the reader's side.
+The five host pages explain the last one from the reader's side: [Claude Code](../claude-code.md), [Claude.ai](../claude-web.md), [ChatGPT](../chatgpt-web.md), [Codex](../codex.md) and [Antigravity](../antigravity.md).
 
 ## Markdown only
 
