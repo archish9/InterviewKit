@@ -16,11 +16,20 @@ There is no continuous integration in this repository. Nothing runs these tests 
 
 ## Releasing a change
 
-When anything under `skills/interviewkit/` changes, raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. Claude Code and Codex both keep plugins by version, so without a new version, people who already installed it may not get your change. The test `test_versions_agree` fails if the two versions differ. Then rebuild the upload zips:
+Claude Code and Codex keep each installed plugin by its version number. If you change the skill but keep the old number, people who already installed InterviewKit as a plugin may never get your change. So every change to the skill ships with a new version.
+
+When anything under `skills/interviewkit/` changes:
+
+1. Raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, to the same new number (for example from `1.0.0` to `1.0.1`). The test `test_versions_agree` fails if the two differ.
+2. Run the tests. `test_skill_changes_come_with_a_new_plugin_version` fails, because the skill no longer matches the fingerprint recorded for any version. Its message prints the new fingerprint.
+3. Add one line for the new version to `tests/plugin/skill_releases.json`, with that fingerprint. Leave the older lines as they are: the file is the record of what each version shipped.
+4. Run the tests again, then rebuild the upload zips, so Claude web and ChatGPT users get the new skill too:
 
 ```
 python3 scripts/build_zips.py
 ```
+
+The fingerprint covers every file in `skills/interviewkit/`, so a change to a reference file counts as a change to the skill. A change to the documentation, the tests or the scripts does not need a new version.
 
 ## What the documentation tests check
 
@@ -29,6 +38,7 @@ The documentation tests are in `tests/docs/test_documentation_consistency.py` an
 | If this fails | It means | Do this |
 | --- | --- | --- |
 | The licence test | `LICENSE` lost its holder, year or warranty text. | Restore the text. |
+| `test_skill_changes_come_with_a_new_plugin_version` (in `tests/plugin/`) | The skill changed but the plugin version did not. | Follow "Releasing a change" above. |
 | A page is missing, or the list does not match the files on disk | A page was added, removed or renamed without the list `PAGES` in `docs_helpers.py`. | Add the page to the end of `PAGES`, or remove the entry. Only append. |
 | The seven-rules page does not quote a rule | A rule in `SKILL.md` was edited and the quote on [the seven rules page](../technical-docs/the-seven-rules.md) was not. | Copy the rule over word for word, keeping the order. |
 | The install paths, install commands or host names disagree | `references/install.md` and a host page (such as [claude-code.md](../claude-code.md)) name different paths, commands or hosts. | See "Adding a host" below. |

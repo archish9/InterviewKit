@@ -74,7 +74,7 @@ The checker has no test for the first rule's teaching quality, and none for rewr
 - `.codex-plugin/` holds the Codex plugin file.
 - `.agents/plugins/` holds the Codex marketplace file.
 - `scripts/build_zips.py` builds the two upload zips into `dist/`.
-- `tests/plugin/` holds tests for the plugin files and the zip builder.
+- `tests/plugin/` holds tests for the plugin files and the zip builder. Its `skill_releases.json` records a fingerprint of the skill for each plugin version, so a skill change without a new version fails the tests (see [releasing a change](contributing.md#releasing-a-change)).
 - `tests/conformance/` holds the checker and the tests that pin the skill's format.
 - `tests/docs/` holds tests for these documentation pages.
 - `documentation/` is this documentation.

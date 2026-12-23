@@ -52,11 +52,11 @@ InterviewKit itself is free.
 
    You should see two lines, each the full location of a new file. Both are in a new folder called `dist/` inside the project. The one you need is `dist/interviewkit-claude-plugin.zip`. The other one is for ChatGPT, and you can ignore it.
 
-3. **Open the upload page.** In Claude, choose Plugins in the sidebar, or go to claude.ai/plugins. If your sidebar shows Customize instead of Plugins, choose Customize, then Plugins.
+3. **Open your plugins page.** Go to [claude.ai/customize/plugins/yours](https://claude.ai/customize/plugins/yours), the page [Anthropic's plugin guide](https://claude.com/docs/plugins/build) sends you to. You can also reach it from the sidebar: choose Plugins, or, if your sidebar shows Customize instead, choose Customize, then Plugins.
 
-4. **Upload the plugin.** Choose Add, then Upload plugin, and pick `interviewkit-claude-plugin.zip` from the `dist/` folder. You should see InterviewKit appear in your list of plugins.
+4. **Upload the plugin.** Choose Add, then Upload plugin, and pick `interviewkit-claude-plugin.zip` from the `dist/` folder. Anthropic's guide says that "the plugin then appears on your own account", so look for InterviewKit on your plugins page.
 
-5. **Check it is on.** Anthropic's plugin guide says to open a chat and ask Claude which skills it has from plugins. Try that, and look for InterviewKit in the answer. This check is from the host's docs, not tested.
+5. **Check that Claude can see it.** In its testing steps for claude.ai, [Anthropic's plugin guide](https://claude.com/docs/plugins/build) says: "Open a chat and ask Claude which skills it has from plugins." Do that, and look for InterviewKit in the answer. Claude's answer is a quick check, not proof: if InterviewKit is missing from it, make sure InterviewKit is still on your plugins page, then see [If it does not start](#if-it-does-not-start). Both steps come from Anthropic's guide, read on 2026-12-23; we have not tried them ourselves.
 
 **Updating.** To get a newer version later, build the zip again with the command in step 2 and upload it again the same way.
 
