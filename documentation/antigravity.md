@@ -15,7 +15,7 @@ InterviewKit itself is free.
 ## What you need before you start
 
 - **Antigravity, installed and signed in.**
-- **A workspace.** That is the folder you open in Antigravity to work in, for example a folder called `interview-prep` in your Documents. Your guide will be saved there.
+- **A workspace.** That is the folder you open in Antigravity to work in, for example a folder called `my-interview-prep` in your Documents. Your guide will be saved there.
 
 ## Install
 
@@ -28,11 +28,12 @@ InterviewKit itself is free.
 2. **Make a skills folder in your workspace.** Inside your workspace, Antigravity looks for skills in a folder called `.agents`, with a folder called `skills` inside it. In a terminal, go to your workspace and create them (the dot at the start of `.agents` is part of the name; it hides the folder in most file browsers):
 
    ```bash
-   cd ~/Documents/interview-prep
+   mkdir -p ~/Documents/my-interview-prep
+   cd ~/Documents/my-interview-prep
    mkdir -p .agents/skills
    ```
 
-   Nothing is printed when this works.
+   Nothing is printed when this works. The first line creates the workspace folder if you do not have one yet. On Windows, use File Explorer instead: create a folder called `.agents` inside your workspace folder, create a folder called `skills` inside that, and copy the `interviewkit` folder into `skills`.
 
 3. **Copy InterviewKit in.** Still in your workspace, copy the `interviewkit` folder from the project you downloaded. Change the first path if your download is somewhere else:
 

@@ -43,7 +43,7 @@ You type these steps inside Claude Code. Each one is a single line. These in-app
    claude
    ```
 
-   You should see Claude Code's message box, waiting for you to type.
+   You should see Claude Code's message box, waiting for you to type. If it asks whether to trust this folder, say yes.
 
 2. Tell Claude Code where InterviewKit lives. A **marketplace** is a list of plugins that someone publishes. InterviewKit's list lives in its GitHub project, `archish9/InterviewKit`, and holds one plugin. Type:
 
@@ -75,7 +75,11 @@ claude plugin install interviewkit@interviewkit
 
 In the 2026-12-23 test we saw "Successfully added marketplace: interviewkit" after the first, and "Successfully installed plugin: interviewkit@interviewkit (scope: user)" after the second. "Scope: user" means it works in every folder you open on this computer. Then start Claude Code with `claude`.
 
-These two terminal commands were tested on 2026-12-23. In that test the marketplace was added from the project's working branch, before it was merged.
+These two terminal commands were tested on 2026-12-23. In that test the marketplace was added from a test copy of the project, before it was published.
+
+**Updating.** To get a newer version of InterviewKit later, remove it and install it again with the same commands. To remove it, run `claude plugin uninstall interviewkit@interviewkit`, then `claude plugin marketplace remove interviewkit`. Then repeat the two install commands above. Both removal commands were tested on 2026-12-23.
+
+**Pick one way to install.** Use the plugin steps above or the hand-copy route in [Other ways to install](#other-ways-to-install), not both. With both, there would be two copies of InterviewKit, and what you type to start it would be unclear.
 
 ## Start it
 
@@ -225,4 +229,4 @@ claude plugin marketplace remove interviewkit
 
 ---
 
-Source: [Install and manage plugins](https://code.claude.com/docs/en/plugins/install), [Skills](https://code.claude.com/docs/en/skills) and [Advanced setup](https://code.claude.com/docs/en/setup), read 2026-12-23. Tested on 2026-12-23: the two terminal install commands (with the marketplace added from the working branch), and both `/interviewkit:interviewkit` and `/interviewkit`, sent with `claude -p`. The steps inside Claude Code, and the on-screen messages they describe, are from Anthropic's docs and were not run by us.
+Source: [Install and manage plugins](https://code.claude.com/docs/en/plugins/install), [Skills](https://code.claude.com/docs/en/skills) and [Advanced setup](https://code.claude.com/docs/en/setup), read 2026-12-23. Tested on 2026-12-23: the two terminal install commands (with the marketplace added from a test copy of the project), and both `/interviewkit:interviewkit` and `/interviewkit`, sent with `claude -p`. The steps inside Claude Code, and the on-screen messages they describe, are from Anthropic's docs and were not run by us.

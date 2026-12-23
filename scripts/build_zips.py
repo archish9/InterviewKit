@@ -15,7 +15,7 @@ JUNK_DIRS = {"__pycache__"}
 
 PLUGIN_README = """# InterviewKit
 
-Upload this zip to Claude (Customize, then Plugins, then Add, then Upload plugin).
+Upload this zip to Claude (Plugins in the sidebar, then Add, then Upload plugin).
 Then ask for interview prep, or type /interviewkit.
 Full instructions: https://github.com/archish9/InterviewKit
 """

@@ -51,11 +51,13 @@ You type these steps in a terminal, not inside Codex. Each one is a single line.
    codex
    ```
 
-   You should see Codex's message box, waiting for you to type. OpenAI's docs say to start a new session after installing before you use a plugin, so do not reuse a session that was already open.
+   You should see Codex's message box, waiting for you to type. OpenAI's docs say to start a new session after installing before you use a plugin, so do not reuse a session that was already open. If it asks whether to trust this folder, say yes.
 
 If you would rather pick from a list than type commands, OpenAI's docs say you can do step 2 inside Codex instead: run `/plugins` to open the plugin browser, find InterviewKit under its marketplace, and install it there. You still need step 1 first. This browser route was not run by us.
 
-Steps 1 and 2 were tested on 2026-12-23 with Codex CLI 0.177.4. In that test the marketplace was added from the project's working branch, before it was merged.
+Steps 1 and 2 were tested on 2026-12-23 with Codex CLI 0.177.4. In that test the marketplace was added from a test copy of the project, before it was published.
+
+**Updating.** To get a newer version of InterviewKit later, remove it and install it again with the same commands. To remove it, run `codex plugin remove interviewkit@interviewkit`, then `codex plugin marketplace remove interviewkit`. Then repeat steps 1 and 2. Both removal commands were tested on 2026-12-23.
 
 ## Start it
 
@@ -203,4 +205,4 @@ codex plugin marketplace remove interviewkit
 
 ---
 
-Source: [Plugins](https://learn.chatgpt.com/docs/plugins), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) and [Using Codex with your ChatGPT plan](https://help.openai.com/articles/11369540), read 2026-12-23. Tested on 2026-12-23 with Codex CLI 0.177.4: the two terminal install commands (with the marketplace added from the working branch), and `$interviewkit`, sent with `codex exec`. The plugin browser, the new-session advice and the `/skills` list are from OpenAI's docs and were not run by us.
+Source: [Plugins](https://learn.chatgpt.com/docs/plugins), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) and [Using Codex with your ChatGPT plan](https://help.openai.com/articles/11369540), read 2026-12-23. Tested on 2026-12-23 with Codex CLI 0.177.4: the two terminal install commands (with the marketplace added from a test copy of the project), and `$interviewkit`, sent with `codex exec`. The plugin browser, the new-session advice and the `/skills` list are from OpenAI's docs and were not run by us.

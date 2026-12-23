@@ -10,9 +10,17 @@ From the root of the repository, run:
 .venv/bin/python -m pytest tests -q
 ```
 
-This runs the conformance tests, which hold the skill's router and references to the format, and the documentation tests, which hold these pages to the skill. Run it before you commit and again after any change under `skills/` or `documentation/`. [The conformance checker page](conformance-checker.md) describes the first group.
+This runs the conformance tests, which hold the skill's router and references to the format, and the documentation tests, which hold these pages to the skill. It also runs the plugin tests in `tests/plugin/`, which check the plugin files and the zip builder. Run it before you commit and again after any change under `skills/` or `documentation/`. [The conformance checker page](conformance-checker.md) describes the first group.
 
 There is no continuous integration in this repository. Nothing runs these tests for you when you push or open a pull request, so the suite runs locally, on your machine, and the only enforcement is you running it. Treat a pass as part of finishing a change, not an extra.
+
+## Releasing a change
+
+When anything under `skills/interviewkit/` changes, raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. Claude Code and Codex both keep plugins by version, so without a new version, people who already installed it may not get your change. The test `test_versions_agree` fails if the two versions differ. Then rebuild the upload zips:
+
+```
+python3 scripts/build_zips.py
+```
 
 ## What the documentation tests check
 

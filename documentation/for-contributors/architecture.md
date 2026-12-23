@@ -69,7 +69,12 @@ The checker has no test for the first rule's teaching quality, and none for rewr
 
 ## How the repository is arranged
 
-- `skills/interviewkit/` is the skill and the only thing to install.
+- `skills/interviewkit/` is the skill itself. People who copy it by hand, and the zip uploads, install this folder. People who install the plugin on Claude Code or Codex install the repository root as a plugin, which carries this folder.
+- `.claude-plugin/` holds the Claude plugin and marketplace files.
+- `.codex-plugin/` holds the Codex plugin file.
+- `.agents/plugins/` holds the Codex marketplace file.
+- `scripts/build_zips.py` builds the two upload zips into `dist/`.
+- `tests/plugin/` holds tests for the plugin files and the zip builder.
 - `tests/conformance/` holds the checker and the tests that pin the skill's format.
 - `tests/docs/` holds tests for these documentation pages.
 - `documentation/` is this documentation.

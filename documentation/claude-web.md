@@ -56,7 +56,9 @@ InterviewKit itself is free.
 
 4. **Upload the plugin.** Choose Add, then Upload plugin, and pick `interviewkit-claude-plugin.zip` from the `dist/` folder. You should see InterviewKit appear in your list of plugins.
 
-5. **Check it is on.** Open a new chat and ask: "Which skills do you have from plugins?" You should see InterviewKit in the answer.
+5. **Check it is on.** Anthropic's plugin guide says to open a chat and ask Claude which skills it has from plugins. Try that, and look for InterviewKit in the answer. This check is from the host's docs, not tested.
+
+**Updating.** To get a newer version later, build the zip again with the command in step 2 and upload it again the same way.
 
 If you also use Claude Code with the same account, Anthropic's docs say a plugin you add on claude.ai shows up there too, the next time Claude Code starts.
 

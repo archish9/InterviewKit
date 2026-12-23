@@ -39,7 +39,7 @@ The Kafka guide above shows this rhythm. Its run planned two steps of answers an
 
 ## The seven rules it always follows
 
-These rules are written into InterviewKit, and it does not bend them. [The seven rules](documentation/technical-docs/the-seven-rules.md) quotes each one exactly and says what it costs you.
+These rules are written into InterviewKit, and it does not bend them. One word first: a batch is one of the small steps from [How a run goes](#how-a-run-goes), a few answers written before it stops. [The seven rules](documentation/technical-docs/the-seven-rules.md) quotes each one exactly and says what it costs you.
 
 1. Assume the reader knows nothing: every answer teaches first, then gives the line to say.
 2. Keep answers short: a long answer is split into smaller questions.
@@ -48,8 +48,6 @@ These rules are written into InterviewKit, and it does not bend them. [The seven
 5. Rewrite an existing prep document to these rules, without overwriting your file unless you explicitly ask for that exact file to be replaced.
 6. Research, never guess: a claim without a source is left out or marked unverified.
 7. A rewrite keeps what is yours: no invented metrics, no deleted `*add: …*` placeholders, no lost timelines or project details.
-
-A batch is one of the small steps from [How a run goes](#how-a-run-goes).
 
 ## Choose your assistant
 
