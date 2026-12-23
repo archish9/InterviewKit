@@ -406,37 +406,75 @@ def test_contributing_page_explains_adding_a_host_and_the_conftest_trap():
     assert "conftest.py" in t
 
 
-def test_getting_started_declares_itself_an_illustration_up_front():
-    t = doc("getting-started.md")
-    head = t[:900].lower()
-    assert "illustration" in head or "illustrative" in head
-    assert "not a transcript" in head
-    assert "sample-output/kafka-consumer-groups.md" in t
+BEGINNER_HOST_PAGES = ("claude-code.md", "claude-web.md", "chatgpt-web.md", "codex.md", "antigravity.md")
 
 
-def test_getting_started_opening_paragraph_says_what_is_real_and_what_is_composed():
-    t = doc("getting-started.md")
-    first = next(p for p in t.split("\n\n")[1:] if p.strip() and not p.startswith("#")).lower()
-    assert "sample-output/kafka-consumer-groups.md" in first
-    assert "real run" in first
-    assert "batch 1 of a planned 2" in first
-    assert "composed" in first
+def _readme_headings() -> list:
+    return [l[3:].strip().lower() for l in read(REPO / "README.md").splitlines() if l.startswith("## ")]
 
 
-def test_getting_started_is_listed_links_cleanly_and_owns_no_shared_numbers():
-    assert "getting-started.md" in PAGES
-    page = doc("getting-started.md")
-    for target in repo_links(page):
-        assert not target.startswith("docs/") and "/docs/" not in target, target
-        assert DOCS.joinpath(target.split("#")[0]).resolve().exists(), target
-    for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
-        assert owned not in page, owned
+def test_readme_links_every_beginner_page_and_both_folders():
+    links = {t.split("#")[0] for t in repo_links(read(REPO / "README.md"))}
+    wanted = [f"documentation/{p}" for p in BEGINNER_HOST_PAGES] + [
+        "documentation/prompts.md", "documentation/troubleshooting.md",
+        "documentation/sample-output/kafka-consumer-groups.md",
+        "documentation/technical-docs/README.md", "documentation/for-contributors/README.md"]
+    assert [w for w in wanted if w not in links] == []
 
 
-def test_readme_links_every_documentation_page():
-    links = set(repo_links(read(REPO / "README.md")))
-    missing = [p for p in PAGES if p.endswith(".md") and f"documentation/{p}" not in links]
-    assert missing == []
+def test_readme_explains_before_it_installs():
+    heads = _readme_headings()
+    first_install = next(i for i, h in enumerate(heads) if re.search(r"install|get started|choose your", h))
+    what = next(i for i, h in enumerate(heads) if re.search(r"\bwhat\b", h))
+    run = next(i for i, h in enumerate(heads) if re.search(r"how a run goes", h))
+    assert what < first_install and run < first_install, heads
+
+
+README_TRIGGERS = ("/interviewkit:interviewkit", "/interviewkit", "@interviewkit", "$interviewkit")
+
+
+def test_readme_names_every_trigger():
+    from docs_helpers import code_spans
+    spans = code_spans(read(REPO / "README.md"))
+    assert [t for t in README_TRIGGERS if t not in spans] == []
+
+
+def test_readme_host_table_has_one_row_per_host_naming_its_trigger():
+    rows = [l for l in read(REPO / "README.md").splitlines() if l.startswith("|")]
+    first_trigger = {"claude-code.md": "/interviewkit:interviewkit", "claude-web.md": "/interviewkit",
+                     "chatgpt-web.md": "@interviewkit", "codex.md": "$interviewkit",
+                     "antigravity.md": "/interviewkit"}
+    for page, trigger in first_trigger.items():
+        mine = [r for r in rows if f"](documentation/{page})" in r]
+        assert len(mine) == 1, (page, mine)
+        assert f"`{trigger}`" in mine[0], (page, trigger)
+
+
+def _folder_index_lists_every_page(folder: str):
+    index = doc(f"{folder}/README.md")
+    links = {t.split("#")[0] for t in repo_links(index)}
+    pages = [p.split("/", 1)[1] for p in PAGES if p.startswith(folder + "/") and p != f"{folder}/README.md"]
+    assert pages, folder
+    assert [p for p in pages if p not in links] == []
+    assert "../../README.md" in links
+
+
+def test_technical_folder_index_lists_every_page_in_it():
+    _folder_index_lists_every_page("technical-docs")
+
+
+def test_for_contributors_folder_index_lists_every_page_in_it():
+    _folder_index_lists_every_page("for-contributors")
+
+
+def test_the_retired_pages_are_gone_and_nothing_links_to_them():
+    for gone in ("getting-started.md", "README.md"):
+        assert not (DOCS / gone).exists(), gone
+    files = [REPO / "README.md"] + [DOCS / p for p in PAGES if p.endswith(".md")]
+    for path in files:
+        for target in repo_links(read(path)):
+            resolved = (path.parent / target.split("#", 1)[0]).resolve()
+            assert resolved not in (DOCS / "getting-started.md", DOCS / "README.md"), (path, target)
 
 
 def test_every_repository_link_resolves():
@@ -453,8 +491,24 @@ def test_every_repository_link_resolves():
 def test_readme_quick_start_prompt_is_one_the_skill_description_triggers_on():
     readme = read(REPO / "README.md")
     description = parse_frontmatter(read(SKILL_DIR / "SKILL.md"))["description"]
-    blocks = [b.strip() for b in re.findall(r"```text\n(.*?)```", readme, re.S)]
+    blocks = [_strip_trigger(b.strip()) for b in re.findall(r"```text\n(.*?)```", readme, re.S)]
     assert any(len(b) >= 20 and b in description for b in blocks), blocks
+
+
+def _strip_trigger(block: str) -> str:
+    """Drop ONE leading start word, so a prompt shown with its trigger still matches."""
+    for trigger in ("/interviewkit:interviewkit ", "/interviewkit ", "$interviewkit ", "@interviewkit "):
+        if block.startswith(trigger):
+            return block[len(trigger):]
+    return block
+
+
+def test_strip_trigger_removes_only_one_leading_start_word():
+    assert _strip_trigger("/interviewkit:interviewkit prep me") == "prep me"
+    assert _strip_trigger("/interviewkit prep me") == "prep me"
+    assert _strip_trigger("$interviewkit $interviewkit x") == "$interviewkit x"
+    assert _strip_trigger("@interviewkit x") == "x"
+    assert _strip_trigger("prep me /interviewkit ") == "prep me /interviewkit "
 
 
 def test_readme_claude_code_path_matches_the_claude_code_page():
@@ -486,17 +540,9 @@ def test_readme_states_seven_distinct_rules():
     assert lost == [], f"rule lost its anchor (rule number, missing word): {lost}"
 
 
-def test_documentation_index_lists_every_page_and_both_reading_orders():
-    text = read(DOCS / "README.md")
-    links = set(repo_links(text))
-    missing = [p for p in PAGES if p != "README.md" and p not in links]
-    assert missing == []
-    assert re.search(r"^##.*first[- ]time", text, re.I | re.M)
-    assert re.search(r"^##.*contributor", text, re.I | re.M)
-
-
 def test_index_pages_own_no_shared_numbers_and_name_no_private_files():
-    for text in (read(REPO / "README.md"), read(DOCS / "README.md")):
+    for text in (read(REPO / "README.md"), doc("technical-docs/README.md"),
+                 doc("for-contributors/README.md")):
         for owned in ("600 words", "150 words", "4 sources", "12 new entries"):
             assert owned not in text
         assert "AI_Interview_Master_Guide_ready" not in text

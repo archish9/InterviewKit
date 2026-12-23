@@ -9,7 +9,7 @@ SKILL_DIR = REPO / "skills" / "interviewkit"
 # Every expected file under documentation/, relative to DOCS. Later tasks append.
 PAGES: tuple = ("claude-code.md", "claude-web.md", "chatgpt-web.md", "codex.md", "antigravity.md",
                "sample-output/kafka-consumer-groups.md", "sample-output/kafka-consumer-groups.manifest.md",
-               "troubleshooting.md", "prompts.md", "getting-started.md", "README.md",
+               "troubleshooting.md", "prompts.md",
                "technical-docs/README.md",
                "technical-docs/the-seven-rules.md", "technical-docs/output-format.md",
                "technical-docs/batches-and-resuming.md", "technical-docs/manifest.md",

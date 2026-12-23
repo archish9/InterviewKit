@@ -150,7 +150,7 @@ A run goes the same way every time.
 2. **It tells you what it is going to do,** in one line. For example, build a new guide, or rewrite yours.
 3. **It shows you a plan and waits.** This is the planning step. It lists the sources it will read, grouped into small steps. If you gave no links, it searches the web and proposes some. It writes no answers yet. Read the plan, then reply `continue`, or ask for changes.
 4. **It writes a few answers, then stops.** Each stop has a short report: what it added, anything it could not check, and how to go on. Read what it wrote, then reply `continue` for the next few. It never starts the next step until you say so.
-5. **It gives you two files:** the guide, and a second file of progress notes, with a name that starts the same way. The progress notes record what is done and where to pick up. Download both and keep them together, so you can carry on in a new chat. If Claude shows the progress notes in its reply instead of as a file, copy them into a file of your own.
+5. **It gives you two files:** the guide, and a second file of progress notes (a file whose name ends in `.manifest.md`, for example `kafka-consumer-groups.manifest.md`). The progress notes record what is done and where to pick up. Download both and keep them together, so you can carry on in a new chat. If Claude shows the progress notes in its reply instead of as a file, copy them into a file of your own.
 
 It only writes what it found in a source. If it cannot check a fact, it leaves the fact out or marks it unverified, rather than guess.
 

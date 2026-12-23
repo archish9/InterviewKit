@@ -58,6 +58,14 @@ Where this page suggests something InterviewKit's own instructions do not cover,
 
 **What to do.** Use the fallback on [the Claude.ai page](claude-web.md#if-it-does-not-start). In short: from the InterviewKit project folder, paste two pieces of text at the start of a new chat, then ask for your guide. They are the section titled "The seven non-negotiable rules" from `SKILL.md`, and the section titled "Entry format" from `references/answer-template.md`. That is enough for answers written the right way. But your assistant then lacks InterviewKit's instructions for keeping progress notes, researching, adding missing basic terms, rewriting, and using your resume or a job description, so ask for a few answers at a time.
 
+## The skill is marked Blocked in ChatGPT
+
+**What you see.** After you upload InterviewKit to ChatGPT, it is marked Blocked, and you cannot use it.
+
+**Why.** ChatGPT checks every skill you upload before it can be used. Blocked means that check stopped it, and a blocked skill cannot be used.
+
+**What to do.** Ask your workspace admin. See [If it does not start in ChatGPT](chatgpt-web.md#if-it-does-not-start).
+
 ## A source returns 403 or times out
 
 **What you see.** InterviewKit reports that a page failed. "403" is a web page's "access refused" error; a page can also be behind a paywall, need a full browser to show, time out, or no longer exist.
@@ -86,7 +94,7 @@ Where this page suggests something InterviewKit's own instructions do not cover,
 
 **What you see.** In a new conversation, `continue` does nothing, or InterviewKit starts planning from scratch.
 
-**Why.** A new conversation does not remember the old one. The progress notes are InterviewKit's memory.
+**Why.** A new conversation does not remember the old one. The progress notes (a file next to your guide whose name ends in `.manifest.md`, for example `kafka-consumer-groups.manifest.md`) are InterviewKit's memory.
 
 **What to do.** Tell the new conversation where the guide and its progress notes are, or attach both, using the longer prompt in [Resuming a run](prompts.md#resuming-a-run). If your assistant cannot keep files, paste in the progress notes InterviewKit showed you. More detail: [batches and resuming](technical-docs/batches-and-resuming.md).
 

@@ -167,7 +167,7 @@ In the same conversation, type:
 continue
 ```
 
-**What it does.** Approves the plan, or the step it just finished, and starts the next step. It reads its progress notes to find where it stopped. More detail: [batches and resuming](technical-docs/batches-and-resuming.md).
+**What it does.** Approves the plan, or the step it just finished, and starts the next step. It reads its progress notes (a file next to your guide whose name ends in `.manifest.md`, for example `kafka-consumer-groups.manifest.md`) to find where it stopped. More detail: [batches and resuming](technical-docs/batches-and-resuming.md).
 
 **What comes back first.** The next few answers, then another stop with a short report and a line telling you how to go on.
 

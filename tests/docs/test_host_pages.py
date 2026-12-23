@@ -1,7 +1,7 @@
 """Tests for the five beginner host pages and the skill's own install notes."""
 import re
 
-from docs_helpers import DOCS, SKILL_DIR, read, doc, PAGES, HOST_PAGES, code_spans, install_paths, hosts, repo_links
+from docs_helpers import REPO, DOCS, SKILL_DIR, read, doc, PAGES, HOST_PAGES, code_spans, install_paths, hosts, repo_links
 
 # The trigger each page must name, as a code span. The first one is the one
 # its example prompts start with.
@@ -180,11 +180,56 @@ def test_untested_hosts_keep_the_caveats():
 BEGINNER_PAGES = ("prompts.md", "troubleshooting.md")
 
 
+def _prose(text: str) -> str:
+    """The text a reader reads as words: fenced code blocks and inline code spans removed."""
+    text = re.sub(r"```[^\n]*\n.*?```", "", text, flags=re.S)
+    return re.sub(r"`[^`\n]+`", "", text)
+
+
+def test_prose_drops_fenced_blocks_and_code_spans():
+    sample = "Keep this.\n\n```text\nmanifest here\n```\n\nA file `x.manifest.md` and more prose.\n"
+    out = _prose(sample)
+    assert "manifest" not in out
+    assert "Keep this." in out and "and more prose." in out
+
+
 def test_host_pages_teach_before_jargon():
     for page in list(HOST_PAGES.values()) + list(BEGINNER_PAGES):
-        t = doc(page)
+        t = _prose(doc(page))
         found = [j for j in JARGON if re.search(j, t, re.I)]
         assert found == [], (page, found)
+
+
+def test_readme_teaches_before_jargon():
+    t = _prose(read(REPO / "README.md"))
+    found = [j for j in JARGON if re.search(j, t, re.I)]
+    assert found == [], found
+
+
+def _h2_section(text: str, pattern: str) -> str:
+    m = re.search(rf"^## [^\n]*{pattern}[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M | re.I)
+    assert m, pattern
+    return m.group(1)
+
+
+def test_resuming_pages_name_the_progress_notes_file_once_in_code():
+    sections = {
+        "prompts.md": _h2_section(doc("prompts.md"), "resuming a run"),
+        "troubleshooting.md": _h2_section(doc("troubleshooting.md"), "lost the run"),
+    }
+    for page in HOST_PAGES.values():
+        sections[page] = doc(page)
+    for page, text in sections.items():
+        assert "`.manifest.md`" in text, page
+        assert "`kafka-consumer-groups.manifest.md`" in text, page
+
+
+def test_troubleshooting_explains_a_blocked_chatgpt_skill():
+    section = _h2_section(doc("troubleshooting.md"), "marked blocked in chatgpt")
+    low = section.lower()
+    for cue in ("what you see", "why", "what to do", "admin"):
+        assert cue in low, cue
+    assert "chatgpt-web.md" in [l.split("#")[0] for l in repo_links(section)]
 
 
 def test_prompts_page_shows_each_hosts_trigger():
