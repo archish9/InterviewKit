@@ -1,20 +1,20 @@
 # Installing the skill
 
-Where to put the skill on each host and how to start it. Read this when the user asks how to install or run it, or when a host cannot find it. Every route below was read from the host's own documentation on 2026-12-23; each carries its URL. The Claude Code and Codex plugin routes were also tested on 2026-12-23. The Claude.ai, ChatGPT and Antigravity routes are from the host's docs, read 2026-12-23, not tested. Hosts change these layouts, so if a route fails, check the linked page before anything else.
+Where to put the skill on each host and how to start it. Read this when the user asks how to install or run it, or when a host cannot find it. Every route below was read from the host's own documentation on 2026-12-23; each carries its URL. For Claude Code and Codex, the terminal plugin commands and the triggers were also tested on 2026-12-23 (the marketplace was added from the working branch); their in-session forms and on-screen messages are from the docs, not run. The Claude.ai, ChatGPT and Antigravity routes are from the host's docs, read 2026-12-23, not tested. Hosts change these layouts, so if a route fails, check the linked page before anything else.
 
 The unit to install is the whole `interviewkit` folder (`SKILL.md` plus its `references/` folder). Do not install `SKILL.md` alone: the router points at eight files in `references/` and is not enough by itself. The plugin routes and both upload zips carry the whole folder.
 
 The upload zips are built from a copy of the repository with `python3 scripts/build_zips.py`, which writes both into `dist/`. It needs Python 3.9 or newer and nothing else.
 
-## Claude Code (tested 2026-12-23)
+## Claude Code (terminal commands and triggers tested 2026-12-23)
 
 Sources: https://code.claude.com/docs/en/plugins/install and https://code.claude.com/docs/en/skills
 
-Plugin route (recommended, tested 2026-12-23):
+Plugin route (recommended):
 
-- Inside a Claude Code session: `/plugin marketplace add archish9/InterviewKit`, then `/plugin install interviewkit@interviewkit`.
-- From a terminal: `claude plugin marketplace add archish9/InterviewKit`, then `claude plugin install interviewkit@interviewkit`. A session that is already open loads it after `/reload-plugins`; a new session loads it at start.
-- Invoke: `/interviewkit:interviewkit` followed by the request. In the 2026-12-23 test the short `/interviewkit` also started it, because no other skill has that name. A request that matches the description also loads it.
+- Inside a Claude Code session (from the docs, not run): `/plugin marketplace add archish9/InterviewKit`, then `/plugin install interviewkit@interviewkit`. The docs say the install summary ends with "Plugin is now active." or "Run /reload-plugins to apply.".
+- From a terminal (tested 2026-12-23): `claude plugin marketplace add archish9/InterviewKit`, then `claude plugin install interviewkit@interviewkit`. Observed output: "Successfully added marketplace: interviewkit" and "Successfully installed plugin: interviewkit@interviewkit (scope: user)". The docs say a session that is already open loads it after `/reload-plugins`, and a new session loads it at start.
+- Invoke (tested 2026-12-23 with `claude -p`): `/interviewkit:interviewkit` followed by the request. The short `/interviewkit` also started it, because no other skill has that name. A request that matches the description also loads it.
 - Remove: `claude plugin uninstall interviewkit@interviewkit`, then `claude plugin marketplace remove interviewkit`.
 
 Hand-copied skill (no plugin):
@@ -52,15 +52,16 @@ Sources: https://help.openai.com/en/articles/20001066-skills-in-chatgpt and http
 - Surfaces: the skills page says availability, installation and syncing can differ by product and surface, and that skills in ChatGPT and Codex may need to be managed separately. A skill uploaded in one place (web, desktop or mobile) may not appear in another; upload it again there.
 - The 2026-12-18 notes had no ChatGPT section. This section is new.
 
-## Codex (tested 2026-12-23)
+## Codex (terminal commands and trigger tested 2026-12-23)
 
 Sources: https://learn.chatgpt.com/docs/plugins and https://learn.chatgpt.com/docs/build-skills (the page https://developers.openai.com/codex/skills redirects there)
 
-Plugin route (recommended, tested 2026-12-23 with Codex CLI 0.177.4):
+Plugin route (recommended):
 
-- From a terminal: `codex plugin marketplace add archish9/InterviewKit`, then `codex plugin add interviewkit@interviewkit`. Or, inside Codex, run `/plugins` to open the plugin browser and install it there. Start a new session before using it.
-- Invoke: `$interviewkit` followed by the request. Codex may also pick the skill by itself when the task matches.
-- Remove: `codex plugin remove interviewkit@interviewkit` (the bare name fails: it needs the `@interviewkit` part), then `codex plugin marketplace remove interviewkit`.
+- From a terminal (tested 2026-12-23 with Codex CLI 0.177.4): `codex plugin marketplace add archish9/InterviewKit`, then `codex plugin add interviewkit@interviewkit`. Observed output: "Added marketplace `interviewkit` ..." and "Added plugin `interviewkit` from marketplace `interviewkit`.".
+- Inside Codex (from the docs, not run): run `/plugins` to open the plugin browser and install it there. The docs say to start a new session before using it.
+- Invoke (tested 2026-12-23 with `codex exec`): `$interviewkit` followed by the request. The docs say Codex may also pick the skill by itself when the task matches.
+- Remove: `codex plugin remove interviewkit@interviewkit` (in the 2026-12-23 test the bare name failed: it needs the `@interviewkit` part), then `codex plugin marketplace remove interviewkit`.
 
 Hand-copied skill (no plugin):
 

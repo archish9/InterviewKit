@@ -31,7 +31,7 @@ You type these steps in a terminal, not inside Codex. Each one is a single line.
    codex plugin marketplace add archish9/InterviewKit
    ```
 
-   You should see a line that starts "Added marketplace `interviewkit`".
+   In the 2026-12-23 test we saw a line that starts "Added marketplace `interviewkit`".
 
 2. Install the plugin. The name `interviewkit@interviewkit` means "the plugin called interviewkit, from the marketplace called interviewkit". Run:
 
@@ -39,7 +39,7 @@ You type these steps in a terminal, not inside Codex. Each one is a single line.
    codex plugin add interviewkit@interviewkit
    ```
 
-   You should see "Added plugin `interviewkit` from marketplace `interviewkit`."
+   In the 2026-12-23 test we saw "Added plugin `interviewkit` from marketplace `interviewkit`."
 
 3. Go to the folder where you want your guide to be saved, for example your Documents folder, and start a new Codex session there:
 
@@ -51,11 +51,11 @@ You type these steps in a terminal, not inside Codex. Each one is a single line.
    codex
    ```
 
-   You should see Codex's message box, waiting for you to type. A session that was already open before you installed does not see the plugin, so always start a fresh one.
+   You should see Codex's message box, waiting for you to type. OpenAI's docs say to start a new session after installing before you use a plugin, so do not reuse a session that was already open.
 
-If you would rather click than type commands, you can do step 2 inside Codex instead: run `/plugins` to open the plugin browser, find InterviewKit under its marketplace, and install it there. You still need step 1 first.
+If you would rather pick from a list than type commands, OpenAI's docs say you can do step 2 inside Codex instead: run `/plugins` to open the plugin browser, find InterviewKit under its marketplace, and install it there. You still need step 1 first. This browser route was not run by us.
 
-Steps 1 and 2 were tested on 2026-12-23 with Codex CLI 0.177.4.
+Steps 1 and 2 were tested on 2026-12-23 with Codex CLI 0.177.4. In that test the marketplace was added from the project's working branch, before it was merged.
 
 ## Start it
 
@@ -65,7 +65,7 @@ Type `$interviewkit`, a space, and then what you want, in your own words. For ex
 $interviewkit prep me for a junior data analyst interview
 ```
 
-In the 2026-12-23 test, Codex read InterviewKit's instructions and answered as InterviewKit. You can also run `/skills` and pick it from the list, or simply ask for interview prep in plain words: Codex may pick InterviewKit by itself when your request matches what it is for. `$interviewkit` is the same whether you installed the plugin or copied the folder by hand.
+`$interviewkit` was tested on 2026-12-23, sent as a single message from the terminal with `codex exec`: Codex read InterviewKit's instructions and answered as InterviewKit. OpenAI's docs say you can also run `/skills` and pick it from the list, or simply ask for interview prep in plain words: Codex may pick InterviewKit by itself when your request matches what it is for. `$interviewkit` is the same whether you installed the plugin or copied the folder by hand.
 
 If Codex asks for your approval before it reads a web page or saves a file, approve it, or it cannot build your guide.
 
@@ -157,11 +157,13 @@ To see what a finished guide looks like, open [a real guide InterviewKit made](s
 - **It starts, but treats your message as an ordinary question.** Start your message with `$interviewkit`, and mention interview prep or a study guide.
 - **It stops after the plan and seems to do nothing.** That is the planning step, waiting for you. Reply `continue`.
 
+The `/skills` and `/plugins` checks come from OpenAI's docs.
+
 For anything else, see [troubleshooting](troubleshooting.md).
 
 ## Other ways to install
 
-You can copy the skill's folder into a folder Codex reads skills from, instead of using the plugin. You start it the same way, with `$interviewkit`, and you update it by copying again.
+You can copy the skill's folder into a folder Codex reads skills from, instead of using the plugin. You start it the same way, with `$interviewkit`, and you update it by copying again. This route comes from OpenAI's skills docs and was not run by us on 2026-12-23.
 
 1. Get a copy of the InterviewKit project. Either open https://github.com/archish9/InterviewKit, choose the green Code button, then Download ZIP, and double-click the downloaded file to unzip it; or, if you use git, run:
 
@@ -189,7 +191,7 @@ Always copy the whole `interviewkit` folder, with the `references` folder inside
 
 ## Remove it
 
-Type the full name, with `@interviewkit`. The short name alone gives an error.
+Type the full name, with `@interviewkit`. In the 2026-12-23 test, the short name alone gave an error.
 
 ```bash
 codex plugin remove interviewkit@interviewkit
@@ -201,4 +203,4 @@ codex plugin marketplace remove interviewkit
 
 ---
 
-Source: [Plugins](https://learn.chatgpt.com/docs/plugins), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) and [Using Codex with your ChatGPT plan](https://help.openai.com/articles/11369540), read 2026-12-23. Tested on 2026-12-23 with Codex CLI 0.177.4: the plugin install and `$interviewkit`.
+Source: [Plugins](https://learn.chatgpt.com/docs/plugins), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) and [Using Codex with your ChatGPT plan](https://help.openai.com/articles/11369540), read 2026-12-23. Tested on 2026-12-23 with Codex CLI 0.177.4: the two terminal install commands (with the marketplace added from the working branch), and `$interviewkit`, sent with `codex exec`. The plugin browser, the new-session advice and the `/skills` list are from OpenAI's docs and were not run by us.

@@ -29,7 +29,7 @@ InterviewKit itself is free.
 
 ## Install
 
-You type these steps inside Claude Code. Each one is a single line.
+You type these steps inside Claude Code. Each one is a single line. These in-app steps, and the messages they describe, come from Anthropic's docs and were not run by us. The terminal commands just after them do the same job and were tested on 2026-12-23, so use those if an in-app step does not behave as described.
 
 1. Open a terminal and go to the folder where you want your guide to be saved, for example your Documents folder:
 
@@ -51,7 +51,7 @@ You type these steps inside Claude Code. Each one is a single line.
    /plugin marketplace add archish9/InterviewKit
    ```
 
-   You should see a message saying the marketplace `interviewkit` was added.
+   To check it worked, Anthropic's docs say to type `/plugin` and look for `interviewkit` on the Marketplaces tab.
 
 3. Install the plugin. The name `interviewkit@interviewkit` means "the plugin called interviewkit, from the marketplace called interviewkit". Type:
 
@@ -59,9 +59,9 @@ You type these steps inside Claude Code. Each one is a single line.
    /plugin install interviewkit@interviewkit
    ```
 
-   You should see an install summary. If it ends with "Plugin is now active.", you are done. If it says "Run /reload-plugins to apply.", Claude Code runs that for you.
+   Anthropic's docs say you then see an install summary. If it ends with "Plugin is now active.", you are done. If it says "Run /reload-plugins to apply.", Claude Code runs that for you.
 
-4. Check that it is there. Type `/` on its own and look through the list. You should see `/interviewkit:interviewkit`.
+4. Check that it is there. Type `/` on its own and look through the list. Anthropic's docs say a plugin's skills are listed as the plugin name, a colon, then the skill name, so you should see `/interviewkit:interviewkit`.
 
 If you prefer to install from the terminal, without opening Claude Code first, these two commands do the same thing:
 
@@ -73,9 +73,9 @@ claude plugin marketplace add archish9/InterviewKit
 claude plugin install interviewkit@interviewkit
 ```
 
-You should see "Successfully added marketplace: interviewkit" after the first, and "Successfully installed plugin: interviewkit@interviewkit (scope: user)" after the second. "Scope: user" means it works in every folder you open on this computer. Then start Claude Code with `claude`.
+In the 2026-12-23 test we saw "Successfully added marketplace: interviewkit" after the first, and "Successfully installed plugin: interviewkit@interviewkit (scope: user)" after the second. "Scope: user" means it works in every folder you open on this computer. Then start Claude Code with `claude`.
 
-All of these steps were tested on 2026-12-23.
+These two terminal commands were tested on 2026-12-23. In that test the marketplace was added from the project's working branch, before it was merged.
 
 ## Start it
 
@@ -85,7 +85,7 @@ Type `/interviewkit:interviewkit`, a space, and then what you want, in your own 
 /interviewkit:interviewkit prep me for a junior data analyst interview
 ```
 
-In the 2026-12-23 test, the shorter `/interviewkit` started it too, because no other skill has that name. You can also simply ask for interview prep in plain words, and Claude Code loads InterviewKit when your request matches what it is for.
+Both `/interviewkit:interviewkit` and the shorter `/interviewkit` were tested on 2026-12-23, each sent as a single message from the terminal with `claude -p`, and both started InterviewKit. The short one works because no other skill has that name. You can also simply ask for interview prep in plain words, and Claude Code loads InterviewKit when your request matches what it is for.
 
 Which one to type depends on how you installed it:
 
@@ -184,11 +184,13 @@ To see what a finished guide looks like, open [a real guide InterviewKit made](s
 - **It starts, but treats your message as an ordinary question.** Start your message with `/interviewkit:interviewkit`, and mention interview prep or a study guide.
 - **It stops after the plan and seems to do nothing.** That is the planning step, waiting for you. Reply `continue`.
 
+These checks come from Anthropic's docs.
+
 For anything else, see [troubleshooting](troubleshooting.md).
 
 ## Other ways to install
 
-You can copy the skill's folder into Claude Code's skills folder yourself instead of using the plugin. You then start it with `/interviewkit`, and you update it by copying again.
+You can copy the skill's folder into Claude Code's skills folder yourself instead of using the plugin. You then start it with `/interviewkit`, and you update it by copying again. This route comes from Anthropic's skills docs and was not run by us on 2026-12-23.
 
 1. Get a copy of the InterviewKit project. Either open https://github.com/archish9/InterviewKit, choose the green Code button, then Download ZIP, and double-click the downloaded file to unzip it; or, if you use git, run:
 
@@ -223,4 +225,4 @@ claude plugin marketplace remove interviewkit
 
 ---
 
-Source: [Install and manage plugins](https://code.claude.com/docs/en/plugins/install), [Skills](https://code.claude.com/docs/en/skills) and [Advanced setup](https://code.claude.com/docs/en/setup), read 2026-12-23. Tested on 2026-12-23: the plugin install, `/interviewkit:interviewkit` and `/interviewkit`.
+Source: [Install and manage plugins](https://code.claude.com/docs/en/plugins/install), [Skills](https://code.claude.com/docs/en/skills) and [Advanced setup](https://code.claude.com/docs/en/setup), read 2026-12-23. Tested on 2026-12-23: the two terminal install commands (with the marketplace added from the working branch), and both `/interviewkit:interviewkit` and `/interviewkit`, sent with `claude -p`. The steps inside Claude Code, and the on-screen messages they describe, are from Anthropic's docs and were not run by us.

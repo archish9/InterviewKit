@@ -194,3 +194,17 @@ def test_host_pages_link_cleanly_and_own_no_pinned_numbers():
         for name in PRIVATE:
             assert name not in t, (page, name)
         assert "troubleshooting.md" in repo_links(t), page
+
+
+def test_tested_pages_separate_what_was_run_from_what_the_docs_say():
+    # Only the terminal commands and the triggers were run on 2026-12-23; the
+    # in-app forms and on-screen messages come from the host's docs.
+    for page, docs_owner in (("claude-code.md", "Anthropic's docs"), ("codex.md", "OpenAI's docs")):
+        t = doc(page)
+        assert "not run by us" in t, page
+        assert docs_owner in t, page
+        assert "All of these steps were tested" not in t, page
+    head = _install_md().split("## Claude.ai")[0]
+    assert "from the docs, not run" in head
+    # no heading claims the whole route was tested
+    assert not re.search(r"^## [^\n]*\(tested 2026-12-23\)$", _install_md(), re.M)
